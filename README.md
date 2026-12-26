@@ -1,2 +1,71 @@
-# stitchback
-里针 · Stitchback — 离线刺子绣工作台。画一目刺图样，预演背面浮线，跟绣并打印原寸纸样。An offline sashiko pattern editor with reverse-side preview, stitch tracking and printable templates.
+# 里针 · Stitchback
+
+**画一目刺图样，翻过来看背线。** 先在屏幕上试试哪里该收线、哪两行能连着绣，再带着纸样和裁线单开工。
+
+[**下载 1.1 便携包**](https://github.com/lx482422-pixel/stitchback/releases/download/v1.1.0/Stitchback-1.1.0.zip)　·　[版本说明](https://github.com/lx482422-pixel/stitchback/releases/latest)　·　[English quick start](README.en.md)
+
+解压后双击 **打开里针.html**，用 Edge 或 Chrome 打开。单文件离线运行，不用安装、注册或上传作品。包里附了一套可编辑、可打印的杯垫图样。
+
+![工作台上正在编辑靛蓝色花菱小巾，右侧可以换图样、配色和格距](docs/evidence/studio.jpg)
+
+## 试十二针，看看为什么值得翻面
+
+点顶栏「十二针练习」，小屏上可以点问号里的「试做十二针」。练习时原来的草稿不会改变，点「退出练习」就能回去。
+
+1. 背面有三段金色长线，各长 15 mm。点「改为 10 mm」，看它们变成另起线。
+2. 点「试用折返」。让相邻的两行共用一根线，看看用量怎样变化。
+3. 再翻到正面。原来的 12 针还在，变化发生在背面。
+
+| 同一块布的三种走法 | 起线 | 最长背线 | 含预留用量 |
+| --- | ---: | ---: | ---: |
+| 每行另起，上限 18 mm | 3 根 | 15 mm | 375 mm |
+| 每行另起，上限 10 mm | 6 根 | 5 mm | 570 mm |
+| 相邻折返，上限 10 mm | 2 根 | 5 mm | 270 mm |
+
+只想改一个位置？点那段背线，再选「在此分线」。里针会先显示多起一根会增加或减少多少用线。这里每端预留 40 mm，实际可以改。
+
+![相邻折返方案的背面。金色标出最长浮线，正面针迹不变](docs/evidence/back.jpg)
+
+## 做自己的图样
+
+- **画图。** 从 12 款图样或空白开始，点工具栏的线色，再点两个相邻的针孔。沿横、竖或 45° 斜线拖动，可隔格连绣。点已有针迹中间可以换色。
+- **看背面。** 左右翻布，点「正背对位」查看另一面的虚线。每段背线连接同一根线的上一个入针孔和下一个出针孔。线头不显示。
+- **跟着绣。** 橙点出针，深色点入针。正面从左上角第 1 列、第 1 行数孔。选根号、拖动针位只做预览，点「完成这一针」才会推进。触屏可双指缩放与移动。
+- **保存。** 「保存」下载可重新打开的 `.stitchback.json` 工程，包含跟绣进度。浏览器只暂存最近一份草稿，换设备、改文件位置或清理缓存前请另存。
+- **导出。** 支持原寸 A4 转印纸、针孔点阵、按长度分组的裁线单、PNG 布样、SVG 和逐针 CSV。导出成品不会同时保存工程。
+
+[操作说明](使用说明.txt) · [跟绣预览](docs/evidence/preview.jpg) · [小屏横屏](docs/evidence/landscape.jpg)
+
+## 一份可以直接打印的图样
+
+[晴窗杯垫工程](示例/晴窗杯垫.stitchback.json)　·　[原寸纸样](示例/晴窗杯垫-原寸纸样.pdf)　·　[裁线单](示例/晴窗杯垫-裁线单.pdf)
+
+图样范围 85 × 85 mm，不含布边和缝份。共 210 针，按折返方案需 26 根线。第一张按 **A4 实际尺寸 100%** 打印，先用尺子核对 50 mm 标尺。第二张是正背缩略图。建议先试缝一根，再按材料手感调整预留。
+
+## 范围与验证
+
+支持横纵各 4–48 格，格距 2–8 mm，最多 3 个线号。几何估算不含布厚、张力和额外藏线用量，折返方案不保证全局最优。已在 Windows 的 Edge 和 Chrome 做离线自动化测试。触屏来自浏览器模拟，纸样经过数字尺寸校验，未进行实体手机、实体打印或试缝验证。
+
+[走线算法](docs/走线算法.md) · [纸样与拼页](docs/纸样规格.md)
+
+## 开发与复验
+
+普通使用只需下载。开发使用 Node.js 24 与 npm，源码在 `src/`，生成的 HTML 不用手改。下列命令用于装有 Edge 和 Chrome 的 Windows 环境。
+
+```powershell
+npm.cmd ci --no-fund --no-audit
+npm.cmd run check
+$env:CHANNEL = 'chrome'
+npm.cmd run ui
+```
+
+`check` 构建单文件并运行单元、无头浏览器与无障碍检查。测试只处理合成图样，文件放入 `.work/`。`node tools/showcase.mjs` 用当前程序重建截图和同名杯垫示例。
+
+用 PowerShell 7 生成便携包并核对解压后的内容。指定尚未使用的包名，在同一终端运行下一条命令可额外验证解压副本。
+
+```powershell
+. .\tools\portable.ps1 -BundleName 'Stitchback-local.zip'
+node tests/workbench.mjs
+```
+
+遇到问题时，欢迎在 [Issues](https://github.com/lx482422-pixel/stitchback/issues) 留下浏览器、格数、格距和能复现问题的最短步骤。请用练习或自制的简单示例，避免附上私人作品。

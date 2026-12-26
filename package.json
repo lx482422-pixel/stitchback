@@ -1,0 +1,19 @@
+{
+  "name": "stitchback-studio",
+  "version": "1.1.0",
+  "type": "module",
+  "private": true,
+  "description": "里针 · 离线刺子绣图样和走线工作台",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test tests/*.test.js",
+    "check": "npm run build && npm test && node tests/workbench.mjs && node tests/accessibility.mjs",
+    "a11y": "node tests/accessibility.mjs",
+    "ui": "node tests/workbench.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1"
+  }
+}

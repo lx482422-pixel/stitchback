@@ -1,0 +1,45 @@
+// Small, original, single-stroke controls, designed on a 24-unit grid.
+const paths = {
+  folder: 'M3 18V6a2 2 0 0 1 2-2h5l2.5 3H19a2 2 0 0 1 2 2v1M3 19l2.4-8h17l-2.1 7a2 2 0 0 1-2 1.5H4Z',
+  save: 'M4 3.5h12.5l4 4v13H3.5v-17ZM8 4v6h8V4M8 20v-6h8v6',
+  export: 'M12 3v12m-4.5-4.5L12 15l4.5-4.5M4 15v5h16v-5',
+  upload: 'M12 16V4M7.5 8.5 12 4l4.5 4.5M4 15v5h16v-5',
+  help: 'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0ZM9.4 9a2.7 2.7 0 1 1 4 2.45c-1.25.7-1.4 1.2-1.4 2.05M12 16.9v.1',
+  pencil: 'm4 16 12.5-12.5a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L8 20l-5 1Zm10-10 4 4',
+  check: 'M4 12.5 9.5 18 20 6',
+  done: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM8 12l2.5 2.5L16 9',
+  add: 'M5 12h14M12 5v14', minus:'M5 12h14', close:'M5 5l14 14M19 5 5 19',
+  undo:'M4 5v6h6M4 11c2-4 5-5.5 9-5.5A7.5 7.5 0 0 1 20 16c-1 2.5-3 3.5-6.3 3.5',
+  redo:'M20 5v6h-6M20 11c-2-4-5-5.5-9-5.5A7.5 7.5 0 0 0 4 16c1 2.5 3 3.5 6.3 3.5',
+  fit:'M3.5 9V4h5m7 0h5v5m0 6v5h-5m-7 0h-5v-5M8 9h8v6H8Z',
+  flip:'M3 7h17l-4-4M21 17H4l4 4',
+  pan:'M7.5 12V5.7a1.55 1.55 0 0 1 3.1 0V11 4a1.6 1.6 0 0 1 3.2 0v7-5.2a1.6 1.6 0 0 1 3.2 0v6-3.1a1.55 1.55 0 0 1 3.1 0v5.7c0 4-2.25 7.1-6.8 7.1-3.1 0-5-1.5-6.5-3.7l-3.3-5a1.65 1.65 0 0 1 2.5-2l1.5 1.8Z',
+  needle:'M3 21 16.6 4.2c2.8-3 6.2.4 3.2 3.2ZM16.7 7.3l1-1M18 6.4c-6.5-4.8-9.8-.9-11.4 1.7',
+  eraser:'m4 15 10.9-11a1.7 1.7 0 0 1 2.4 0l3 3a1.7 1.7 0 0 1 0 2.4L9.7 20H7l-3-3a1.5 1.5 0 0 1 0-2Zm5-5 5.5 5.5M9 20h12',
+  grid:'M4 4h.2M12 4h.2M20 4h.2M4 12h.2M12 12h.2M20 12h.2M4 20h.2M12 20h.2M20 20h.2',
+  swatch:'m12 2 4 4-4 4-4-4 4-4ZM6 8l4 4-4 4-4-4 4-4Zm12 0 4 4-4 4-4-4 4-4Zm-6 6 4 4-4 4-4-4 4-4Z',
+  route:'M8.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm0 0H17a3.2 3.2 0 0 1 0 6.4H7a3.3 3.3 0 0 0 0 6.6h8.5m5 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z',
+  follow:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-11-4 6 4-6 4Z',
+  right:'m9 5 7 7-7 7',left:'m15 5-7 7 7 7', down:'m5 9 7 7 7-7',
+  arrow:'M3.5 12h17m-6.5-6.5 6.5 6.5-6.5 6.5',
+  columns:'M4 4h5v16H4zM15 4h5v16h-5z',
+  palette:'M12 3a9 9 0 1 0 0 18c3.5 0 1.3-3.5 2.8-5.2S21 15 21 10.8C21 6.4 17 3 12 3ZM6.5 12h.2M9 7.9h.2m4-1h.2M17 10h.2',
+  spin:'M20 8a8.5 8.5 0 1 0 0 8m.5-13v6h-6',
+  addfile:'M5 21V3h10l4 4v14H5ZM15 3v5h4m-10 6h6m-3-3v6',
+  eye:'M2 12q10-15 20 0-10 15-20 0Zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+  paper:'M5 2.5h9l5 5v14H5zM14 3v5h5m-10 4h6m-6 4h6',
+  picture:'M3 4.5h18v15H3zM3 17l6-6 5 5 3-3 4 4M17 9a1 1 0 1 1-2 0 1 1 0 1 1 2 0Z',
+  table:'M3 4.5h18v15H3zM3 9h18M3 14h18M9 9v10M15 9v10',
+  ruler:'m3 16 13-13 5 5-13 13Zm4-4 2 2m1-5 2 2m1-5 2 2',
+  play:'M7 4v16l13-8Z',pause:'M7 5v14M17 5v14',
+  warn:'M12 3 2 21h20ZM12 10v4m0 3v.2',
+  info:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 11v5m0-9v.2',
+  spool:'M5 3h14M5 21h14M7 3v18M17 3v18m-10-12 10-4M7 14l10-4M7 19l10-4',
+  full:'M4 10V4h6M14 4h6v6M20 14v6h-6M4 14v6h6',
+  snip:'M9 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM9 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM8.6 8.5 20.5 18M8.6 15.5 20.5 6',
+  collapse:'M10 4v6H4m16 0h-6V4M10 20v-6H4m16 0h-6v6'
+}
+export const icon = (name,size=18) => '<svg class="icon" aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(name==='grid'?3.1:1.8)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>'
+export function hydrateIcons(root) {
+  root.querySelectorAll('i[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon,Number(el.dataset.size)||18))
+}

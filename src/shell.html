@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fafaf8">
+<title>里针 · Stitchback</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M4 6L35 35M36 4 5 35' stroke='%23bb4227' stroke-width='4' stroke-dasharray='19 5'/%3E%3C/svg%3E">
+<style>/*@STYLES*/</style>
+</head>
+<body>
+<noscript>请使用启用 JavaScript 的新版 Edge 或 Chrome 离线打开此文件。</noscript>
+<header>
+  <h1 class="brand">
+    <svg class="mark" aria-hidden="true" viewBox="0 0 42 42" width="39" height="39" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke="#1b2c42" stroke-width="2.4" d="M5 37 29 6c5.3-6.3 11.4-.2 5.3 5.2Z"/>
+      <path d="m29.4 10.8 2.4-2.2" stroke="#1b2c42" stroke-width="2.1"/>
+      <path d="M31 9.4C11.1-2 .4 8.7 8.4 15.7c5.7 5 20.8 5.7 23.1 13.6 1.8 6.1-6.4 9.9-12.8 6.2" stroke="#c14e31" stroke-width="2.6"/>
+    </svg>
+    <span>里针</span><span class="wordmark" lang="en">STITCHBACK</span>
+  </h1>
+  <div class="project-id">
+    <button id="name" data-do="rename" title="修改作品名" aria-label="修改作品名"><span id="title"></span><i data-icon="pencil" data-size="15"></i></button>
+    <span id="saved" role="status"></span>
+  </div>
+  <nav aria-label="作品">
+    <button id="quick-practice" data-do="startLesson" title="用三行针练习，不改动当前草稿"><i data-icon="follow" data-size="17"></i>十二针练习</button>
+    <button data-do="leaveLesson" class="leave" hidden><i data-icon="left" data-size="16"></i>退出练习</button>
+    <button data-do="help" aria-label="使用指南" title="使用指南 (?)" class="ib"><i data-icon="help" data-size="20"></i></button>
+    <span class="sep"></span>
+    <button data-do="open" title="打开工程 (Ctrl+O)" aria-label="打开工程"><i data-icon="folder"></i><span>打开</span></button>
+    <button data-do="save" title="保存工程文件 (Ctrl+S)" aria-label="保存工程文件"><i data-icon="save"></i><span>保存</span></button>
+    <button data-do="export" class="primary" title="导出纸样、效果图或清单"><i data-icon="export"></i>导出<span>图纸</span></button>
+  </nav>
+  <input type="file" id="openFile" accept=".json,application/json" hidden>
+</header>
+<div id="draft-alert" role="alert" hidden>
+  <span id="draft-issue"></span>
+  <button class="link" data-do="save">另存本窗口工程</button>
+  <button class="link" data-do="reopen">载入最新草稿</button>
+  <button class="link" data-do="recover">替换旧草稿</button>
+</div>
+<main>
+  <section class="workspace" aria-label="绣样画布">
+    <div class="viewbar">
+      <div class="bar">
+        <button data-do="undo" aria-label="撤销" title="撤销 (Ctrl+Z)" class="ib" disabled><i data-icon="undo"></i></button>
+        <button data-do="redo" aria-label="重做" title="重做 (Ctrl+Y)" class="ib" disabled><i data-icon="redo"></i></button>
+      </div>
+      <div class="bar faces" role="group" aria-label="布面">
+        <button data-face="front" aria-pressed="true" title="查看正面 (F)">正面</button>
+        <button data-face="back" aria-pressed="false" title="左右翻面，看背线 (F)"><i data-icon="flip" data-size="16"></i>背面</button>
+      </div>
+      <div class="bar zoom">
+        <button aria-label="缩小" title="缩小 (-)" class="ib" data-do="out"><i data-icon="minus" data-size="16"></i></button>
+        <button aria-label="恢复适应大小" data-do="fit" id="zoom" title="相对适应大小的倍率，点击复位">100%</button>
+        <button aria-label="放大" title="放大 (+)" class="ib" data-do="in"><i data-icon="add" data-size="16"></i></button>
+        <span class="sep"></span>
+        <button aria-label="适应画布" title="适应画布 (0)" class="ib" data-do="fit"><i data-icon="fit"></i></button>
+      </div>
+    </div>
+    <div id="stage" tabindex="0" role="application" aria-label="绣样编辑区，按问号查看键盘操作" aria-describedby="hint">
+      <div id="piece">
+        <canvas id="fabric" aria-hidden="true"></canvas>
+        <div id="fallback" aria-hidden="true" hidden></div>
+        <svg id="overlay" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="none">
+          <g id="grid"></g><g id="marks"></g><g id="preview"></g>
+        </svg>
+        <div class="measure length" aria-hidden="true"><span></span></div>
+        <div class="measure height" aria-hidden="true"><span></span></div>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="bar editing" role="group" aria-label="编辑工具">
+        <button data-tool="hand" title="移动画布 (H)" aria-label="移动画布"><i data-icon="pan" data-size="19"></i><span>移动</span></button>
+        <button data-tool="pen" title="下针或改色 (P)" aria-label="下针或改色"><i data-icon="needle" data-size="20"></i><span>下针</span></button>
+        <button data-tool="erase" title="拆线 (E)" aria-label="拆线"><i data-icon="eraser" data-size="19"></i><span>拆线</span></button>
+        <span class="sep"></span>
+        <div id="pens" role="group" aria-label="下针线色"></div>
+        <span class="sep"></span>
+        <button data-do="grid" title="针孔网格 (G)" aria-label="针孔网格" class="ib"><i data-icon="grid"></i></button>
+      </div>
+      <div class="bar following" hidden>
+        <button data-do="prev" aria-label="退回一针" title="退回一针 (←)"><i data-icon="left" data-size="16"></i>上针</button>
+        <button data-do="next" class="on"><i data-icon="check"></i>完成这一针</button>
+        <button data-do="ahead" hidden aria-label="后针，预览后一针">后针<i data-icon="right" data-size="16"></i></button>
+        <button data-do="locate" aria-label="定位到下一针" class="ib" title="定位到下一针"><i data-icon="fit"></i></button>
+      </div>
+      <div class="bar inspect" hidden>
+        <button data-do="ghost"><i data-icon="columns"></i><span>正背对位</span></button>
+        <span class="sep"></span>
+        <button data-do="highlight" title="在背面高亮最长的浮线"><i data-icon="eye"></i>最长背线 <span id="max-float"></span></button>
+        <span class="sep"></span>
+        <button data-do="inspect" title="逐段查看或在指定位置换线"><i data-icon="snip"></i>分线</button>
+      </div>
+      <div class="bar picking" hidden>
+        <button class="ib" data-do="linkPrev" aria-label="上一段背线" title="上一段背线 (←)"><i data-icon="left" data-size="16"></i></button>
+        <span id="selected-link" aria-live="polite"></span>
+        <button class="ib" data-do="linkNext" aria-label="下一段背线" title="下一段背线 (→)"><i data-icon="right" data-size="16"></i></button>
+        <button class="on" data-do="split"></button>
+        <button class="ib" data-do="unpick" aria-label="退出分线" title="退出分线 (Esc)"><i data-icon="close" data-size="17"></i></button>
+      </div>
+      <div id="hint"></div>
+      <div id="needle-now" hidden></div>
+    </div>
+  </section>
+  <aside aria-label="绣样设置">
+    <div class="tabs" role="group" aria-label="工作模式">
+      <button data-tab="design"><i data-icon="swatch"></i>图样</button>
+      <button data-tab="route"><i data-icon="route"></i>走线</button>
+      <button data-tab="guide"><i data-icon="follow"></i>跟绣</button>
+    </div>
+    <div id="side-scroll">
+      <div id="design">
+        <section>
+          <div class="split"><h2>图样库</h2><div class="row"><button class="link" data-do="blank" title="新建空白绣样"><i data-icon="add" data-size="15"></i>新建空白</button><span class="sep"></span><button class="link" data-do="library">全部 12 款<i data-icon="right" data-size="13"></i></button></div></div>
+          <div class="library" id="samples"></div>
+        </section>
+        <section>
+          <div class="split"><h2>布与线</h2><button class="link" data-do="palette"><i data-icon="palette" data-size="16"></i>配色方案</button></div>
+          <div id="swatches" role="group" aria-label="修改颜色"></div>
+          <div id="contrast" class="notice" hidden></div>
+        </section>
+        <section>
+          <div class="split"><h2>图样尺寸</h2><span id="dimensions"></span></div>
+          <div class="pair" id="size-fields"></div>
+          <div class="slider"><label for="pitch">格距</label><input type="range" id="pitch" min="2" max="8" step=".5"><label class="exact"><input aria-label="格距毫米数" type="number" inputmode="decimal" data-exact="pitch" min="2" max="8" step=".5" title="2 至 8 毫米，每次 0.5 毫米">mm</label></div>
+        </section>
+      </div>
+      <div id="route" hidden>
+        <div id="walkthrough" hidden>
+          <div class="split"><h2></h2><button class="link" data-do="lessonStep"></button></div>
+          <p></p>
+        </div>
+        <section>
+          <div class="split"><h2>走线方式</h2><button class="link" data-do="explain">计算说明 <i data-icon="info" data-size="15"></i></button></div>
+          <div id="options" role="group" aria-label="走线方式"></div>
+          <p id="delta"></p>
+        </section>
+        <section>
+          <div class="split"><h2>背面浮线</h2><span class="muted" id="back-count"></span></div>
+          <div class="slider"><label for="limit">跨度上限</label><input id="limit" type="range" step=".5" min="3" max="60"><label class="exact"><input aria-label="跨度上限毫米数" type="number" inputmode="decimal" data-exact="limit" min="3" max="60" step=".5" title="3 至 60 毫米，每次 0.5 毫米">mm</label></div>
+          <div id="float-info"></div>
+          <div class="split" id="manual" hidden>
+            <span class="muted"></span>
+            <button class="link" data-do="clearCuts">清除标记</button>
+          </div>
+        </section>
+        <section>
+          <div class="split"><h2>裁线设置</h2><span class="muted">毫米 mm</span></div>
+          <div class="pair" id="cut-fields"></div>
+          <div id="lengths"></div>
+        </section>
+      </div>
+      <div id="guide" hidden>
+        <section>
+          <div class="split"><h2>跟绣进度</h2><button data-do="restart" class="link"><i data-icon="spin" data-size="15"></i>重置</button></div>
+          <div id="status" aria-live="polite"></div>
+          <div class="guide-seek"><label for="seek">预览针位</label><input type="range" min="1" id="seek" aria-label="预览针位，不改变进度"></div>
+        </section>
+        <section id="where"></section>
+        <section id="instructions"></section>
+      </div>
+    </div>
+    <footer>
+      <div id="summary"></div>
+      <button data-do="forward" class="wide"></button>
+    </footer>
+  </aside>
+</main>
+<dialog aria-labelledby="modal-title" id="modal">
+  <div class="modal-head split"><h2 id="modal-title"></h2><button aria-label="关闭" class="ib" data-do="close"><i data-icon="close" data-size="20"></i></button></div>
+  <div id="content"></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script>/*@APP*/</script>
+</body>
+</html>

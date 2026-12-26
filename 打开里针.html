@@ -1,0 +1,3392 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fafaf8">
+<title>里针 · Stitchback</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M4 6L35 35M36 4 5 35' stroke='%23bb4227' stroke-width='4' stroke-dasharray='19 5'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+:root{
+  --ink:#1b293b;--soft:#576271;--line:#e4e6e8;--accent:#bc472d;--hot:#ad3b24;--tint:#fbede7;
+  --mist:#f2f4f5;--panel:clamp(338px,25.6vw,390px);--pad:clamp(20px,1.8vw,29px);
+  --surface:#edeeeb;--raise:0 1px 2px #15213506,0 3px 9px #15213508;
+  font:14px/1.5 "Segoe UI","Microsoft YaHei UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);background:var(--surface);font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased
+}
+body,h1,h2,h3,p{margin:0}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+button,input,select{font:inherit;color:inherit;accent-color:var(--accent);min-width:0}
+button{cursor:pointer;min-height:34px;border:0;outline-offset:3px;border-radius:7px;padding:6px 10px;
+  background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;font-weight:500;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:hover{background:var(--mist)}
+button:disabled{cursor:default;color:#99a0aa;background:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible,#stage:focus-visible{outline:3px solid #2b72ba;outline-offset:2px}
+[hidden]{display:none!important}
+.icon{display:block;flex:none}
+.ib{padding:6px;min-width:34px}
+.sep{display:block;align-self:center;width:1px;height:18px;background:#dadee2;margin:0 5px;flex:none}
+button.primary,button.wide,button.on{color:#fff;background:var(--ink);font-weight:600}
+button.primary,button.wide{padding:0 18px;height:40px;border-radius:9px}
+button.primary{background:var(--accent);gap:0}
+button.primary .icon{margin-right:8px}
+button.primary:hover{background:var(--hot)}
+button.wide{width:100%;height:43px;gap:10px;font-size:14px}
+button.wide:hover,button.on:hover{background:#30435b}
+button.wide:disabled,button.on:disabled,button.primary:disabled{background:#e2e5e8;color:#636d7a}
+.link{color:var(--soft);min-height:30px;font-size:13px;padding:0 4px;gap:4px}
+.link:hover,.link[aria-pressed=true]{color:var(--hot);background:var(--tint)}
+.split,.row{display:flex;align-items:center;gap:8px}
+.split{justify-content:space-between}
+.muted{color:var(--soft);font-size:13px}
+strong,b{font-weight:600}
+header{flex:none;height:70px;display:flex;align-items:center;background:white;border-bottom:1px solid var(--line);padding:0 26px;z-index:3}
+.brand{display:flex;align-items:center;font-size:23px;font-weight:700;white-space:nowrap;letter-spacing:1.2px;line-height:1.12}
+.mark{margin-right:9px}
+.wordmark{font:700 12px/1.1 "Segoe UI",Arial,sans-serif;letter-spacing:2px;margin:5px 0 0 10px}
+.project-id{display:flex;align-items:center;border-left:1px solid #d6d9dc;margin-left:25px;padding-left:16px;gap:6px;height:24px;min-width:0;flex:1}
+#name{font-size:15px;font-weight:600;min-width:0;letter-spacing:.2px;max-width:50%}
+#title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#name .icon{color:var(--soft)}
+#saved{font-size:12px;display:flex;align-items:center;gap:5px;color:var(--soft);white-space:nowrap}
+#saved svg{color:#477966}
+#saved.error,#saved.error svg{color:#a03621}
+#draft-alert{padding:6px 14px;display:flex;justify-content:center;align-items:center;gap:4px 15px;flex-wrap:wrap;flex:none;color:#812f18;background:#fff0df;font-size:13px}
+#draft-alert .link{color:#8b341f;text-decoration:underline}
+nav{display:flex;align-items:center;gap:8px}
+nav .primary{margin-left:8px}
+#quick-practice{color:var(--hot);font-size:13px}
+#quick-practice:hover,.leave{color:var(--hot);background:var(--tint)}
+button.leave{padding-inline:9px;gap:3px}
+#walkthrough{margin:14px 0 0;padding:11px 13px 14px;border-radius:10px;background:#fcf1eb}
+#walkthrough h2{font-size:14px}
+#walkthrough .link{font-size:13px;font-weight:650;background:white;color:var(--hot);border:1px solid #ebc9b9;padding:0 9px}
+#walkthrough .link:hover{background:#fff8f5;border-color:var(--accent)}
+#walkthrough p{font-size:13px;margin-top:6px;color:#553e37;line-height:1.62}
+#needle-now{display:none}
+main{display:grid;grid-template-columns:minmax(0,1fr) var(--panel);flex:1;min-height:0}
+.workspace{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;isolation:isolate;
+  background:radial-gradient(ellipse at 36% 35%,#f6f6f3 0,transparent 86%),var(--surface)}
+.workspace:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#4350561a .7px,transparent .9px);background-size:19px 19px;z-index:-1}
+.viewbar{display:grid;align-items:center;grid-template-columns:1fr auto 1fr;gap:8px;padding:22px 25px 0;position:relative;z-index:1}
+.bar{display:flex;align-items:center;width:max-content;max-width:100%;gap:3px;background:#fff;border-radius:11px;box-shadow:var(--raise);padding:4px;border:1px solid #dfe2e2}
+.viewbar .bar{min-height:42px}
+.viewbar .ib{min-height:32px;min-width:34px;padding:6px}
+.faces button{padding:5px 18px;min-height:32px;font-weight:600;letter-spacing:.1px;gap:6px;color:var(--soft)}
+.faces button[aria-pressed=true]{background:var(--ink);color:#fff}
+.zoom{justify-self:end;gap:0}
+.zoom .sep{margin:0 2px;height:15px}
+#zoom{font-size:13px;font-weight:600;min-height:32px;width:49px;padding:0}
+#stage{flex:1;position:relative;min-height:0;touch-action:none;user-select:none;-webkit-user-select:none;outline-offset:-3px;overflow:clip}
+#stage:focus-visible{outline-offset:-5px}
+#stage[data-tool=pen],#stage[data-tool=erase]{cursor:crosshair}
+#stage[data-tool=hand] #piece{cursor:grab}
+#stage.pan #piece,#stage.pan{cursor:grabbing}
+#piece{position:absolute}
+#piece:before{content:"";position:absolute;inset:1%;z-index:-1;background:#1a2231;box-shadow:0 2px 5px 2px #16233433,2px 12px 18px #12203128,6px 24px 45px -16px #1523363b}
+#fabric,#fallback,#fallback svg,#overlay{width:100%;height:100%;display:block;position:absolute;inset:0;pointer-events:none}
+.measure{position:absolute;display:flex;align-items:center;justify-content:center;gap:12px;line-height:1;color:#53616d;white-space:nowrap;font:500 12px/1.1 "Segoe UI",sans-serif;letter-spacing:.3px}
+.measure:before,.measure:after{height:8px;content:'';flex:1;min-width:2px;
+  background:linear-gradient(#a6b0b4 0 0) left center/1px 8px no-repeat,linear-gradient(#a6b0b4 0 0) center/100% 1px no-repeat}
+.measure:after{transform:rotate(180deg)}
+.length{top:-28px}
+.height{left:-33px;transform:translate(-50%,-50%) rotate(-90deg);top:50%}
+.controls{display:grid;grid-template-rows:52px 19px;align-items:center;justify-items:center;gap:11px;padding:0 10px 18px;z-index:1;pointer-events:none}
+.controls .bar{pointer-events:auto;box-shadow:0 1px 3px #1521350a,0 6px 26px #15213510;border-radius:13px;padding:6px;gap:4px}
+.controls button{height:38px;padding-inline:12px;font-size:13px;gap:6px;border-radius:8px}
+.controls button[aria-pressed=true]{background:var(--ink);color:#fff}
+.controls .sep{height:22px;margin:0 5px}
+.picking .ib{padding-inline:6px}
+#selected-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;min-width:110px}
+#manual{margin-top:5px}
+.controls #pens{display:flex;align-items:center}
+#pens button{padding:0;min-width:34px;position:relative}
+#pens button:before{content:"";width:21px;height:21px;background:var(--c);border-radius:50%;box-shadow:inset 0 0 0 1px #162a3d24}
+#pens button[aria-pressed=true]{background:none}
+#pens button[aria-pressed=true]:before{outline:1.8px solid var(--ink);outline-offset:2px}
+#hint{grid-row:2;font-size:12.5px;line-height:19px;color:#54606c;text-align:center}
+aside{display:flex;flex-direction:column;background:white;border-left:1px solid var(--line);min-width:0;position:relative;min-height:0}
+.tabs{display:flex;align-items:stretch;border-bottom:1px solid var(--line);height:62px;flex:none;padding:0 var(--pad);justify-content:space-between}
+.tabs button{position:relative;color:var(--soft);border-radius:0;padding:0 9px;gap:7px;font-size:15px;font-weight:500}
+.tabs button[aria-pressed=true]{color:var(--accent);font-weight:700}
+.tabs button[aria-pressed=true]:after{position:absolute;content:"";bottom:-1px;left:0;right:0;height:3px;border-radius:8px 8px 0 0;background:currentColor}
+.tabs button:hover{background:transparent;color:var(--accent)}
+#side-scroll{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#dcdfe3 transparent;flex:1;min-height:0;padding:0 var(--pad)}
+aside section{padding:20px 0 22px}
+aside section+section{border-top:1px solid var(--line)}
+h2{font-weight:650;letter-spacing:.3px;font-size:15px}
+section>.split:first-child{min-height:30px;margin-bottom:13px}
+.library{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px}
+.library button{min-width:0;display:flex;flex-direction:column;gap:6px;border-radius:6px;padding:0;font-size:13px;color:var(--soft);position:relative}
+.library button:hover{background:transparent;color:var(--hot)}
+.library .sample{display:block;position:relative;width:100%;aspect-ratio:1.52;border-radius:7px;overflow:hidden}
+.sample canvas,.sample svg{width:100%;height:100%;display:block;object-fit:cover}
+.library button:hover .sample{outline:2px solid #c9cdd2;outline-offset:2px}
+.library button[aria-pressed=true]{color:var(--hot);font-weight:600}
+.library button[aria-pressed=true] .sample{outline:2px solid var(--accent);outline-offset:2px}
+#design .row{gap:3px}
+#design .row .sep{height:12px}
+#swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-inline:-8px}
+#swatches button{padding:4px 0;flex-direction:column;gap:6px;font-size:12.5px;color:var(--soft)}
+.dye{display:block;width:43px;height:43px;border-radius:50%;
+  background:repeating-linear-gradient(-34deg,#040f202e 0px,transparent 1px,#fff3 2px,transparent 3px),var(--c);
+  box-shadow:inset 2px 3px 5px #ffffff20,inset -2px -3px 5px #111c331f,inset 0 0 0 1px #14233317,0 1px 3px #1a25351a}
+.dye.cloth{border-radius:8px;background:repeating-linear-gradient(#0a16242b 0px,transparent 1px,#fff2 2px,transparent 3px),repeating-linear-gradient(90deg,#01112425 0px,transparent 1px,#fff2 2px,transparent 3px),var(--c)}
+#dimensions{color:var(--soft);font-weight:500;font-size:13px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.pair label{font-size:13px;color:var(--soft);display:block;margin-bottom:7px}
+.number{display:flex;align-items:center;border:1px solid #d9dee3;border-radius:8px;min-height:38px;padding:1px}
+.number input{text-align:center;font-weight:600;border:0;background:transparent;width:100%;height:30px;min-width:0;appearance:textfield}
+.number input::-webkit-outer-spin-button,.number input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.number button{width:34px;flex:none;min-width:32px}
+.slider{display:flex;align-items:center;font-size:13px;gap:14px;color:var(--soft);margin-top:17px}
+input[type=range]{appearance:none;-webkit-appearance:none;margin:0;border:0;height:24px;width:100%;min-width:32px;cursor:pointer;background:linear-gradient(90deg,var(--accent) var(--value,50%),#e4e7e9 var(--value,50%)) center/100% 4px no-repeat}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;background:var(--accent);box-shadow:0 1px 3px #0002;border-radius:50%;border:2px solid #fff;outline:1px solid var(--accent)}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;background:var(--accent);border-radius:50%;border:2px solid #fff;outline:1px solid var(--accent)}
+.slider label{flex:none;white-space:nowrap}
+.exact{display:flex;align-items:center;gap:5px}
+.exact input{font-size:14px;color:var(--ink);font-weight:600;width:49px;text-align:center;border:1px solid #d9dee3;background:transparent;border-radius:7px;height:32px;appearance:textfield}
+.exact input::-webkit-inner-spin-button,.exact input::-webkit-outer-spin-button{appearance:none;margin:0}
+footer{border-top:1px solid var(--line);padding:15px var(--pad) 21px;flex:none;background:#fff}
+#summary{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;color:var(--soft);font-size:13px}
+#summary>*{white-space:nowrap}
+#summary b{font-size:16px;color:var(--ink);letter-spacing:.25px}
+#summary i{height:12px;width:1px;background:#dfe2e5}
+#options{display:grid;gap:10px}
+.option{width:100%;display:flex;justify-content:flex-start;text-align:left;border-radius:10px;border:1px solid #d7dce0;padding:12px;gap:11px;white-space:normal}
+.option:before{content:"";border-radius:50%;width:14px;height:14px;border:1px solid #a5adb6;flex:none}
+.option[aria-pressed=true]{border-color:var(--accent);background:#fff8f5}
+.option[aria-pressed=true]:before{background:var(--accent);box-shadow:inset 0 0 0 3px #fff;border:1px solid var(--accent)}
+.option>span{flex:1;min-width:0}
+.option b{display:block}
+.option small{font-size:12px;color:var(--soft);display:block;margin-top:3px;font-weight:400}
+.option .result{text-align:right;flex:none}
+#delta,#float-info,#guide p{font-size:13px;color:var(--soft);line-height:1.75;margin-top:12px;overflow-wrap:anywhere}
+#float-info b,#delta b{color:var(--ink)}
+#float-info button{margin-left:5px}
+#lengths{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+#lengths .row{display:grid;gap:2px;grid-template-columns:auto;justify-items:center;font-size:13px;white-space:nowrap;position:relative}
+#lengths .row+div:before{content:"";position:absolute;left:0;top:10%;height:80%;width:1px;background:var(--line)}
+#lengths .row span:first-child{display:flex;align-items:center;gap:5px}
+#lengths b{grid-row:2}
+.dot{display:inline-block;vertical-align:middle;width:14px;height:14px;border:1px solid #0001;border-radius:50%;background:var(--c);flex:none}
+.notice{margin-top:10px;padding:10px 12px;font-size:12.5px;background:#fff4ec;border-radius:7px;color:#88341b;line-height:1.65;white-space:normal}
+#guide #status{margin-bottom:6px}
+.guide-seek{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:13px;white-space:nowrap}
+.viewing{color:var(--hot);font-weight:600}
+#status b{font-size:25px;letter-spacing:-.6px}
+#where select{width:100%;padding:9px 10px;border:1px solid #dce0e4;border-radius:8px;font-weight:600;background:#fff}
+#where h3{margin:14px 0 6px;font-size:15px}
+#where .nav-run{display:flex;gap:6px;align-items:center;margin:10px -5px}
+#where .dot{width:21px;height:21px}
+#instructions h3{font-size:16px;margin-bottom:12px}
+#instructions .step{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px;margin-bottom:13px}
+.step b{font-size:15px}
+.step span{background:var(--ink);color:white;padding:3px 9px;border-radius:6px}
+.step:first-of-type span{background:var(--accent)}
+dialog{padding:0;max-width:calc(100vw - 32px);width:480px;max-height:min(88dvh,860px);border-radius:17px;border:0;color:var(--ink);background:white;box-shadow:0 24px 80px #0819333b;overscroll-behavior:contain}
+dialog::backdrop{background:#0a172b59}
+dialog.large{width:630px}
+.modal-head{padding:20px 25px 10px;position:sticky;top:0;background:white;z-index:2}
+.modal-head h2{font-size:19px}
+#content{padding:6px 26px 25px}
+#content p{font-size:14px;line-height:1.8;color:var(--soft);margin-bottom:13px}
+#content h3{font-size:15px;margin:16px 0 5px}
+.lesson{padding:12px 16px;border-radius:10px;background:#f5f6f7}
+.lesson .link{color:var(--hot);font-size:15px;font-weight:650;padding-inline:0;margin-bottom:3px}
+#content .lesson p{margin:0;color:var(--ink)}
+#content .library{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:9px;align-items:center;margin-top:20px}
+.actions .link{margin-right:auto}
+.text-input{display:block;width:100%;padding:11px;border:1px solid #ced4d8;border-radius:8px}
+.colours{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 9px;margin:15px 0 22px}
+.colours button,.palette{box-shadow:inset 0 0 0 1px #1620331a}
+.colours button{width:100%;min-height:36px;aspect-ratio:1.15;background:var(--c)}
+input[type=color]{padding:0;border:0;min-width:54px;height:44px;cursor:pointer;background:none}
+.palette{width:100%;display:flex;gap:0;overflow:hidden;border-radius:7px;padding:6px;margin:6px 0}
+.palette i{flex:1;height:26px;background:var(--c);border:1px solid #1111}
+.palette i:first-of-type{flex:1.8;border-radius:4px 0 0 4px}
+.palette i:last-child{border-radius:0 4px 4px 0}
+.palette b{width:72px}
+.output{width:100%;padding:12px 10px;display:flex;justify-content:flex-start;text-align:left;white-space:normal;gap:14px;margin:2px 0}
+.output span{flex:1}
+.output .icon:first-child{color:var(--accent)}
+.output small{font-size:13px;color:var(--soft);display:block;font-weight:400}
+.output b{font-size:15px}
+kbd{display:inline-block;font:600 12px/1.4 "Segoe UI",sans-serif;padding:2px 5px;border:1px solid #d7dce3;background:#f4f5f6;border-radius:5px}
+#toast{position:fixed;bottom:117px;left:calc(50% - var(--panel) / 2);transform:translateX(-50%);padding:10px 18px;background:#162537;color:white;max-width:min(500px,90vw);border-radius:9px;font-size:14px;z-index:9;pointer-events:none;box-shadow:var(--raise);overflow-wrap:anywhere}
+@media (prefers-reduced-motion:no-preference) {
+  button{transition:color .14s,background-color .14s,box-shadow .14s,border-color .14s}
+  dialog[open]{animation:unfold .16s ease-out}
+  @keyframes unfold{from{opacity:.2;transform:translateY(6px)}}
+}
+@media (min-height:890px) and (min-width:821px){
+  #route section{padding-block:17px}
+  #route .slider{margin-top:12px}
+  #lengths{margin-top:14px}
+}
+@media (max-height:889px) and (min-width:821px){
+  :root{--panel:clamp(314px,25.6vw,358px)}
+  header{height:62px}
+  .tabs{height:54px}
+  aside section{padding:13px 0 15px}
+  section>.split:first-child{margin-bottom:9px}
+  .library{gap:10px}
+  .library .sample{aspect-ratio:1.72}
+  .library button{gap:4px}
+  .dye{width:36px;height:36px}
+  #swatches button{padding:0;gap:5px}
+  .slider{margin-top:12px}
+  footer{padding-block:11px 15px}
+  #summary{margin-bottom:9px}
+  .viewbar{padding-top:16px}
+  .controls{padding-bottom:12px;gap:8px}
+  #route section{padding-block:11px}
+  #route section>.split:first-child{margin-bottom:6px}
+  #route .option{padding-block:9px}
+  #lengths{margin-top:12px}
+  #delta,#float-info,#route .slider{margin-top:9px}
+}
+@media (min-height:818px) and (max-height:889px) and (min-width:821px){
+  aside section{padding-block:18px}
+  #route section{padding-block:16px}
+  .library .sample{aspect-ratio:1.58}
+  .library{row-gap:14px}
+  .dye{width:40px;height:40px}
+}
+@media (max-height:765px) and (min-width:821px){
+  aside section{padding-block:9px}
+  #route section{padding-block:8px}
+  #side-scroll .split:first-child{margin-bottom:6px}
+  #route .option{padding-block:7px}
+  .library .sample{aspect-ratio:1.95}
+  .library{row-gap:7px}
+  .dye{width:33px;height:33px}
+  #lengths .row .muted{display:none}
+  #guide p{margin-top:8px}
+  #route .slider,#float-info,#delta{margin-top:5px}
+}
+@media (max-width:1100px){
+  :root{--panel:311px;--pad:18px}
+  header{padding-inline:16px}
+  nav{gap:2px}
+  #name{max-width:60%}
+  .wordmark{display:none}
+  .viewbar{padding-inline:15px}
+  .faces button{padding-inline:12px}
+  .controls button{padding-inline:8px}
+  .controls .bar{gap:0}
+}
+@media (max-width:960px) {
+  #saved{font-size:0}
+  .controls .editing button span,.zoom .sep,.zoom [data-do=fit].ib{display:none}
+  .viewbar .ib{min-width:30px}
+}
+@media (max-width:820px){
+  :root{--panel:100%;--pad:21px}
+  header{height:56px;padding-inline:14px}
+  .brand{font-size:20px}
+  .mark{height:31px;width:31px;margin-right:6px}
+  .project-id{margin-left:13px;padding-left:5px;gap:0}
+  #name{max-width:100%;font-size:14px;gap:5px}
+  #saved{display:none}
+  nav .sep,nav span{display:none}
+  nav button{padding-inline:7px;min-width:35px;min-height:40px}
+  nav .primary{margin-left:4px;padding-inline:12px;height:36px;min-height:36px}
+  main{display:grid;grid-template-columns:1fr;grid-template-rows:minmax(286px,55%) minmax(0,1fr)}
+  .viewbar{padding:10px 14px 0;gap:4px}
+  .bar{gap:0;padding:3px;border-radius:9px}
+  .viewbar .bar{min-height:38px}
+  .faces button{font-size:13px;padding-inline:10px}
+  .controls{padding:0 6px 10px;gap:5px;grid-template-rows:46px 19px}
+  .controls .bar{padding:4px}
+  .controls button{height:36px;min-width:37px;gap:4px}
+  .controls #hint{font-size:12px;line-height:17px;min-height:17px}
+  .measure{font-size:11px;gap:7px}
+  .length{top:-21px}
+  .height{left:-23px}
+  aside{border:0;border-top:1px solid var(--line)}
+  .tabs{height:47px;justify-content:space-around;padding-inline:10px}
+  .tabs button{font-size:14px}
+  aside section{padding:13px 0 17px}
+  section>.split:first-child{margin-bottom:8px}
+  #side-scroll{padding-bottom:15px}
+  footer{display:flex;align-items:center;gap:14px;padding:9px var(--pad) calc(9px + env(safe-area-inset-bottom))}
+  footer .wide{width:auto;height:39px;flex:none;padding:0 13px;gap:5px}
+  #summary{flex:1;margin:0}
+  .library{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+  .library .sample{aspect-ratio:1.45}
+  .library button{font-size:12.5px;gap:4px}
+  .controls .inspect button{white-space:nowrap}
+  #hint{max-width:100%;text-wrap:balance}
+  #toast{left:50%;bottom:73px;min-width:max-content}
+}
+@media (max-width:570px){
+  .controls .inspect button{gap:4px;padding-inline:6px}
+  .inspect button span#max-float{display:none}
+  .picking button{font-size:13px;gap:4px}
+  #selected-link{font-size:12px;min-width:0}
+  :root{--pad:16px}
+  .library{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 13px}
+  .library .sample{aspect-ratio:1.9}
+  #content .library{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  #content .library .sample{aspect-ratio:1.35}
+  #name .icon{display:none}
+  #summary{font-size:12px;gap:6px}
+  #summary b{font-size:14px}
+  footer{gap:11px}
+  .viewbar{padding-inline:10px}
+  .viewbar .ib{min-width:29px}
+  .viewbar button{padding-inline:4px}
+  .viewbar .faces button{padding-inline:10px}
+  #zoom{width:41px;font-size:12px}
+  .zoom .ib{min-width:27px}
+  #toast{min-width:0;width:max-content;text-align:center}
+  #content{padding:4px 18px 20px}
+  .modal-head{padding:12px 18px 6px}
+}
+@media (max-width:405px) {
+  header{padding-inline:8px}
+  .brand{letter-spacing:0;font-size:18px}
+  .mark{width:26px;height:26px;margin-right:4px}
+  .project-id{margin-left:8px;padding-left:0}
+  nav{gap:0}
+  nav .primary{font-size:13px;padding-inline:9px}
+  nav .primary .icon{margin-right:4px}
+  .controls button{min-width:34px;padding-inline:5px}
+  #pens button{min-width:30px}
+  .controls .sep{margin-inline:4px}
+  .controls .inspect button{gap:4px;font-size:12.5px}
+  .controls .inspect button .icon{width:16px}
+  .picking button{padding-inline:5px}
+  .picking [data-do=split] .icon{display:none}
+  .picking .ib{min-width:31px}
+  #hint{font-size:11px}
+  .faces button .icon{display:none}
+  #summary>*:nth-child(2),#summary>*:nth-child(3){display:none}
+  #summary{justify-content:space-evenly}
+}
+@media (max-width:820px),(max-height:600px),(pointer:coarse) {
+  .controls:has(#needle-now:not([hidden])) #hint{display:none}
+  #needle-now{display:flex;align-items:center;justify-content:center;gap:12px;grid-row:2;font-size:12px;white-space:nowrap}
+  #needle-now .dot{width:12px;height:12px;margin-top:-2px;box-shadow:0 0 0 1px #68748150}
+  #needle-now b{display:flex;gap:4px;align-items:center}
+  #needle-now span{font-weight:600}
+  #side-scroll{scrollbar-width:thin;scrollbar-gutter:auto}
+  #walkthrough{margin-top:9px}
+}
+@media (max-width:640px) {
+  #quick-practice{display:none}
+  .learning .project-id{display:none}
+  .learning nav{margin-left:auto}
+  .learning .leave{font-size:13px;padding-inline:6px}
+  .learning .leave .icon{display:none}
+  #hint{line-height:16px}
+}
+@media (max-width:405px) {
+  #needle-now{gap:8px;font-size:11.5px}
+  #needle-now .dot{display:none}
+  #hint{font-size:11px}
+}
+@media (max-width:820px) and (max-height:700px) {
+  header{height:50px}
+  .tabs{height:43px}
+  main{grid-template-rows:minmax(0,53%) minmax(0,1fr)}
+  footer{padding-block:6px}
+  .controls{padding-bottom:6px;gap:3px}
+  .viewbar{padding-top:6px}
+  #guide section{padding-block:8px}
+  #guide #status .split{min-height:auto}
+  #status b{font-size:19px}
+  #where .nav-run{margin-block:6px}
+  #guide #where h3{margin-top:6px}
+  #draft-alert{padding-block:2px;gap:0 8px;font-size:12px}
+  .library .sample{aspect-ratio:2}
+  .library{row-gap:7px}
+}
+/* Compact landscape. The controls remain reachable while the canvas consumes touch gestures. */
+@media (min-width:560px) and (max-height:575px) {
+  :root{--panel:clamp(262px,38vw,315px);--pad:12px}
+  header{height:46px;padding-inline:12px}
+  .brand{font-size:18px}
+  .mark{width:28px;height:28px}
+  .project-id{margin-left:10px;padding-left:6px}
+  main{grid-template-columns:minmax(0,1fr) var(--panel);grid-template-rows:minmax(0,1fr)}
+  aside{border-left:1px solid var(--line);border-top:0}
+  .tabs{height:40px;padding:0 9px;justify-content:space-around}
+  .tabs button{font-size:13px;padding:0 5px}
+  #side-scroll{overflow:auto;padding-bottom:8px}
+  #design section{padding-top:8px}
+  .library{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .library .sample{aspect-ratio:1.8}
+  .library button{font-size:12px;gap:2px}
+  .link{font-size:12px}
+  .pair{gap:8px}
+  .slider{gap:8px}
+  #guide .nav-run select{font-size:12px}
+  .viewbar{padding:5px 6px 0;gap:0}
+  .viewbar .bar{min-height:34px;padding:2px;gap:0}
+  .faces button{padding:4px 9px;font-size:13px}
+  .faces .icon{display:none}
+  .viewbar .ib{min-width:27px;min-height:30px;padding:4px}
+  #zoom{width:40px;padding:0}
+  .controls{padding:0 4px 4px;grid-template-rows:42px 17px;gap:3px}
+  .controls .bar{padding:3px;gap:1px}
+  .controls button{height:35px;min-width:31px;padding:4px 6px;font-size:12px}
+  .controls .sep{margin-inline:3px}
+  #pens button{min-width:30px}
+  .controls .inspect button #max-float{display:none}
+  .controls #hint{font-size:11px;line-height:16px}
+  #needle-now{gap:6px}
+  footer{display:flex;padding:6px var(--pad);gap:6px;align-items:center}
+  footer .wide{font-size:13px;min-width:105px;width:auto;padding:0 8px;height:36px;gap:4px}
+  #summary{flex:1;font-size:11px;gap:4px;justify-content:space-around;margin:0}
+  #summary b{font-size:13px}
+  #summary>*:nth-child(2),#summary>*:nth-child(3){display:none}
+  #toast{bottom:74px;left:calc(50% - var(--panel)/2);width:max-content;min-width:0;max-width:48vw}
+}
+@media (max-width:559px) and (max-height:480px){
+  body{overflow:auto}
+  main{min-height:450px}
+  #stage[data-tool=hand]{touch-action:pan-y}
+}
+</style>
+</head>
+<body>
+<noscript>请使用启用 JavaScript 的新版 Edge 或 Chrome 离线打开此文件。</noscript>
+<header>
+  <h1 class="brand">
+    <svg class="mark" aria-hidden="true" viewBox="0 0 42 42" width="39" height="39" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke="#1b2c42" stroke-width="2.4" d="M5 37 29 6c5.3-6.3 11.4-.2 5.3 5.2Z"/>
+      <path d="m29.4 10.8 2.4-2.2" stroke="#1b2c42" stroke-width="2.1"/>
+      <path d="M31 9.4C11.1-2 .4 8.7 8.4 15.7c5.7 5 20.8 5.7 23.1 13.6 1.8 6.1-6.4 9.9-12.8 6.2" stroke="#c14e31" stroke-width="2.6"/>
+    </svg>
+    <span>里针</span><span class="wordmark" lang="en">STITCHBACK</span>
+  </h1>
+  <div class="project-id">
+    <button id="name" data-do="rename" title="修改作品名" aria-label="修改作品名"><span id="title"></span><i data-icon="pencil" data-size="15"></i></button>
+    <span id="saved" role="status"></span>
+  </div>
+  <nav aria-label="作品">
+    <button id="quick-practice" data-do="startLesson" title="用三行针练习，不改动当前草稿"><i data-icon="follow" data-size="17"></i>十二针练习</button>
+    <button data-do="leaveLesson" class="leave" hidden><i data-icon="left" data-size="16"></i>退出练习</button>
+    <button data-do="help" aria-label="使用指南" title="使用指南 (?)" class="ib"><i data-icon="help" data-size="20"></i></button>
+    <span class="sep"></span>
+    <button data-do="open" title="打开工程 (Ctrl+O)" aria-label="打开工程"><i data-icon="folder"></i><span>打开</span></button>
+    <button data-do="save" title="保存工程文件 (Ctrl+S)" aria-label="保存工程文件"><i data-icon="save"></i><span>保存</span></button>
+    <button data-do="export" class="primary" title="导出纸样、效果图或清单"><i data-icon="export"></i>导出<span>图纸</span></button>
+  </nav>
+  <input type="file" id="openFile" accept=".json,application/json" hidden>
+</header>
+<div id="draft-alert" role="alert" hidden>
+  <span id="draft-issue"></span>
+  <button class="link" data-do="save">另存本窗口工程</button>
+  <button class="link" data-do="reopen">载入最新草稿</button>
+  <button class="link" data-do="recover">替换旧草稿</button>
+</div>
+<main>
+  <section class="workspace" aria-label="绣样画布">
+    <div class="viewbar">
+      <div class="bar">
+        <button data-do="undo" aria-label="撤销" title="撤销 (Ctrl+Z)" class="ib" disabled><i data-icon="undo"></i></button>
+        <button data-do="redo" aria-label="重做" title="重做 (Ctrl+Y)" class="ib" disabled><i data-icon="redo"></i></button>
+      </div>
+      <div class="bar faces" role="group" aria-label="布面">
+        <button data-face="front" aria-pressed="true" title="查看正面 (F)">正面</button>
+        <button data-face="back" aria-pressed="false" title="左右翻面，看背线 (F)"><i data-icon="flip" data-size="16"></i>背面</button>
+      </div>
+      <div class="bar zoom">
+        <button aria-label="缩小" title="缩小 (-)" class="ib" data-do="out"><i data-icon="minus" data-size="16"></i></button>
+        <button aria-label="恢复适应大小" data-do="fit" id="zoom" title="相对适应大小的倍率，点击复位">100%</button>
+        <button aria-label="放大" title="放大 (+)" class="ib" data-do="in"><i data-icon="add" data-size="16"></i></button>
+        <span class="sep"></span>
+        <button aria-label="适应画布" title="适应画布 (0)" class="ib" data-do="fit"><i data-icon="fit"></i></button>
+      </div>
+    </div>
+    <div id="stage" tabindex="0" role="application" aria-label="绣样编辑区，按问号查看键盘操作" aria-describedby="hint">
+      <div id="piece">
+        <canvas id="fabric" aria-hidden="true"></canvas>
+        <div id="fallback" aria-hidden="true" hidden></div>
+        <svg id="overlay" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="none">
+          <g id="grid"></g><g id="marks"></g><g id="preview"></g>
+        </svg>
+        <div class="measure length" aria-hidden="true"><span></span></div>
+        <div class="measure height" aria-hidden="true"><span></span></div>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="bar editing" role="group" aria-label="编辑工具">
+        <button data-tool="hand" title="移动画布 (H)" aria-label="移动画布"><i data-icon="pan" data-size="19"></i><span>移动</span></button>
+        <button data-tool="pen" title="下针或改色 (P)" aria-label="下针或改色"><i data-icon="needle" data-size="20"></i><span>下针</span></button>
+        <button data-tool="erase" title="拆线 (E)" aria-label="拆线"><i data-icon="eraser" data-size="19"></i><span>拆线</span></button>
+        <span class="sep"></span>
+        <div id="pens" role="group" aria-label="下针线色"></div>
+        <span class="sep"></span>
+        <button data-do="grid" title="针孔网格 (G)" aria-label="针孔网格" class="ib"><i data-icon="grid"></i></button>
+      </div>
+      <div class="bar following" hidden>
+        <button data-do="prev" aria-label="退回一针" title="退回一针 (←)"><i data-icon="left" data-size="16"></i>上针</button>
+        <button data-do="next" class="on"><i data-icon="check"></i>完成这一针</button>
+        <button data-do="ahead" hidden aria-label="后针，预览后一针">后针<i data-icon="right" data-size="16"></i></button>
+        <button data-do="locate" aria-label="定位到下一针" class="ib" title="定位到下一针"><i data-icon="fit"></i></button>
+      </div>
+      <div class="bar inspect" hidden>
+        <button data-do="ghost"><i data-icon="columns"></i><span>正背对位</span></button>
+        <span class="sep"></span>
+        <button data-do="highlight" title="在背面高亮最长的浮线"><i data-icon="eye"></i>最长背线 <span id="max-float"></span></button>
+        <span class="sep"></span>
+        <button data-do="inspect" title="逐段查看或在指定位置换线"><i data-icon="snip"></i>分线</button>
+      </div>
+      <div class="bar picking" hidden>
+        <button class="ib" data-do="linkPrev" aria-label="上一段背线" title="上一段背线 (←)"><i data-icon="left" data-size="16"></i></button>
+        <span id="selected-link" aria-live="polite"></span>
+        <button class="ib" data-do="linkNext" aria-label="下一段背线" title="下一段背线 (→)"><i data-icon="right" data-size="16"></i></button>
+        <button class="on" data-do="split"></button>
+        <button class="ib" data-do="unpick" aria-label="退出分线" title="退出分线 (Esc)"><i data-icon="close" data-size="17"></i></button>
+      </div>
+      <div id="hint"></div>
+      <div id="needle-now" hidden></div>
+    </div>
+  </section>
+  <aside aria-label="绣样设置">
+    <div class="tabs" role="group" aria-label="工作模式">
+      <button data-tab="design"><i data-icon="swatch"></i>图样</button>
+      <button data-tab="route"><i data-icon="route"></i>走线</button>
+      <button data-tab="guide"><i data-icon="follow"></i>跟绣</button>
+    </div>
+    <div id="side-scroll">
+      <div id="design">
+        <section>
+          <div class="split"><h2>图样库</h2><div class="row"><button class="link" data-do="blank" title="新建空白绣样"><i data-icon="add" data-size="15"></i>新建空白</button><span class="sep"></span><button class="link" data-do="library">全部 12 款<i data-icon="right" data-size="13"></i></button></div></div>
+          <div class="library" id="samples"></div>
+        </section>
+        <section>
+          <div class="split"><h2>布与线</h2><button class="link" data-do="palette"><i data-icon="palette" data-size="16"></i>配色方案</button></div>
+          <div id="swatches" role="group" aria-label="修改颜色"></div>
+          <div id="contrast" class="notice" hidden></div>
+        </section>
+        <section>
+          <div class="split"><h2>图样尺寸</h2><span id="dimensions"></span></div>
+          <div class="pair" id="size-fields"></div>
+          <div class="slider"><label for="pitch">格距</label><input type="range" id="pitch" min="2" max="8" step=".5"><label class="exact"><input aria-label="格距毫米数" type="number" inputmode="decimal" data-exact="pitch" min="2" max="8" step=".5" title="2 至 8 毫米，每次 0.5 毫米">mm</label></div>
+        </section>
+      </div>
+      <div id="route" hidden>
+        <div id="walkthrough" hidden>
+          <div class="split"><h2></h2><button class="link" data-do="lessonStep"></button></div>
+          <p></p>
+        </div>
+        <section>
+          <div class="split"><h2>走线方式</h2><button class="link" data-do="explain">计算说明 <i data-icon="info" data-size="15"></i></button></div>
+          <div id="options" role="group" aria-label="走线方式"></div>
+          <p id="delta"></p>
+        </section>
+        <section>
+          <div class="split"><h2>背面浮线</h2><span class="muted" id="back-count"></span></div>
+          <div class="slider"><label for="limit">跨度上限</label><input id="limit" type="range" step=".5" min="3" max="60"><label class="exact"><input aria-label="跨度上限毫米数" type="number" inputmode="decimal" data-exact="limit" min="3" max="60" step=".5" title="3 至 60 毫米，每次 0.5 毫米">mm</label></div>
+          <div id="float-info"></div>
+          <div class="split" id="manual" hidden>
+            <span class="muted"></span>
+            <button class="link" data-do="clearCuts">清除标记</button>
+          </div>
+        </section>
+        <section>
+          <div class="split"><h2>裁线设置</h2><span class="muted">毫米 mm</span></div>
+          <div class="pair" id="cut-fields"></div>
+          <div id="lengths"></div>
+        </section>
+      </div>
+      <div id="guide" hidden>
+        <section>
+          <div class="split"><h2>跟绣进度</h2><button data-do="restart" class="link"><i data-icon="spin" data-size="15"></i>重置</button></div>
+          <div id="status" aria-live="polite"></div>
+          <div class="guide-seek"><label for="seek">预览针位</label><input type="range" min="1" id="seek" aria-label="预览针位，不改变进度"></div>
+        </section>
+        <section id="where"></section>
+        <section id="instructions"></section>
+      </div>
+    </div>
+    <footer>
+      <div id="summary"></div>
+      <button data-do="forward" class="wide"></button>
+    </footer>
+  </aside>
+</main>
+<dialog aria-labelledby="modal-title" id="modal">
+  <div class="modal-head split"><h2 id="modal-title"></h2><button aria-label="关闭" class="ib" data-do="close"><i data-icon="close" data-size="20"></i></button></div>
+  <div id="content"></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script>(() => {
+  // src/patterns.js
+  var vectors = [[1, 0], [0, 1], [1, 1], [-1, 1]];
+  var keyOf = ({ x, y, d }) => (y * 64 + x) * 4 + d;
+  var inBox = (p2, x, y) => x >= 0 && x <= p2.cols && y >= 0 && y <= p2.rows;
+  function fits(p2, { x, y, d }) {
+    const [dx, dy] = vectors[d];
+    return inBox(p2, x, y) && inBox(p2, x + dx, y + dy);
+  }
+  function between(a, b, c) {
+    let [x, y] = a, [t, u] = b;
+    if (y > u || y === u && x > t) [x, y, t, u] = [t, u, x, y];
+    const d = vectors.findIndex(([dx, dy]) => t - x === dx && u - y === dy);
+    return d < 0 ? null : { x, y, d, c };
+  }
+  var palettes = [
+    ["\u84DD\u4E0E\u67FF", "#193457", "#fff2d6", "#ff8255", "#85d5d7"],
+    ["\u677E\u70DF", "#184b45", "#f9edd0", "#f5bc65", "#a3d1c2"],
+    ["\u831C\u7EA2", "#903537", "#fff2d8", "#ffb976", "#edc2b6"],
+    ["\u7D20\u9EBB", "#ded1b3", "#1c3b5c", "#b3361d", "#317365"],
+    ["\u66AE\u85E4", "#49395e", "#ffeaca", "#f5a3a9", "#c2aedb"],
+    ["\u9EDB\u9752", "#254967", "#f8f2dd", "#d0dc6b", "#86cfea"],
+    ["\u7384\u58A8", "#252931", "#f9eed9", "#f2b458", "#b1c0cb"],
+    ["\u843D\u971E", "#b55b37", "#fff6dc", "#412c3e", "#ffd093"],
+    ["\u51AC\u96FE", "#d1e2de", "#203955", "#ae4030", "#35674f"]
+  ];
+  var patterns = [
+    ["hanabishi", "\u82B1\u83F1", 0],
+    ["stream", "\u6D9F\u6F2A", 1],
+    ["flare", "\u70DF\u82B1", 2],
+    ["wind", "\u98CE\u8F66", 3],
+    ["woven", "\u53E0\u4E95", 4],
+    ["snow", "\u521D\u96EA", 5],
+    ["lantern", "\u706F\u7B3C", 7],
+    ["twill", "\u5C71\u5F84", 6],
+    ["pearl", "\u8FDE\u73E0", 8],
+    ["fir", "\u677E\u6797", 1],
+    ["basket", "\u85E4\u7F16", 0],
+    ["lace", "\u7E41\u661F", 2]
+  ];
+  var pattern = (id) => patterns.find((row) => row[0] === id);
+  function paletteAt(i) {
+    const [, cloth, ...threads] = palettes[i];
+    return { cloth, threads };
+  }
+  var mod = (x, n) => (x % n + n) % n;
+  function drawPattern(id, cols, rows) {
+    const map = /* @__PURE__ */ new Map();
+    const p2 = { cols, rows };
+    function put(x, y, d, c = 0) {
+      const e = { x, y, d, c };
+      if (fits(p2, e)) map.set(keyOf(e), e);
+    }
+    function repeat(w, h, fn, ox = 0, oy = 0) {
+      for (let j = -1; j <= Math.ceil(rows / h); j++) {
+        for (let i = -1; i <= Math.ceil(cols / w); i++) fn(i * w + ox, j * h + oy, i, j);
+      }
+    }
+    function star(x, y, c, r) {
+      put(x - r, y - r, 2, c);
+      put(x + r, y - r, 3, c);
+      put(x + r - 1, y + r - 1, 2, c);
+      put(x - r + 1, y + r - 1, 3, c);
+    }
+    function diamond(x, y, c) {
+      put(x, y - 1, 2, c);
+      put(x, y - 1, 3, c);
+      put(x + 1, y, 3, c);
+      put(x - 1, y, 2, c);
+    }
+    function plusRing(x, y, r, c) {
+      put(x - r, y, 0, c);
+      put(x + r - 1, y, 0, c);
+      put(x, y - r, 1, c);
+      put(x, y + r - 1, 1, c);
+    }
+    function grid(fn) {
+      for (let y = 0; y <= rows; y++) for (let x = 0; x <= cols; x++) fn(x, y);
+    }
+    function rhythm(h, v, colour = () => 0) {
+      grid((x, y) => {
+        if (x % 2 === +h[y % h.length]) put(x, y, 0, colour(y, 0, x));
+        if (y % 2 === +v[x % v.length]) put(x, y, 1, colour(x, 1, y));
+      });
+    }
+    switch (id) {
+      case "hanabishi":
+        rhythm("00101101", "00101101");
+        grid((x, y) => {
+          const a = x % 8 - 4, b = y % 8 - 4;
+          if (a === 0 && b === 0) {
+            put(x, y, 2, 2);
+            put(x + 1, y, 3, 2);
+          }
+          if (Math.abs(a) === Math.abs(b) && Math.abs(a) % 2) {
+            if (a * b < 0) put(x + 1, y, 3, 1);
+            else put(x, y, 2, 1);
+          }
+        });
+        break;
+      case "stream":
+        grid((x, y) => {
+          const a = mod(x + 4 * Math.floor(y / 5), 8);
+          const b = y % 5;
+          if (b === 0 && a % 2 === 0) put(x, y, 0, 1);
+          if (b && x % 2 === (a < 4 ? b : b + 1) % 2) put(x, y, 0, b === 4 ? 2 : 0);
+          if ((a <= 4 ? a : 8 - a) % 2 === b % 2 && b && a % 4 !== 0) put(x, y, 1, 0);
+        });
+        break;
+      case "flare":
+        grid((x, y) => {
+          const u = x % 6, v = y % 6;
+          if (x % 2 === 0 && v === 3) put(x, y, 0, 1);
+          if (y % 2 === 0 && u === 3) put(x, y, 1, 1);
+          if (x % 2 && (u === v || u === v - 1)) put(x, y, 2, 0);
+          if (y % 2 && (u + v === 6 || u + v === 5)) put(x, y, 3, 0);
+          if (x % 2 && v === 0) put(x, y, 0, 2);
+          if (y % 2 && u === 0) put(x, y, 1, 2);
+        });
+        break;
+      case "wind":
+        repeat(4, 4, (x, y, i, j) => {
+          const c = mod(i + j, 2) ? 0 : 1;
+          put(x, y, 2, c);
+          put(x + 1, y, 3, c);
+          put(x + 2, y + 2, 2, c);
+          put(x - 1, y + 2, 3, c);
+          put(x + 1, y + 1, 0, 0);
+          put(x - 1, y, 0, 0);
+          put(x + 1, y - 1, 1, 0);
+          put(x, y + 1, 1, 0);
+          put(x + 1, y, 0, 0);
+          put(x - 1, y + 1, 0, 0);
+          put(x, y - 1, 1, 0);
+          put(x + 1, y + 1, 1, 0);
+        }, 2, 2);
+        break;
+      case "woven":
+        rhythm("00011110", "00011110", (i) => [0, 0, 1, 0, 0, 0, 2, 0][i % 8]);
+        break;
+      case "snow":
+        repeat(6, 6, (x, y) => {
+          star(x, y, 0, 2);
+          plusRing(x, y, 2, 0);
+          diamond(x, y, 1);
+          diamond(x + 3, y + 3, 1);
+          plusRing(x + 3, y + 3, 2, 2);
+        }, 3, 3);
+        break;
+      case "lantern":
+        rhythm("00101101", "11100001", (i) => i % 8 === 0 ? 1 : i % 8 === 6 ? 2 : 0);
+        repeat(8, 8, (x, y) => {
+          put(x, y, 2, 1);
+          put(x + 1, y, 3, 1);
+          put(x + 4, y + 4, 2, 1);
+          put(x + 5, y + 4, 3, 1);
+        }, 2, 0);
+        break;
+      case "twill":
+        grid((x, y) => {
+          if (y % 2 === 1) return;
+          const d = x % 12 < 6 ? 2 : 3;
+          const lane2 = d === 2 ? y - x : y + x - 11;
+          put(x + (d === 3 ? 1 : 0), y, d, mod(lane2, 8) < 2 ? 1 : mod(lane2, 8) < 4 ? 2 : 0);
+        });
+        break;
+      case "pearl":
+        grid((x, y) => {
+          if (x % 2 === 0 && y % 4 === 2) put(x, y, 0, 1);
+          if (y % 2 === 0 && x % 4 === 2) put(x, y, 1, 1);
+          if (x % 2 && mod(x + y, 4) === 0) put(x, y, 3, 0);
+          if (x % 2 && mod(x - y, 4) === 0) put(x, y, 2, 0);
+          if (x % 2 === 0 && mod(x + y, 4) === 2) put(x, y, 3, 2);
+          if (x % 2 === 0 && mod(x - y, 4) === 2) put(x, y, 2, 2);
+        });
+        break;
+      case "fir":
+        repeat(8, 8, (x, y, i, j) => {
+          const c = mod(i + j, 2) ? 0 : 2;
+          for (const b of [-3, -1, 1]) {
+            put(x, y + b, 2, c);
+            put(x, y + b, 3, c);
+            put(x + 2, y + b + 2, 2, c);
+            put(x - 2, y + b + 2, 3, c);
+            put(x, y + b + 1, 1, 1);
+          }
+          put(x, y + 4, 1, 1);
+        }, 4, 3);
+        break;
+      case "basket":
+        rhythm("00110110", "01101100", (i, d) => i % 8 === 2 ? 1 : d ? 0 : 2);
+        break;
+      case "lace":
+        rhythm("0110", "1001", (i) => i % 4 === 0 ? 1 : 0);
+        break;
+    }
+    return [...map.values()];
+  }
+
+  // src/fabric.js
+  var border = (p2) => Math.min(2, Math.max(0.75, Math.min(p2.cols, p2.rows) * 0.12));
+  function geometry(p2, pad = border(p2)) {
+    return { pad, width: p2.cols + 2 * pad, height: p2.rows + 2 * pad };
+  }
+  function random(seed) {
+    return () => {
+      seed ^= seed << 13;
+      seed ^= seed >>> 17;
+      seed ^= seed << 5;
+      return (seed >>> 0) / 4294967296;
+    };
+  }
+  function rgb(hex2) {
+    return [1, 3, 5].map((i) => parseInt(hex2.slice(i, i + 2), 16));
+  }
+  function tone(base, scale, glow = 0) {
+    return "rgb(" + base.map((c) => Math.max(0, Math.min(255, Math.round(c * scale + glow)))).join(",") + ")";
+  }
+  var fabrics = /* @__PURE__ */ new Map();
+  function fabricTile(colour) {
+    if (fabrics.has(colour)) return fabrics.get(colour);
+    const tile = document.createElement("canvas");
+    const n = 480;
+    tile.width = tile.height = n;
+    const ctx = tile.getContext("2d"), rnd = random(43281);
+    const data = ctx.createImageData(n, n), base = rgb(colour);
+    const variation = Array.from({ length: 160 }, () => rnd() - 0.5);
+    const pi = 2 * Math.PI / n;
+    const warp = Array.from({ length: n }, (_, i) => 0.24 * Math.sin(pi * i * 3) + 0.11 * Math.sin(pi * i * 11));
+    const bias = Array.from({ length: n }, () => rnd() - 0.5);
+    for (let y = 0; y < n; y++) {
+      for (let x = 0; x < n; x++) {
+        const a = (x + warp[y] + 0.16 * rnd() + 6) / 6, b = (y + warp[x] + 0.16 * rnd() + 6) / 6;
+        const i = Math.floor(a), j = Math.floor(b), u = a - i, v = b - j;
+        const isUp = (i + j) % 2;
+        const s = isUp ? u : v, t = isUp ? v : u;
+        const fibre = isUp ? variation[i - 1] : variation[j + 79];
+        const rib = Math.pow(Math.max(0, Math.sin(s * Math.PI)), 0.52);
+        const height = rib * (0.78 + 0.22 * Math.sin(t * Math.PI));
+        const noise = (height - 0.61) * 0.57 + 0.1 * (rnd() - 0.5) + 0.12 * fibre + 0.078 * bias[isUp ? x : y] + 0.08 * (0.5 - s);
+        const pos = (y * n + x) * 4;
+        const light = (rnd() - 0.5) * 11 + noise * 28;
+        for (let k = 0; k < 3; k++) data.data[pos + k] = base[k] * (1 + noise) + light;
+        data.data[pos + 3] = 255;
+      }
+    }
+    ctx.putImageData(data, 0, 0);
+    if (fabrics.size >= 9) fabrics.delete(fabrics.keys().next().value);
+    fabrics.set(colour, tile);
+    return tile;
+  }
+  function makeCloth(w, h, unit, colour, mini) {
+    const layer = document.createElement("canvas");
+    layer.width = w;
+    layer.height = h;
+    const ctx = layer.getContext("2d"), rnd = random(751);
+    const base = rgb(colour), seam = mini ? 0 : Math.max(2, Math.min(11, unit * 0.16));
+    const tile = fabricTile(colour);
+    const weave = ctx.createPattern(tile, "repeat");
+    const k = mini ? 0.47 : Math.min(2, Math.max(0.5, unit / 42));
+    weave.setTransform(new DOMMatrix().scale(k));
+    ctx.fillStyle = weave;
+    ctx.fillRect(seam, seam, w - 2 * seam, h - 2 * seam);
+    const soft = ctx.createLinearGradient(0, 0, w * 0.7, h);
+    soft.addColorStop(0, "rgba(255,248,225,.065)");
+    soft.addColorStop(0.45, "rgba(238,248,255,.005)");
+    soft.addColorStop(1, "rgba(4,13,33,.14)");
+    ctx.fillStyle = soft;
+    ctx.fillRect(seam, seam, w - 2 * seam, h - 2 * seam);
+    if (mini) return layer;
+    for (let i = 0; i < 190; i++) {
+      const dx = seam + rnd() * (w - 2 * seam), dy = seam + rnd() * (h - 2 * seam);
+      const len = (0.3 + rnd() * 4) * unit;
+      ctx.fillStyle = rnd() > 0.46 ? "rgba(255,243,223,.08)" : "rgba(4,12,32,.10)";
+      if (i % 2) ctx.fillRect(dx, dy, Math.min(w - seam - dx, len), 0.8 + rnd());
+      else ctx.fillRect(dx, dy, 0.8 + rnd(), Math.min(h - seam - dy, len));
+    }
+    for (let side = 0; side < 4; side++) {
+      ctx.save();
+      const length2 = side % 2 ? h : w;
+      ctx.translate([0, w, w, 0][side], [0, 0, h, h][side]);
+      ctx.rotate(side * Math.PI / 2);
+      const edge = ctx.createLinearGradient(0, seam, 0, seam + 0.53 * unit);
+      edge.addColorStop(0, "rgba(13,17,22,.35)");
+      edge.addColorStop(0.09, "rgba(246,243,224,.07)");
+      edge.addColorStop(0.36, "rgba(16,19,31,.08)");
+      edge.addColorStop(1, "transparent");
+      ctx.fillStyle = edge;
+      ctx.fillRect(seam, seam, length2 - 2 * seam, 0.53 * unit);
+      for (let i = seam; i < length2 - seam; i += Math.max(0.6, seam * 0.18)) {
+        const lift = seam * (0.11 + Math.pow(rnd(), 3) * 0.82);
+        ctx.strokeStyle = tone(base, 0.7 + 0.48 * rnd(), rnd() * 12);
+        ctx.lineWidth = seam * (0.08 + 0.25 * rnd());
+        ctx.beginPath();
+        ctx.moveTo(i, seam + seam * 0.3);
+        ctx.lineTo(i + (rnd() - 0.45) * seam * 0.8, seam - lift);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    return layer;
+  }
+  function makeThread(unit, length2, colour, pitch, mini, vertical) {
+    const width = unit * Math.min(0.27, Math.max(0.125, 0.85 / pitch)) * (mini ? 1.26 : 1);
+    const thick = Math.max(mini ? 2.4 : 2.1, width);
+    const m = Math.ceil(thick * 1.55 + 1), n = Math.ceil(length2 + 2 * m);
+    const canvas = document.createElement("canvas");
+    canvas.width = n;
+    canvas.height = m * 2;
+    const ctx = canvas.getContext("2d");
+    const base = rgb(colour);
+    ctx.translate(m, m);
+    ctx.lineCap = "round";
+    const q = Math.min(thick * 0.53, length2 * 0.15);
+    const bend = Math.min(unit * 0.035, thick * 0.19);
+    function path(offset = 0) {
+      ctx.beginPath();
+      ctx.moveTo(q, offset);
+      ctx.quadraticCurveTo(length2 * 0.52, offset - bend, length2 - q, offset);
+    }
+    for (const x of [0, length2]) {
+      const pit = ctx.createRadialGradient(x, 0, 0, x, 0, thick * 0.97);
+      pit.addColorStop(0, "rgba(3,8,16,.76)");
+      pit.addColorStop(0.52, "rgba(2,10,22,.28)");
+      pit.addColorStop(1, "rgba(3,8,16,0)");
+      ctx.fillStyle = pit;
+      ctx.fillRect(x - thick, -thick, thick * 2, thick * 2);
+    }
+    ctx.strokeStyle = "rgba(0,6,17,.27)";
+    ctx.lineWidth = thick * 1.33;
+    path(thick * 0.21);
+    ctx.stroke();
+    const lift = vertical ? -1 : 1, tint = ctx.createLinearGradient(0, -thick * 0.61 * lift, 0, thick * 0.45 * lift);
+    tint.addColorStop(0, tone(base, 0.7));
+    tint.addColorStop(0.18, tone(base, 0.97, 5));
+    tint.addColorStop(0.4, tone(base, 1.08, 6));
+    tint.addColorStop(0.69, tone(base, 0.95));
+    tint.addColorStop(1, tone(base, 0.67));
+    ctx.strokeStyle = tint;
+    ctx.lineWidth = thick;
+    path();
+    ctx.stroke();
+    if (!mini && thick > 3) {
+      ctx.lineWidth = Math.max(0.55, thick * 0.085);
+      for (let x = q; x < length2 - q; x += thick * 0.48) {
+        const lift2 = -2 * bend * (x / length2) * (1 - x / length2);
+        ctx.strokeStyle = "rgba(32,11,0,.18)";
+        ctx.beginPath();
+        ctx.moveTo(x - 0.23 * thick, lift2 - 0.38 * thick);
+        ctx.quadraticCurveTo(x + 0.08 * thick, lift2 - 0.04 * thick, x + 0.22 * thick, lift2 + 0.36 * thick);
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(255,252,234,.36)";
+        ctx.beginPath();
+        ctx.moveTo(x - 0.12 * thick, lift2 - 0.35 * thick);
+        ctx.lineTo(x + 0.15 * thick, lift2 + 0.13 * thick);
+        ctx.stroke();
+      }
+    }
+    return { canvas, m };
+  }
+  var surfaces = /* @__PURE__ */ new WeakMap();
+  function renderFabric(canvas, p2, lines, { size = 1400, mini = false, pad = border(p2) } = {}) {
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return false;
+    const g = geometry(p2, pad);
+    const unit = size / Math.max(g.width, g.height);
+    const w = Math.round(unit * g.width), h = Math.round(unit * g.height);
+    const key = [w, h, p2.cloth, mini, unit].join(":");
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    let surface = surfaces.get(canvas);
+    if (!surface || key !== surface.key) {
+      surface = { key, layer: makeCloth(w, h, unit, p2.cloth, mini) };
+      surfaces.set(canvas, surface);
+    }
+    ctx.clearRect(0, 0, w, h);
+    ctx.drawImage(surface.layer, 0, 0);
+    const threads = /* @__PURE__ */ new Map();
+    for (let { x, y, x2, y2, c } of lines) {
+      if (y > y2 || y === y2 && x > x2) [x, y, x2, y2] = [x2, y2, x, y];
+      const a = x2 - x, b = y2 - y, vertical = b > a;
+      const key2 = [a, b, c].join(":");
+      if (!threads.has(key2)) threads.set(key2, makeThread(unit, Math.hypot(a, b) * unit, p2.threads[c], p2.pitch, mini, vertical));
+      const { canvas: thread, m } = threads.get(key2);
+      ctx.save();
+      ctx.translate((x + pad) * unit, (y + pad) * unit);
+      ctx.rotate(Math.atan2(b, a));
+      ctx.drawImage(thread, -m, -m);
+      ctx.restore();
+    }
+    return true;
+  }
+  function flatPreview(p2, lines, pad = border(p2)) {
+    const { width, height } = geometry(p2, pad);
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + width + " " + height + '"><rect width="100%" height="100%" fill="' + p2.cloth + '"/><g transform="translate(' + pad + " " + pad + ')" stroke-linecap="round" stroke-width=".17">' + lines.map(({ x, y, x2, y2, c }) => '<line x1="' + x + '" y1="' + y + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + p2.threads[c] + '"/>').join("") + "</g></svg>";
+  }
+
+  // src/routing.js
+  var EPS = 1e-9;
+  function endpoint({ x, y, d }) {
+    const [dx, dy] = vectors[d];
+    return { x: x + dx, y: y + dy };
+  }
+  function lane({ x, y, d }) {
+    return d === 0 ? y : d === 1 ? x : d === 2 ? y - x : y + x;
+  }
+  function compare(a, b) {
+    return a.d - b.d || a.c - b.c || lane(a) - lane(b) || (a.d === 0 ? a.x - b.x : a.y - b.y);
+  }
+  function occupiedBack({ cols, rows }) {
+    const stride = cols + 1;
+    const size = stride * (rows + 1);
+    const used = /* @__PURE__ */ new Set();
+    function key(x, y, u, v) {
+      const a = y * stride + x;
+      const b = v * stride + u;
+      return a < b ? a * size + b : b * size + a;
+    }
+    function cover(x, y, edge) {
+      const [dx, dy] = vectors[edge.d];
+      const steps = edge.d === 0 ? edge.x - x : edge.y - y;
+      for (let i = 0; i < steps; i++) {
+        used.add(key(x, y, x + dx, y + dy));
+        x += dx;
+        y += dy;
+      }
+    }
+    return { used, key, cover };
+  }
+  function separate({ edges, pitch, limit, tail, maxLength }, occupied) {
+    const lines = [];
+    let line, run;
+    for (const edge of [...edges].sort(compare)) {
+      const { x, y, c, d } = edge;
+      const id = lane(edge);
+      if (!line || line.id !== id || line.c !== c || line.d !== d) {
+        line = { c, d, id, parts: [] };
+        lines.push(line);
+        run = null;
+      }
+      const front = d < 2 ? pitch : pitch * Math.SQRT2;
+      const prev = run?.stitches.at(-1);
+      const gap = prev ? Math.hypot(x - prev.x2, y - prev.y2) * pitch : 0;
+      if (!gap || gap > limit + EPS || run.totalMm + gap + front > maxLength + EPS) {
+        run = { c, d, stitches: [], frontMm: 0, backMm: 0, longest: 0, totalMm: 0 };
+        line.parts.push({ run, dir: 0 });
+      } else {
+        run.backMm += gap;
+        run.longest = Math.max(run.longest, gap);
+        occupied?.cover(prev.x2, prev.y2, edge);
+      }
+      const end = endpoint(edge);
+      run.stitches.push({ x, y, x2: end.x, y2: end.y });
+      run.frontMm += front;
+      run.totalMm = run.frontMm + run.backMm + 2 * tail;
+    }
+    return lines;
+  }
+  function connector(a, b, low, p2, occupied) {
+    const flip = !a.dir && low;
+    const s = flip ? a.run.stitches[0] : a.run.stitches.at(-1);
+    const t = low ? b.run.stitches[0] : b.run.stitches.at(-1);
+    const x = flip ? s.x : s.x2;
+    const y = flip ? s.y : s.y2;
+    const u = low ? t.x : t.x2;
+    const v = low ? t.y : t.y2;
+    const mm = Math.sqrt((x - u) ** 2 + (y - v) ** 2) * p2.pitch;
+    if (!mm || mm > p2.limit + EPS || a.run.totalMm + b.run.totalMm + mm - 2 * p2.tail > p2.maxLength + EPS) return null;
+    const key = occupied.key(x, y, u, v);
+    return occupied.used.has(key) ? null : { key, mm, low };
+  }
+  function bestLink(a, b, p2, occupied) {
+    const high = a.dir >= 0 && connector(a, b, false, p2, occupied);
+    const low = a.dir <= 0 && connector(a, b, true, p2, occupied);
+    return !high || low && low.mm < high.mm ? low : high;
+  }
+  function match(upper, lower, link, limit) {
+    const width = lower.length + 1;
+    const reward = (Math.min(upper.length, lower.length) + 1) * limit;
+    const score = new Float64Array((upper.length + 1) * width);
+    const trace = new Uint8Array(score.length);
+    for (let i2 = 1; i2 <= upper.length; i2++) {
+      for (let j2 = 1; j2 <= lower.length; j2++) {
+        const k = i2 * width + j2;
+        const left = score[k - 1] > score[k - width];
+        score[k] = left ? score[k - 1] : score[k - width];
+        trace[k] = left ? 1 : 0;
+        const bridge = link(upper[i2 - 1], lower[j2 - 1]);
+        if (!bridge) continue;
+        const candidate = score[k - width - 1] + reward - bridge.mm;
+        if (candidate > score[k] + EPS) {
+          score[k] = candidate;
+          trace[k] = 2;
+        }
+      }
+    }
+    const pairs = [];
+    let i = upper.length, j = lower.length;
+    while (i && j) {
+      const step = trace[i * width + j];
+      if (step === 2) pairs.push([--i, --j]);
+      else if (step === 1) j--;
+      else i--;
+    }
+    return pairs.reverse();
+  }
+  function reverse(run) {
+    run.stitches = run.stitches.reverse().map(({ x, y, x2, y2 }) => ({ x: x2, y: y2, x2: x, y2: y }));
+  }
+  function joinLines(lines, p2, occupied) {
+    const runs = [];
+    const link = (a, b) => bestLink(a, b, p2, occupied);
+    let prev;
+    for (const line of lines) {
+      if (prev && prev.d === line.d && prev.c === line.c && prev.id + 1 === line.id) {
+        for (const [i, j] of match(prev.parts, line.parts, link, p2.limit)) {
+          const a = prev.parts[i], b = line.parts[j];
+          const bridge = link(a, b);
+          if (!bridge) continue;
+          occupied.used.add(bridge.key);
+          const run = a.run;
+          if (!a.dir && bridge.low) reverse(run);
+          if (!bridge.low) reverse(b.run);
+          run.stitches.push(...b.run.stitches);
+          run.frontMm += b.run.frontMm;
+          run.backMm += b.run.backMm + bridge.mm;
+          run.longest = Math.max(run.longest, b.run.longest, bridge.mm);
+          run.totalMm = run.frontMm + run.backMm + 2 * p2.tail;
+          line.parts[j] = { run, dir: bridge.low ? 1 : -1 };
+        }
+      }
+      for (const part of line.parts) if (!part.dir) runs.push(part.run);
+      prev = line;
+    }
+    return runs;
+  }
+  function pairKey(a, b, d) {
+    const key = (s) => s.y > s.y2 || s.y === s.y2 && s.x > s.x2 ? keyOf({ x: s.x2, y: s.y2, d }) : keyOf({ x: s.x, y: s.y, d });
+    const x = key(a), y = key(b);
+    return x < y ? x + ":" + y : y + ":" + x;
+  }
+  function cutRuns(input, p2, cuts) {
+    const blocked = new Set(p2.cuts);
+    const runs = [];
+    for (const run of input) {
+      const { c, d, stitches: s } = run;
+      let part;
+      for (let i = 0; i < s.length; i++) {
+        const prev = s[i - 1], current = s[i];
+        const id = prev && pairKey(prev, current, d);
+        if (!prev || blocked.has(id)) {
+          if (prev) cuts.push({ id, c, x: prev.x2, y: prev.y2, x2: current.x, y2: current.y, at: runs.length });
+          part = { c, d, stitches: [], frontMm: 0, backMm: 0, longest: 0, totalMm: 0 };
+          runs.push(part);
+        } else {
+          const mm = Math.hypot(current.x - prev.x2, current.y - prev.y2) * p2.pitch;
+          part.backMm += mm;
+          part.longest = Math.max(part.longest, mm);
+        }
+        part.stitches.push(current);
+        part.frontMm += p2.pitch * (d < 2 ? 1 : Math.SQRT2);
+        part.totalMm = part.frontMm + part.backMm + 2 * p2.tail;
+      }
+    }
+    return runs;
+  }
+  function plan(p2) {
+    const occupied = p2.join ? occupiedBack(p2) : null;
+    const lines = separate(p2, occupied);
+    const raw = p2.join ? joinLines(lines, p2, occupied) : lines.flatMap((line) => line.parts.map((part) => part.run));
+    const cuts = [];
+    const runs = p2.cuts?.length ? cutRuns(raw, p2, cuts) : raw;
+    let frontMm = 0, backMm = 0, longest = 0;
+    for (const run of runs) {
+      frontMm += run.frontMm;
+      backMm += run.backMm;
+      longest = Math.max(longest, run.longest);
+    }
+    const totalMm = frontMm + backMm + 2 * p2.tail * runs.length;
+    return { runs, count: p2.edges.length, frontMm, backMm, longest, totalMm, cuts };
+  }
+  function threadLines(p2, route2, back = false) {
+    const lines = [];
+    for (const { c, stitches } of route2.runs) {
+      for (const [i, s] of stitches.entries()) {
+        if (!back) lines.push({ ...s, c });
+        else if (i) {
+          const prev = stitches[i - 1];
+          lines.push({ x: p2.cols - prev.x2, y: prev.y2, x2: p2.cols - s.x, y2: s.y, c });
+        }
+      }
+    }
+    return lines;
+  }
+
+  // src/project.js
+  var storageKey = "stitchback.work.v1";
+  var maxCuts = 3e4;
+  var ranges = {
+    cols: [4, 48, 1],
+    rows: [4, 48, 1],
+    pitch: [2, 8, 0.5],
+    limit: [3, 60, 0.5],
+    maxLength: [300, 1600, 1],
+    tail: [0, 100, 1]
+  };
+  function createProject(id = "hanabishi", cols = 25, rows = 17) {
+    const tile = pattern(id);
+    return {
+      app: "stitchback",
+      version: 1,
+      name: tile ? tile[1] + "\u5C0F\u5DFE" : "\u672A\u547D\u540D\u7EE3\u6837",
+      cols,
+      rows,
+      pitch: 5,
+      ...paletteAt(tile?.[2] ?? 0),
+      motif: tile ? id : null,
+      edges: drawPattern(id, cols, rows),
+      limit: 18,
+      join: false,
+      maxLength: 800,
+      tail: 40,
+      done: 0,
+      cuts: []
+    };
+  }
+  function practiceProject() {
+    const edges = [1, 2, 3].flatMap((y) => [1, 3, 7, 9].map((x) => ({ x, y, d: 0, c: 0 })));
+    return { ...createProject(null, 11, 4), name: "\u5341\u4E8C\u9488\u7EC3\u4E60", edges };
+  }
+  function resize(p2, changes) {
+    const next = { ...p2, ...changes };
+    next.edges = p2.motif ? drawPattern(p2.motif, next.cols, next.rows) : p2.edges.filter((e) => fits(next, e));
+    return next;
+  }
+  function safeName(str) {
+    return Array.from(str.replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/gu, "").trim()).slice(0, 24).join("");
+  }
+  function validNumber(key, x) {
+    const [min, max, step] = ranges[key];
+    return Number.isFinite(x) && x >= min && x <= max && Number.isInteger((x - min) / step);
+  }
+  var colourPattern = /^#[0-9a-f]{6}$/i;
+  function keepCuts(cuts, edges) {
+    if (!cuts.length) return [];
+    const map = new Map(edges.map((e) => [keyOf(e), e]));
+    return cuts.filter((id) => {
+      if (typeof id !== "string" || !/^\d{1,5}:\d{1,5}$/.test(id)) return false;
+      const [a, b] = id.split(":").map(Number);
+      const x = map.get(a), y = map.get(b);
+      return a < b && id === a + ":" + b && x && y && x.d === y.d && x.c === y.c;
+    });
+  }
+  function readProject(text) {
+    const invalid = (msg) => {
+      throw Error(msg);
+    };
+    if (typeof text !== "string" || text.length > 1e6) invalid("\u5DE5\u7A0B\u6587\u4EF6\u8FC7\u5927\uFF0C\u8BF7\u9009\u62E9\u91CC\u9488\u5BFC\u51FA\u7684 JSON \u6587\u4EF6\u3002");
+    let src;
+    try {
+      src = JSON.parse(text);
+    } catch {
+      invalid("\u6587\u4EF6\u4E0D\u662F\u5B8C\u6574\u7684 JSON\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9\u5DE5\u7A0B\u6587\u4EF6\u3002");
+    }
+    if (src?.app !== "stitchback" || src.version !== 1) invalid("\u65E0\u6CD5\u8BC6\u522B\u8BE5\u5DE5\u7A0B\u7248\u672C\u3002\u8BF7\u4F7F\u7528\u91CC\u9488 1 \u7684\u5DE5\u7A0B\u6587\u4EF6\u3002");
+    if (typeof src.name !== "string" || !safeName(src.name)) invalid("\u7F3A\u5C11\u6709\u6548\u7684\u4F5C\u54C1\u540D\u3002");
+    const p2 = { app: "stitchback", version: 1, name: safeName(src.name) };
+    for (const key of Object.keys(ranges)) {
+      if (!validNumber(key, src[key])) invalid("\u5C3A\u5BF8\u6216\u8D70\u7EBF\u8BBE\u7F6E\u8D85\u51FA\u652F\u6301\u8303\u56F4\u3002");
+      p2[key] = src[key];
+    }
+    if (typeof src.join !== "boolean") invalid("\u65E0\u6CD5\u8BC6\u522B\u8D70\u7EBF\u9009\u62E9\u3002");
+    p2.join = src.join;
+    if (!Array.isArray(src.threads) || src.threads.length !== 3 || ![src.cloth, ...src.threads].every((c) => typeof c === "string" && colourPattern.test(c))) invalid("\u5E03\u8272\u6216\u7EBF\u8272\u65E0\u6548\u3002");
+    p2.threads = src.threads;
+    p2.cloth = src.cloth;
+    if (!Array.isArray(src.edges) || src.edges.length > 9312) invalid("\u9488\u8FF9\u5217\u8868\u7F3A\u5931\u6216\u8FC7\u957F\u3002");
+    const map = /* @__PURE__ */ new Map();
+    for (const e of src.edges) {
+      if (!e || ![e.x, e.y, e.d, e.c].every(Number.isInteger) || e.c < 0 || e.c > 2 || e.d < 0 || e.d > 3 || !fits(p2, e)) {
+        invalid("\u6709\u9488\u8FF9\u8D85\u51FA\u7F51\u683C\u6216\u65B9\u5411\u3001\u7EBF\u53F7\u65E0\u6548\u3002");
+      }
+      const k = keyOf(e);
+      if (map.has(k)) invalid("\u6587\u4EF6\u4E2D\u6709\u91CD\u590D\u9488\u8FF9\u3002");
+      map.set(k, { x: e.x, y: e.y, d: e.d, c: e.c });
+    }
+    p2.edges = [...map.values()];
+    const cuts = src.cuts === void 0 ? [] : src.cuts;
+    if (!Array.isArray(cuts) || cuts.length > maxCuts || new Set(cuts).size !== cuts.length) invalid("\u624B\u52A8\u5206\u7EBF\u6807\u8BB0\u65E0\u6548\u3002");
+    p2.cuts = keepCuts(cuts, p2.edges);
+    if (p2.cuts.length !== cuts.length) invalid("\u6709\u624B\u52A8\u5206\u7EBF\u6807\u8BB0\u627E\u4E0D\u5230\u5BF9\u5E94\u7684\u4E24\u9488\u3002");
+    if (!Number.isInteger(src.done) || src.done < 0 || src.done > p2.edges.length) invalid("\u8DDF\u7EE3\u4F4D\u7F6E\u65E0\u6548\u3002");
+    p2.done = src.done;
+    p2.motif = null;
+    if (pattern(src.motif)) {
+      const ref = drawPattern(src.motif, p2.cols, p2.rows);
+      if (ref.length === map.size && ref.every((e) => map.get(keyOf(e))?.c === e.c)) p2.motif = src.motif;
+    }
+    return p2;
+  }
+  function timeline(route2) {
+    const steps = [], starts = [];
+    for (const [index, run] of route2.runs.entries()) {
+      starts.push(steps.length);
+      run.stitches.forEach((s, i) => {
+        const prev = i ? run.stitches[i - 1] : null;
+        steps.push({ ...s, c: run.c, index, i, prev });
+      });
+    }
+    return { steps, starts };
+  }
+  function fileStem(p2) {
+    return p2.name.replace(/[<>:"/\\|?*]/g, "_").replace(/[ .]+$/, "").slice(0, 48) || "\u7EE3\u6837";
+  }
+  var strMm = (x) => String(Number(x.toFixed(1)));
+  var strM = (x) => (x / 1e3).toFixed(2);
+  var amount = (mm) => mm < 1e3 ? strMm(mm) + " mm" : strM(mm) + " m";
+  function lineLength(s) {
+    return Math.hypot(s.x2 - s.x, s.y2 - s.y);
+  }
+  function inkOn(hex2) {
+    const [r, g, b] = hex2.slice(1).match(/../g).map((n) => parseInt(n, 16) / 255).map((x) => x < 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.179 ? "#162030" : "#ffffff";
+  }
+
+  // src/icons.js
+  var paths = {
+    folder: "M3 18V6a2 2 0 0 1 2-2h5l2.5 3H19a2 2 0 0 1 2 2v1M3 19l2.4-8h17l-2.1 7a2 2 0 0 1-2 1.5H4Z",
+    save: "M4 3.5h12.5l4 4v13H3.5v-17ZM8 4v6h8V4M8 20v-6h8v6",
+    export: "M12 3v12m-4.5-4.5L12 15l4.5-4.5M4 15v5h16v-5",
+    upload: "M12 16V4M7.5 8.5 12 4l4.5 4.5M4 15v5h16v-5",
+    help: "M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0ZM9.4 9a2.7 2.7 0 1 1 4 2.45c-1.25.7-1.4 1.2-1.4 2.05M12 16.9v.1",
+    pencil: "m4 16 12.5-12.5a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L8 20l-5 1Zm10-10 4 4",
+    check: "M4 12.5 9.5 18 20 6",
+    done: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM8 12l2.5 2.5L16 9",
+    add: "M5 12h14M12 5v14",
+    minus: "M5 12h14",
+    close: "M5 5l14 14M19 5 5 19",
+    undo: "M4 5v6h6M4 11c2-4 5-5.5 9-5.5A7.5 7.5 0 0 1 20 16c-1 2.5-3 3.5-6.3 3.5",
+    redo: "M20 5v6h-6M20 11c-2-4-5-5.5-9-5.5A7.5 7.5 0 0 0 4 16c1 2.5 3 3.5 6.3 3.5",
+    fit: "M3.5 9V4h5m7 0h5v5m0 6v5h-5m-7 0h-5v-5M8 9h8v6H8Z",
+    flip: "M3 7h17l-4-4M21 17H4l4 4",
+    pan: "M7.5 12V5.7a1.55 1.55 0 0 1 3.1 0V11 4a1.6 1.6 0 0 1 3.2 0v7-5.2a1.6 1.6 0 0 1 3.2 0v6-3.1a1.55 1.55 0 0 1 3.1 0v5.7c0 4-2.25 7.1-6.8 7.1-3.1 0-5-1.5-6.5-3.7l-3.3-5a1.65 1.65 0 0 1 2.5-2l1.5 1.8Z",
+    needle: "M3 21 16.6 4.2c2.8-3 6.2.4 3.2 3.2ZM16.7 7.3l1-1M18 6.4c-6.5-4.8-9.8-.9-11.4 1.7",
+    eraser: "m4 15 10.9-11a1.7 1.7 0 0 1 2.4 0l3 3a1.7 1.7 0 0 1 0 2.4L9.7 20H7l-3-3a1.5 1.5 0 0 1 0-2Zm5-5 5.5 5.5M9 20h12",
+    grid: "M4 4h.2M12 4h.2M20 4h.2M4 12h.2M12 12h.2M20 12h.2M4 20h.2M12 20h.2M20 20h.2",
+    swatch: "m12 2 4 4-4 4-4-4 4-4ZM6 8l4 4-4 4-4-4 4-4Zm12 0 4 4-4 4-4-4 4-4Zm-6 6 4 4-4 4-4-4 4-4Z",
+    route: "M8.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm0 0H17a3.2 3.2 0 0 1 0 6.4H7a3.3 3.3 0 0 0 0 6.6h8.5m5 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z",
+    follow: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-11-4 6 4-6 4Z",
+    right: "m9 5 7 7-7 7",
+    left: "m15 5-7 7 7 7",
+    down: "m5 9 7 7 7-7",
+    arrow: "M3.5 12h17m-6.5-6.5 6.5 6.5-6.5 6.5",
+    columns: "M4 4h5v16H4zM15 4h5v16h-5z",
+    palette: "M12 3a9 9 0 1 0 0 18c3.5 0 1.3-3.5 2.8-5.2S21 15 21 10.8C21 6.4 17 3 12 3ZM6.5 12h.2M9 7.9h.2m4-1h.2M17 10h.2",
+    spin: "M20 8a8.5 8.5 0 1 0 0 8m.5-13v6h-6",
+    addfile: "M5 21V3h10l4 4v14H5ZM15 3v5h4m-10 6h6m-3-3v6",
+    eye: "M2 12q10-15 20 0-10 15-20 0Zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z",
+    paper: "M5 2.5h9l5 5v14H5zM14 3v5h5m-10 4h6m-6 4h6",
+    picture: "M3 4.5h18v15H3zM3 17l6-6 5 5 3-3 4 4M17 9a1 1 0 1 1-2 0 1 1 0 1 1 2 0Z",
+    table: "M3 4.5h18v15H3zM3 9h18M3 14h18M9 9v10M15 9v10",
+    ruler: "m3 16 13-13 5 5-13 13Zm4-4 2 2m1-5 2 2m1-5 2 2",
+    play: "M7 4v16l13-8Z",
+    pause: "M7 5v14M17 5v14",
+    warn: "M12 3 2 21h20ZM12 10v4m0 3v.2",
+    info: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 11v5m0-9v.2",
+    spool: "M5 3h14M5 21h14M7 3v18M17 3v18m-10-12 10-4M7 14l10-4M7 19l10-4",
+    full: "M4 10V4h6M14 4h6v6M20 14v6h-6M4 14v6h6",
+    snip: "M9 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM9 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM8.6 8.5 20.5 18M8.6 15.5 20.5 6",
+    collapse: "M10 4v6H4m16 0h-6V4M10 20v-6H4m16 0h-6v6"
+  };
+  var icon = (name, size = 18) => '<svg class="icon" aria-hidden="true" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (name === "grid" ? 3.1 : 1.8) + '" stroke-linecap="round" stroke-linejoin="round"><path d="' + paths[name] + '"/></svg>';
+  function hydrateIcons(root) {
+    root.querySelectorAll("i[data-icon]").forEach((el) => el.outerHTML = icon(el.dataset.icon, Number(el.dataset.size) || 18));
+  }
+
+  // src/cuts.js
+  var cutMm = (run) => Math.ceil(run.totalMm - 1e-9);
+  function cutList(p2, route2) {
+    const groups = /* @__PURE__ */ new Map();
+    const byThread = p2.threads.map(() => ({ pieces: 0, mm: 0 }));
+    let mm = 0;
+    for (const [index, run] of route2.runs.entries()) {
+      const len = cutMm(run);
+      const key = run.c + "-" + len;
+      if (!groups.has(key)) groups.set(key, { c: run.c, len, count: 0, first: index + 1 });
+      groups.get(key).count++;
+      byThread[run.c].pieces++;
+      byThread[run.c].mm += len;
+      mm += len;
+    }
+    const rows = [...groups.values()].sort((a, b) => a.c - b.c || b.len - a.len);
+    const pages = Math.ceil(rows.length / 20);
+    return { byThread, rows, mm, pieces: route2.runs.length, pages, perPage: Math.ceil(rows.length / (pages || 1)) };
+  }
+
+  // src/panels.js
+  var $ = (s) => document.querySelector(s);
+  var all = (s) => [...document.querySelectorAll(s)];
+  var press = (node, on) => node.setAttribute("aria-pressed", String(!!on));
+  var labelColour = (i) => i === -1 ? "\u5E95\u5E03" : i + 1 + " \u53F7\u7EBF";
+  var indicator = (c) => `<i class="dot" style="--c:${c}"></i>`;
+  var colourButtons = [-1, 0, 1, 2];
+  function numberField(id, label, bump = 1) {
+    const [min, max, step] = ranges[id];
+    return `<div><label for="${id}">${label}</label><div class="number">
+    <button class="ib" data-step="${id}" data-stepby="-${bump}" aria-label="\u51CF\u5C11${label}">${icon("minus", 15)}</button>
+    <input type="number" inputmode="numeric" min="${min}" max="${max}" step="${step}" id="${id}" data-setting="${id}" title="${min}\u2013${max}">
+    <button class="ib" data-step="${id}" data-stepby="${bump}" aria-label="\u589E\u52A0${label}">${icon("add", 15)}</button>
+  </div></div>`;
+  }
+  function fillLibrary(el, list, p2) {
+    el.innerHTML = list.map(([id, name]) => `<button data-motif="${id}" aria-pressed="${p2.motif === id}"><span class="sample"></span>${name}</button>`).join("");
+    for (const slot of el.querySelectorAll(".sample")) {
+      const [id, , palette2] = list.find((row) => row[0] === slot.parentElement.dataset.motif);
+      const sample2 = { cols: 12, rows: 8, edges: drawPattern(id, 12, 8), ...paletteAt(palette2), pitch: 4.6 };
+      const canvas = document.createElement("canvas");
+      canvas.setAttribute("aria-hidden", "true");
+      const lines = threadLines(sample2, plan({ ...sample2, limit: 18, tail: 40, maxLength: 800 }));
+      if (renderFabric(canvas, sample2, lines, { size: 324, mini: true, pad: 0.7 })) slot.append(canvas);
+      else slot.innerHTML = flatPreview(sample2, lines, 0.7);
+    }
+  }
+  function initPanels(p2) {
+    $("#size-fields").innerHTML = numberField("cols", "\u6A2A\u5411\u683C\u6570") + numberField("rows", "\u7EB5\u5411\u683C\u6570");
+    $("#cut-fields").innerHTML = numberField("maxLength", "\u6BCF\u6839\u4E0A\u9650", 50) + numberField("tail", "\u6BCF\u7AEF\u9884\u7559", 5);
+    $("#swatches").innerHTML = colourButtons.map((i) => `<button data-swatch="${i}" aria-label="\u4FEE\u6539${labelColour(i)}\u989C\u8272"><span class="dye ${i < 0 ? "cloth" : ""}"></span>${labelColour(i)}</button>`).join("");
+    $("#pens").innerHTML = [0, 1, 2].map((i) => `<button data-colour="${i}" title="\u4F7F\u7528${labelColour(i)} (${i + 1})" aria-label="\u4F7F\u7528${labelColour(i)}"></button>`).join("");
+    fillLibrary($("#samples"), patterns.slice(0, 6), p2);
+  }
+  function setRange(id, value, unit = " mm") {
+    const el = $("#" + id);
+    el.value = value;
+    el.style.setProperty("--value", 100 * (value - Number(el.min)) / Math.max(1, Number(el.max) - Number(el.min)) + "%");
+    const out = $('[data-exact="' + id + '"]');
+    if (out) out.value = value;
+    el.setAttribute("aria-valuetext", value + unit);
+  }
+  function controls(p2, ui2, route2) {
+    const editing = ui2.tab === "design" && ui2.face === "front";
+    $(".editing").hidden = !editing;
+    $(".following").hidden = ui2.tab !== "guide" || !route2.count;
+    $("#needle-now").hidden = ui2.tab !== "guide" || !route2.count;
+    $(".inspect").hidden = editing || ui2.tab === "guide" || !!ui2.pick;
+    $(".picking").hidden = !ui2.pick;
+    $("[data-do=inspect]").disabled = !route2.longest && !route2.cuts.length;
+    if (ui2.pick) {
+      const sel = ui2.pick;
+      $("#selected-link").innerHTML = indicator(p2.threads[sel.c]) + `${sel.c + 1} \u53F7 \xB7 ${strMm(sel.length)} mm`;
+      $("[data-do=split]").innerHTML = sel.cut ? "\u6062\u590D\u8FDE\u63A5" : icon("snip", 16) + "\u5728\u6B64\u5206\u7EBF";
+      const one = route2.count - route2.runs.length + route2.cuts.length < 2;
+      $("[data-do=linkPrev]").disabled = one;
+      $("[data-do=linkNext]").disabled = one;
+    }
+    const highlight = $("[data-do=highlight]");
+    press(highlight, ui2.highlight);
+    highlight.disabled = !route2.longest;
+    press($("[data-do=ghost]"), ui2.ghost);
+    $("#max-float").textContent = strMm(route2.longest) + " mm";
+    for (const btn2 of all("[data-tool]")) if (btn2.nodeName === "BUTTON") press(btn2, btn2.dataset.tool === ui2.tool);
+    for (const btn2 of all("[data-face]")) press(btn2, btn2.dataset.face === ui2.face);
+    for (const btn2 of all("[data-tab]")) {
+      const t = btn2.dataset.tab;
+      press(btn2, ui2.tab === t);
+      $("#" + t).hidden = ui2.tab !== t;
+    }
+    for (const btn2 of all("[data-colour]")) {
+      const c = +btn2.dataset.colour;
+      btn2.style.setProperty("--c", p2.threads[c]);
+      press(btn2, ui2.colour === c);
+    }
+    const grid = $("[data-do=grid]");
+    press(grid, ui2.grid || ui2.tool === "pen");
+    grid.disabled = ui2.tool === "pen";
+    grid.title = grid.disabled ? "\u4E0B\u9488\u65F6\u81EA\u52A8\u663E\u793A\u7F51\u683C" : "\u9488\u5B54\u7F51\u683C (G)";
+    $("#title").textContent = p2.name;
+    $("#name").title = p2.name + " \xB7 \u70B9\u51FB\u6539\u540D";
+    $("#name").setAttribute("aria-label", p2.name + "\uFF0C\u4FEE\u6539\u4F5C\u54C1\u540D");
+    document.title = p2.name + " \xB7 \u91CC\u9488";
+    const [total, unit] = amount(route2.totalMm).split(" ");
+    $("#summary").innerHTML = `<span><b>${route2.count}</b> \u9488</span><i></i><span><b>${route2.runs.length}</b> \u6839\u7EBF</span><i></i><span title="\u4F30\u7B97\u7528\u7EBF\uFF0C\u542B\u4E24\u7AEF\u9884\u7559">\u7EA6 <b>${total}</b> ${unit}</span>`;
+    const btn = $("[data-do=forward]");
+    const guide = ui2.tab === "guide";
+    btn.hidden = guide && !route2.count;
+    btn.innerHTML = ui2.tab === "design" ? "\u67E5\u770B\u8D70\u7EBF " + icon("arrow") : !guide ? (p2.done === route2.count && p2.done ? "\u67E5\u770B\u8FDB\u5EA6" : p2.done ? "\u7EE7\u7EED\u8DDF\u7EE3" : "\u5F00\u59CB\u8DDF\u7EE3") + " " + icon("arrow") : ui2.peek != null ? "\u4ECE\u8FD9\u9488\u7EED\u7EE3 " + icon("arrow") : p2.done === route2.count ? "\u5BFC\u51FA\u6210\u54C1 " + icon("export") : "\u8FD9\u4E00\u6839\u5DF2\u7EE3\u5B8C " + icon("check");
+    btn.disabled = !route2.count;
+  }
+  function updateDesign(p2) {
+    $("#dimensions").textContent = p2.cols * p2.pitch + " \xD7 " + p2.rows * p2.pitch + " mm";
+    const currentSet = all("#samples [data-motif]");
+    if (p2.motif && !currentSet.some((b) => b.dataset.motif === p2.motif)) {
+      const group = Math.floor(patterns.findIndex(([id]) => id === p2.motif) / 6);
+      fillLibrary($("#samples"), patterns.slice(group * 6, (group + 1) * 6), p2);
+    }
+    for (const b of all("#samples [data-motif]")) press(b, p2.motif === b.dataset.motif);
+    for (const el of all("[data-swatch]")) {
+      const i = +el.dataset.swatch, colour = i < 0 ? p2.cloth : p2.threads[i];
+      el.style.setProperty("--c", colour);
+      el.title = labelColour(i) + "  " + colour.toUpperCase();
+    }
+    const values = (c) => c.slice(1).match(/../g).map((h) => parseInt(h, 16));
+    const base = values(p2.cloth), close2 = p2.threads.findIndex((c, i) => p2.edges.some((e) => e.c === i) && Math.hypot(...values(c).map((v, k) => v - base[k])) < 62);
+    const warn = $("#contrast");
+    warn.hidden = close2 === -1;
+    warn.textContent = close2 !== -1 ? `${labelColour(close2)}\u63A5\u8FD1\u5E95\u5E03\u989C\u8272\uFF0C\u9488\u8FF9\u53EF\u80FD\u770B\u4E0D\u6E05\u3002` : "";
+  }
+  function updateRoute(p2, plans2) {
+    const [a, b] = plans2, route2 = plans2[+p2.join];
+    if (!$("#options").childElementCount) {
+      $("#options").innerHTML = ["\u9010\u884C\u72EC\u7ACB", "\u76F8\u90BB\u6298\u8FD4"].map((title, i) => `<button class="option" data-join="${i}">
+      <span><b>${title}</b><small>${i ? "\u540C\u8272\u90BB\u884C\u5C3D\u91CF\u8FDE\u7EE3" : "\u6BCF\u6761\u76F4\u7EBF\u91CD\u65B0\u8D77\u7EBF"}</small></span>
+      <span class="result"></span></button>`).join("");
+    }
+    for (const el of all("[data-join]")) {
+      const i = +el.dataset.join, opt = plans2[i];
+      press(el, i === +p2.join);
+      el.lastElementChild.innerHTML = `<b>${opt.runs.length} \u6839</b><small>\u7EA6 ${amount(opt.totalMm)}</small>`;
+    }
+    const d = a.runs.length - b.runs.length, diff = b.totalMm - a.totalMm;
+    const length2 = amount(Math.abs(diff));
+    $("#delta").innerHTML = d ? `\u6298\u8FD4\u5C11\u8D77 <b>${d} \u6839</b>\uFF0C\u542B\u9884\u7559${Math.abs(diff) < 0.01 ? "\u7528\u91CF\u76F8\u540C" : (diff > 0 ? "\u591A\u7528" : "\u5C11\u7528") + "\u7EA6 <b>" + length2 + "</b>"}\u3002` : "\u5F53\u524D\u6761\u4EF6\u4E0B\u6CA1\u6709\u53EF\u5408\u5E76\u7684\u90BB\u884C\u3002";
+    $("#float-info").innerHTML = `\u6700\u957F <b>${strMm(route2.longest)} mm</b> \xB7 \u8D85\u9650\u81EA\u52A8\u5206\u7EBF\u3002\u70B9\u80CC\u7EBF\u53EF\u5355\u72EC\u5206\u7EBF\u3002`;
+    $("#manual").hidden = !p2.cuts.length;
+    $("#manual span").textContent = `\u624B\u52A8\u5206\u7EBF ${route2.cuts.length} \u5904\u751F\u6548\uFF08\u5171 ${p2.cuts.length} \u5904\uFF09`;
+    $("#back-count").textContent = route2.count - route2.runs.length + " \u6BB5\u80CC\u7EBF";
+    const used = p2.threads.map((c, i) => {
+      const runs = route2.runs.filter((r) => r.c === i);
+      return `<div class="row"><span>${indicator(c)} ${labelColour(i)}</span><span class="muted">${runs.length} \u6839</span><b>${amount(runs.reduce((sum, r) => sum + r.totalMm, 0))}</b></div>`;
+    });
+    $("#lengths").innerHTML = used.join("");
+  }
+  function updateGuide(p2, route2, time2, ui2) {
+    const peeking = ui2.peek != null, position = ui2.peek ?? p2.done;
+    const finished = position === route2.count, cur = time2.steps[position];
+    const focused = document.activeElement;
+    const refocus = focused.id === "goRun" ? "#goRun" : focused.dataset.run ? '[data-run="' + focused.dataset.run + '"]' : null;
+    const percent = Math.floor(1e3 * p2.done / (route2.count || 1)) / 10;
+    const now = $("#needle-now");
+    now.hidden = finished;
+    if (!finished) {
+      const run2 = route2.runs[cur.index];
+      const mark = peeking ? "\u9884\u89C8" : cur.i ? "" : "\u8D77\u7EBF";
+      const path = ui2.face === "front" ? `\u51FA ${cur.x + 1}\u5217${cur.y + 1}\u884C \u2192 \u5165 ${cur.x2 + 1}\u5217${cur.y2 + 1}\u884C` : `\u4ECE\u53F3\u6570 \xB7 \u51FA ${cur.x + 1}\u5217${cur.y + 1}\u884C`;
+      now.innerHTML = `<b>${mark} ${indicator(p2.threads[cur.c])} ${cur.c + 1} \u53F7 ${cutMm(run2)} mm</b><span>${path}</span>`;
+    }
+    $("#status").innerHTML = `<div class="split"><span><b>${p2.done}</b> / ${route2.count} \u9488</span><span>${percent === 0 && p2.done ? "&lt;0.1" : percent}%</span></div>`;
+    $("#seek").max = Math.max(1, route2.count);
+    $("#seek").disabled = !route2.count;
+    setRange("seek", Math.min(position + 1, Math.max(1, route2.count)), " \u9488");
+    $("[data-do=restart]").disabled = p2.done === 0;
+    const next = $("[data-do=next]"), prev = $("[data-do=prev]"), ahead = $("[data-do=ahead]");
+    next.disabled = finished;
+    next.innerHTML = peeking ? icon("spin", 16) + "\u56DE\u5230\u8FDB\u5EA6" : finished ? icon("done") + "\u5DF2\u7EE3\u5B8C" : icon("check") + "\u5B8C\u6210\u8FD9\u4E00\u9488";
+    prev.disabled = position === 0;
+    prev.setAttribute("aria-label", peeking ? "\u4E0A\u9488\uFF0C\u9884\u89C8\u524D\u4E00\u9488" : "\u4E0A\u9488\uFF0C\u9000\u56DE\u4E00\u9488");
+    ahead.hidden = !peeking;
+    ahead.disabled = position === route2.count - 1;
+    $("[data-do=locate]").disabled = finished;
+    if (finished) {
+      $("#where").innerHTML = route2.count ? "<h2>\u6700\u540E\u4E00\u9488\u5B8C\u6210\u4E86</h2><p>\u5728\u80CC\u9762\u6536\u7EBF\uFF0C\u8F7B\u8F7B\u7406\u5E73\u5E03\u9762\u3002\u53EF\u4EE5\u5207\u6362\u5230\u80CC\u9762\u6838\u5BF9\uFF0C\u6216\u4FDD\u5B58\u4F5C\u54C1\u4E0E\u8FDB\u5EA6\u3002</p>" : '<h2>\u8FD8\u6CA1\u6709\u9488\u8FF9</h2><p>\u8BF7\u5148\u5728\u56FE\u6837\u4E2D\u9009\u4E00\u6B3E\uFF0C\u6216\u5728\u7A7A\u767D\u5E03\u4E0A\u753B\u4E00\u884C\u9488\u3002</p><button class="link" data-tab="design">\u56DE\u5230\u56FE\u6837</button>';
+      $("#instructions").hidden = true;
+      return;
+    }
+    const run = route2.runs[cur.index];
+    const qty = route2.runs.length;
+    const select = qty > 350 ? `<input class="text-input" id="goRun" type="number" value="${cur.index + 1}" min="1" max="${qty}" aria-label="\u8DF3\u5230\u6307\u5B9A\u6839\u53F7">` : `<select id="goRun" aria-label="\u8DF3\u5230\u6307\u5B9A\u6839\u53F7">${route2.runs.map((r, i) => `<option value="${i + 1}" ${i === cur.index ? "selected" : ""}>\u7B2C ${i + 1} \u6839 \xB7 ${labelColour(r.c)} \xB7 ${r.stitches.length} \u9488</option>`).join("")}</select>`;
+    $("#where").innerHTML = `<div class="split"><h2>${peeking ? '<span class="viewing">\u9884\u89C8 \xB7 </span>' : ""}\u7B2C ${cur.index + 1} / ${qty} \u6839</h2><span class="muted">${cur.i + 1} / ${run.stitches.length} \u9488</span></div>
+    <div class="nav-run"><button class="ib" data-run="-1" aria-label="\u4E0A\u4E00\u6839" ${cur.index === 0 ? "disabled" : ""}>${icon("left")}</button>
+    ${select}<button class="ib" data-run="1" aria-label="\u4E0B\u4E00\u6839" ${cur.index === qty - 1 ? "disabled" : ""}>${icon("right")}</button></div>
+    <h3 class="row">${indicator(p2.threads[cur.c])} ${labelColour(cur.c)}\u3000\u7EA6 ${cutMm(run)} mm</h3>
+    <p>${cur.i === 0 ? "\u53E6\u8D77\u4E00\u6839\u3002" : "\u6CBF\u7528\u624B\u4E2D\u8FD9\u6839\u7EBF\u3002"}\u957F\u5EA6\u542B\u6BCF\u7AEF ${p2.tail} mm \u9884\u7559\u3002</p>`;
+    const back = ui2.face === "back";
+    $("#instructions").hidden = false;
+    const point = (x, y) => `\u7B2C ${x + 1} \u5217 \xB7 \u7B2C ${y + 1} \u884C`;
+    $("#instructions").innerHTML = `<h3>\u7B2C ${position + 1} \u9488</h3>
+    <div class="step"><span>\u51FA\u9488</span><b>${point(cur.x, cur.y)}</b></div>
+    <div class="step"><span>\u5165\u9488</span><b>${point(cur.x2, cur.y2)}</b></div>
+    <p>\u6309\u6B63\u9762\u5DE6\u4E0A\u89D2\u7B2C 1 \u5217\u3001\u7B2C 1 \u884C\u6570\u5B54\u3002${back ? "\u80CC\u9762\u5DE6\u53F3\u7FFB\u8F6C\uFF0C\u4ECE\u53F3\u5411\u5DE6\u6570\u5217\u3002" : "\u6A59\u70B9\u51FA\u9488\uFF0C\u6DF1\u8272\u70B9\u5165\u9488\u3002"}</p>
+    <p>${cur.prev ? "\u5148\u4ECE\u4E0A\u4E00\u9488\u7684\u843D\u70B9\u5728\u80CC\u9762\u8D70 " + strMm(Math.hypot(cur.x - cur.prev.x2, cur.y - cur.prev.y2) * p2.pitch) + " mm\u3002" : "\u8FD9\u4E00\u9488\u4E0D\u63A5\u4E0A\u4E00\u6839\u7684\u80CC\u7EBF\u3002"}${cur.i === run.stitches.length - 1 ? "\u672C\u9488\u540E\u6536\u7EBF\u3002" : ""}</p>`;
+    if (refocus) $(refocus)?.focus({ preventScroll: true });
+  }
+  function showPanels(p2, ui2, plans2, time2) {
+    const route2 = plans2[+p2.join];
+    controls(p2, ui2, route2);
+    for (const input of all("[data-setting]")) {
+      const id = input.id;
+      input.value = p2[id];
+      const [min, max] = ranges[id];
+      input.previousElementSibling.disabled = p2[id] <= min;
+      input.nextElementSibling.disabled = p2[id] >= max;
+    }
+    for (const id of ["pitch", "limit"]) setRange(id, p2[id]);
+    if (ui2.tab === "design") updateDesign(p2);
+    if (ui2.tab === "route") updateRoute(p2, plans2);
+    if (ui2.tab === "guide") updateGuide(p2, route2, time2, ui2);
+  }
+
+  // src/edit.js
+  var clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+  var samePoint = (a, b) => a[0] === b[0] && a[1] === b[1];
+  function straight(a, b, c) {
+    const x = b[0] - a[0], y = b[1] - a[1];
+    if (x && y && Math.abs(x) !== Math.abs(y)) return null;
+    const u = Math.sign(x), v = Math.sign(y);
+    const output = [];
+    for (let i = 0; i < Math.max(Math.abs(x), Math.abs(y)); i += 2) {
+      output.push(between([a[0] + u * i, a[1] + v * i], [a[0] + u * (i + 1), a[1] + v * (i + 1)], c));
+    }
+    return output;
+  }
+  function snapped(a, b) {
+    const x = b[0] - a[0], y = b[1] - a[1];
+    if (Math.abs(x) > 2 * Math.abs(y)) return [b[0], a[1]];
+    if (Math.abs(y) > 2 * Math.abs(x)) return [a[0], b[1]];
+    const n = Math.min(Math.abs(x), Math.abs(y));
+    return [a[0] + Math.sign(x) * n, a[1] + Math.sign(y) * n];
+  }
+  function amend(edges, changes, remove) {
+    const map = new Map(edges.map((e) => [keyOf(e), e]));
+    let changed = false;
+    for (const edge of changes) {
+      const id = keyOf(edge);
+      if (remove) {
+        if (map.delete(id)) changed = true;
+      } else if (map.get(id)?.c !== edge.c) {
+        map.set(id, edge);
+        changed = true;
+      }
+    }
+    return changed ? [...map.values()] : edges;
+  }
+  function closest(edges, [mx, my]) {
+    let best = 0.31, result = null;
+    for (const e of edges) {
+      const [dx, dy] = vectors[e.d];
+      const x = mx - e.x, y = my - e.y;
+      if (Math.abs(x) > 1.32 || Math.abs(y) > 1.32) continue;
+      const t = clamp((dx * x + dy * y) / (dx * dx + dy * dy), 0, 1);
+      const distance = Math.hypot(x - t * dx, y - t * dy) + 0.03 * Math.abs(0.5 - t);
+      if (distance <= best) {
+        best = distance;
+        result = e;
+      }
+    }
+    return result;
+  }
+  function eraseSweep(edges, from, to, changes) {
+    const dx = to[0] - from[0], dy = to[1] - from[1];
+    const n = Math.max(1, Math.ceil(Math.hypot(dx, dy) * 5));
+    for (let i = 1; i <= n; i++) {
+      const e = closest(edges, [from[0] + dx * i / n, from[1] + dy * i / n]);
+      if (e) changes.set(keyOf(e), e);
+    }
+  }
+
+  // src/board.js
+  var $2 = (s) => document.querySelector(s);
+  var stroke = (x, y, u, v, colour, w, dash = "") => `<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${colour}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${dash || "none"}"/>`;
+  var dot = (x, y, r, fill, edge = "none", w = 0) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${edge}" stroke-width="${w}"/>`;
+  var edgeLine = (edge, colour, w) => {
+    const { x, y, d } = edge, [dx, dy] = vectors[d];
+    return stroke(x, y, x + dx, y + dy, colour, w);
+  };
+  var freshZoom = () => ({ z: 1, dx: 0, dy: 0 });
+  var Board = class {
+    stage = $2("#stage");
+    piece = $2("#piece");
+    zoom = freshZoom();
+    anchor = null;
+    cursor = [0, 0];
+    painting = null;
+    keyboard = false;
+    touches = /* @__PURE__ */ new Map();
+    gesture = null;
+    constructor(actions2) {
+      this.actions = actions2;
+      const events = { pointerdown: "down", pointermove: "move", pointerup: "up", pointercancel: "interrupted", lostpointercapture: "interrupted", keydown: "key" };
+      for (const [name, method] of Object.entries(events)) this.stage.addEventListener(name, (e) => this[method](e));
+      this.stage.addEventListener("pointerleave", () => {
+        if (!this.painting && !this.keyboard) this.preview();
+      });
+      this.stage.addEventListener("blur", () => {
+        this.keyboard = false;
+        this.preview();
+      });
+      this.stage.addEventListener("wheel", (e) => {
+        if (e.ctrlKey || this.painting || !e.deltaY) return;
+        e.preventDefault();
+        this.changeZoom(e.deltaY < 0 ? 1.16 : 1 / 1.16, e);
+      }, { passive: false });
+      new ResizeObserver(() => {
+        if (this.p) this.layout(true);
+      }).observe(this.stage);
+    }
+    show(p2, route2, time2, ui2, { fit = false } = {}) {
+      const back = ui2.face === "back";
+      if (this.ui?.tool !== ui2.tool || this.ui?.face !== ui2.face || this.ui?.tab !== ui2.tab || this.p?.edges !== p2.edges) this.cancel();
+      if (fit) this.zoom = freshZoom();
+      else if (this.ui && this.ui.face !== ui2.face) this.zoom.dx *= -1;
+      this.p = p2;
+      this.route = route2;
+      this.time = time2;
+      this.ui = { ...ui2 };
+      this.tool = ui2.tab === "design" && !back ? ui2.tool : "hand";
+      this.stage.dataset.tool = this.tool;
+      this.g = geometry(p2);
+      this.cursor = this.round(this.cursor);
+      const { width, height, pad } = this.g;
+      $2("#overlay").setAttribute("viewBox", [-pad, -pad, width, height].join(" "));
+      this.lines = threadLines(p2, route2, back);
+      this.ink = inkOn(p2.cloth);
+      this.stage.setAttribute("aria-label", `${p2.name}\uFF0C${p2.cols} \u4E58 ${p2.rows} \u683C\uFF0C${back ? "\u80CC\u9762\u5DF2\u5DE6\u53F3\u7FFB\u8F6C" : "\u6B63\u9762"}\uFF0C${this.lines.length} \u6BB5\u3002\u95EE\u53F7\u67E5\u770B\u5FEB\u6377\u952E`);
+      this.layout();
+      if (ui2.tab === "guide") this.locate();
+      if (ui2.pick) this.frameSpan(ui2.pick.x, ui2.pick.y, ui2.pick.x2, ui2.pick.y2);
+      this.paint();
+      this.indicators();
+      this.preview();
+    }
+    paint() {
+      const { p: p2, lines } = this;
+      const canvas = $2("#fabric"), fallback = $2("#fallback");
+      const resolution = Math.min(2400, Math.max(900, Math.ceil(Math.max(this.w, this.h) * Math.max(2, devicePixelRatio))));
+      const last = this.drawn, face = this.ui.face;
+      if (last && last.resolution === resolution && last.face === face && last.p.edges === p2.edges && last.p.cloth === p2.cloth && last.p.threads === p2.threads && last.p.cols === p2.cols && last.p.rows === p2.rows && last.p.pitch === p2.pitch && (!this.ui || face === "front" || last.route === this.route)) return;
+      this.drawn = { p: p2, face, route: this.route, resolution };
+      const ok = renderFabric(canvas, p2, lines, { size: resolution });
+      canvas.hidden = !ok;
+      fallback.hidden = ok;
+      if (!ok) fallback.innerHTML = flatPreview(p2, lines);
+    }
+    layout(refresh = false) {
+      const { width, height, pad } = this.g, vw = this.stage.clientWidth, vh = this.stage.clientHeight;
+      const small = window.innerWidth <= 820, W = small ? 68 : 112, H = small ? 44 : 76;
+      const { z } = this.zoom;
+      this.stage.style.overflow = z > 1 ? "clip" : "visible";
+      this.unit = Math.max(1, Math.min((vw - W) / width, (vh - H) / height)) * z;
+      this.w = this.unit * width;
+      this.h = this.unit * height;
+      const limX = Math.max(0, (this.w - vw + W) / 2), limY = Math.max(0, (this.h - vh + H) / 2);
+      const dx = this.zoom.dx = clamp(this.zoom.dx, -limX, limX);
+      const dy = this.zoom.dy = clamp(this.zoom.dy, -limY, limY);
+      Object.assign(this.piece.style, { width: this.w + "px", height: this.h + "px", left: (vw - this.w) / 2 + dx + "px", top: (vh - this.h) / 2 + dy + (small ? 7 : 10) + "px" });
+      const edge = pad * this.unit;
+      const len = $2(".length"), ht = $2(".height");
+      Object.assign(len.style, { left: edge + "px", right: edge + "px" });
+      ht.style.width = this.h - edge * 2 + "px";
+      len.hidden = z > 1 || this.w - edge * 2 < 80;
+      ht.hidden = z > 1 || this.h - edge * 2 < 74;
+      len.firstElementChild.textContent = this.p.cols * this.p.pitch + " mm";
+      ht.firstElementChild.textContent = this.p.rows * this.p.pitch + " mm";
+      $2("#zoom").textContent = Math.round(z * 100) + "%";
+      $2("#zoom").setAttribute("aria-label", $2("#zoom").textContent + "\uFF0C\u6062\u590D\u9002\u5E94\u5927\u5C0F");
+      $2('[data-do="in"]').disabled = z >= 6;
+      $2('[data-do="out"]').disabled = z <= 0.5;
+      if (refresh) {
+        this.paint();
+        this.indicators();
+      }
+    }
+    changeZoom(k, e) {
+      const q = this.zoom, old = q.z, z = clamp(q.z * k, 0.5, 6);
+      const rect = this.stage.getBoundingClientRect();
+      const x = e ? e.clientX - rect.left - rect.width / 2 : 0, y = e ? e.clientY - rect.top - rect.height / 2 : 0;
+      this.zoom = k ? { z, dx: x + (q.dx - x) * z / old, dy: y + (q.dy - y) * z / old } : freshZoom();
+      this.layout(true);
+    }
+    center(x, y, force = false) {
+      const offsetX = (this.p.cols / 2 - x) * this.unit, offsetY = (this.p.rows / 2 - y) * this.unit;
+      const screenX = this.zoom.dx - offsetX, screenY = this.zoom.dy - offsetY;
+      if (force || Math.abs(screenX) > this.stage.clientWidth / 2 - 32 || Math.abs(screenY) > this.stage.clientHeight / 2 - 32) {
+        this.zoom.dx = offsetX;
+        this.zoom.dy = offsetY;
+        this.layout();
+      }
+    }
+    locate(force = false) {
+      const s = this.time.steps[this.ui.peek ?? this.p.done];
+      if (!s) return;
+      const back = this.ui.face === "back";
+      const endX = back ? s.prev?.x2 ?? s.x : s.x2, endY = back ? s.prev?.y2 ?? s.y : s.y2;
+      this.frameSpan(back ? this.p.cols - s.x : s.x, s.y, back ? this.p.cols - endX : endX, endY, force);
+    }
+    frameSpan(startX, startY, endX, endY, force = false) {
+      const spanX = Math.abs(startX - endX), spanY = Math.abs(startY - endY);
+      const unitMax = Math.min(
+        (this.stage.clientWidth - 50) / Math.max(1, spanX),
+        (this.stage.clientHeight - 50) / Math.max(1, spanY)
+      );
+      const size = Math.min(unitMax, force ? Math.max(36, this.unit) : this.unit);
+      if (Math.abs(size - this.unit) > 0.01 && size > 0) {
+        const old = this.zoom.z;
+        this.zoom.z = clamp(old * size / this.unit, 0.5, 6);
+        if (this.zoom.z !== old) {
+          this.layout();
+          this.paint();
+        }
+      }
+      const x = (startX + endX) / 2, y = (startY + endY) / 2;
+      const pastEdge = Math.abs(this.zoom.dx + (x - this.p.cols / 2) * this.unit) + spanX * this.unit / 2 > this.stage.clientWidth / 2 - 18 || Math.abs(this.zoom.dy + (y - this.p.rows / 2) * this.unit) + spanY * this.unit / 2 > this.stage.clientHeight / 2 - 22;
+      this.center(x, y, force || pastEdge);
+    }
+    indicators() {
+      const { p: p2, ui: ui2, unit, ink } = this;
+      let markup = "";
+      const guide = ui2.tab === "guide", back = ui2.face === "back";
+      const grid = ui2.grid || this.tool === "pen" || guide;
+      if (grid) {
+        const radius = Math.max(0.046, 1.2 / unit);
+        markup = `<defs><pattern id="pointFill" width="1" height="1" x="-.5" y="-.5" patternUnits="userSpaceOnUse">` + dot(0.5, 0.5, radius, ink) + `</pattern></defs><rect x="-.5" y="-.5" width="${p2.cols + 1}" height="${p2.rows + 1}" fill="url(#pointFill)" opacity="${guide ? 0.4 : 0.59}"/>`;
+        if (this.g.pad * unit > 14 && unit > 6) {
+          const font = Math.min(12 / unit, this.g.pad * 0.54);
+          markup += `<g font-family="Segoe UI, sans-serif" font-size="${font}" text-anchor="middle" fill="${ink}" opacity=".85">`;
+          for (let n = 0; n <= Math.max(p2.rows, p2.cols); n++) {
+            if (n && (n + 1) % 5) continue;
+            if (n <= p2.cols) markup += `<text x="${back ? p2.cols - n : n}" y="${-0.56 * this.g.pad + font * 0.33}">${n + 1}</text>`;
+            if (n <= p2.rows) markup += `<text x="${back ? p2.cols + 0.56 * this.g.pad : -0.56 * this.g.pad}" y="${n + font * 0.33}">${n + 1}</text>`;
+          }
+          markup += "</g>";
+        }
+      }
+      const selected = ui2.peek ?? p2.done;
+      if (guide && selected < this.time.steps.length) {
+        const { pad, width, height } = this.g;
+        markup = `<rect x="${-pad}" y="${-pad}" width="${width}" height="${height}" fill="${p2.cloth}" opacity=".72"/>` + markup;
+      }
+      $2("#grid").innerHTML = markup;
+      markup = "";
+      if (guide && selected < this.time.steps.length) {
+        const cur = this.time.steps[selected];
+        const run = this.route.runs[cur.index];
+        const flip = (x3) => back ? p2.cols - x3 : x3;
+        for (const [i, s] of run.stitches.entries()) {
+          const prev2 = run.stitches[i - 1];
+          if (back && !prev2) continue;
+          const x3 = back ? prev2.x2 : s.x, y3 = back ? prev2.y2 : s.y, u = back ? s.x : s.x2, v = back ? s.y : s.y2;
+          markup += stroke(flip(x3), y3, flip(u), v, p2.threads[cur.c], 0.17, i > cur.i ? ".16 .16" : "");
+        }
+        const { x, y, x2, y2, prev } = cur;
+        const focus = (x3, y3, u, v) => {
+          const r = clamp(5 / unit, 0.17, 0.35);
+          return stroke(flip(x3), y3, flip(u), v, "#111e31", r * 1.6) + stroke(flip(x3), y3, flip(u), v, "#ffb333", r * 0.9) + dot(flip(u), v, r, "#182938", "#fff", 0.065) + dot(flip(x3), y3, r, "#ff682d", "#fff", 0.07);
+        };
+        if (back && !prev) markup += dot(flip(x), y, 0.24, "#ff682d", "#fff", 0.07);
+        else markup += back ? focus(x, y, prev.x2, prev.y2) : focus(x, y, x2, y2);
+      } else if (ui2.pick && back) {
+        const s = ui2.pick;
+        const r = clamp(4 / unit, 0.13, 0.32);
+        const { pad, width, height } = this.g;
+        markup = `<rect x="${-pad}" y="${-pad}" width="${width}" height="${height}" fill="${p2.cloth}" opacity=".44"/>`;
+        for (const cut of this.route.cuts) {
+          markup += stroke(p2.cols - cut.x, cut.y, p2.cols - cut.x2, cut.y2, "#fa7255", 0.13, ".12 .28");
+        }
+        markup += stroke(s.x, s.y, s.x2, s.y2, "#111a29", r * 2.5) + stroke(s.x, s.y, s.x2, s.y2, s.cut ? "#ff8464" : "#ffbf46", r * 1.65, s.cut ? ".15 .33" : "") + dot(s.x, s.y, r, "#18283f", "#fff", 0.065) + dot(s.x2, s.y2, r, "#ff7736", "#fff", 0.065);
+      } else if (ui2.ghost && !guide) {
+        markup += '<g opacity=".5">';
+        for (const s of threadLines(p2, this.route, !back)) {
+          markup += stroke(p2.cols - s.x, s.y, p2.cols - s.x2, s.y2, ink, 0.085, ".14 .16");
+        }
+        markup += "</g>";
+      } else if (ui2.highlight && back) {
+        for (const s of this.lines) {
+          if (Math.abs(lineLength(s) * p2.pitch - this.route.longest) > 1e-7) continue;
+          markup += stroke(s.x, s.y, s.x2, s.y2, "#172742", 0.36) + stroke(s.x, s.y, s.x2, s.y2, "#ffbb40", 0.24);
+        }
+      }
+      $2("#marks").innerHTML = markup;
+    }
+    point(e) {
+      const box = this.piece.getBoundingClientRect();
+      return [(e.clientX - box.left) / box.width * this.g.width - this.g.pad, (e.clientY - box.top) / box.height * this.g.height - this.g.pad];
+    }
+    round(a) {
+      return [clamp(Math.round(a[0]), 0, this.p.cols), clamp(Math.round(a[1]), 0, this.p.rows)];
+    }
+    inside([x, y]) {
+      return x >= -0.48 && y >= -0.48 && x <= this.p.cols + 0.48 && y <= this.p.rows + 0.48;
+    }
+    preview(point) {
+      const { anchor, painting } = this;
+      let content = "";
+      if (this.tool === "pen" || this.tool === "erase") {
+        const to = point ? this.round(point) : this.keyboard ? this.cursor : null;
+        if (this.tool === "pen") {
+          if (anchor && to) {
+            const projected = painting && !painting.fixed ? snapped(anchor, to) : to;
+            const line = straight(anchor, projected, this.ui.colour);
+            if (line) for (const edge of line) content += edgeLine(edge, "#ff9d36", 0.23);
+            else content += dot(...to, 0.29, "#bd4427", "#fff", 0.05);
+          }
+          if (anchor) content += dot(...anchor, 0.21, "#ff7438", "#fff", 0.07);
+          if (to) content += dot(...to, 0.18, "#162c46", "#fff", 0.06);
+        } else {
+          const set = painting?.changes ?? /* @__PURE__ */ new Map();
+          if (painting && point) {
+            const here = [clamp(point[0], -1, this.p.cols + 1), clamp(point[1], -1, this.p.rows + 1)];
+            eraseSweep(this.p.edges, painting.last ?? here, here, set);
+            painting.last = here;
+          } else if (point || to) {
+            const chosen = closest(this.p.edges, point || to);
+            if (chosen) set.set(keyOf(chosen), chosen);
+          }
+          for (const edge of set.values()) content += edgeLine(edge, "#f04b30", 0.28);
+          if (this.keyboard && to) content += dot(...to, 0.16, "#f04b30", "#fff", 0.07);
+        }
+      }
+      $2("#preview").innerHTML = content;
+    }
+    touchPair() {
+      const [a, b] = this.touches.values();
+      const rect = this.stage.getBoundingClientRect();
+      return {
+        x: (a.clientX + b.clientX - rect.width) / 2 - rect.left,
+        y: (a.clientY + b.clientY - rect.height) / 2 - rect.top - (innerWidth <= 820 ? 7 : 10),
+        distance: Math.max(1, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY))
+      };
+    }
+    endTouch(e) {
+      if (!this.touches.delete(e.pointerId) || !this.gesture) return false;
+      if (!this.touches.size) {
+        this.gesture = null;
+        this.layout(true);
+        this.actions.hint();
+      } else if (this.touches.size === 2) {
+        this.gesture = { ...this.zoom, ...this.touchPair() };
+      }
+      return true;
+    }
+    interrupted(e) {
+      if (this.endTouch(e) || this.painting?.id === e.pointerId) this.cancel();
+    }
+    down(e) {
+      if (e.pointerType === "touch") {
+        this.stage.setPointerCapture(e.pointerId);
+        this.touches.set(e.pointerId, e);
+        if (this.touches.size >= 2) {
+          this.cancel();
+          this.gesture = { ...this.zoom, ...this.touchPair() };
+          this.actions.hint("\u53CC\u6307\u7F29\u653E\u6216\u79FB\u52A8\uFF0C\u677E\u5F00\u540E\u7EE7\u7EED\u64CD\u4F5C");
+          return;
+        }
+      }
+      if (!e.isPrimary || e.button !== 0 || this.painting) return;
+      const p2 = this.point(e);
+      if (this.tool !== "hand" && !this.inside(p2)) {
+        this.cancel();
+        return;
+      }
+      this.keyboard = false;
+      this.stage.setPointerCapture(e.pointerId);
+      this.painting = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: this.zoom.dx, dy: this.zoom.dy, changes: /* @__PURE__ */ new Map(), fixed: !!this.anchor };
+      if (this.tool === "hand") this.stage.classList.add("pan");
+      else if (this.tool === "pen" && !this.anchor) this.anchor = this.round(p2);
+      this.preview(p2);
+    }
+    move(e) {
+      if (this.touches.has(e.pointerId)) this.touches.set(e.pointerId, e);
+      if (this.gesture) {
+        if (this.touches.size === 2) {
+          const a2 = this.gesture, b = this.touchPair();
+          const z = clamp(a2.z * b.distance / a2.distance, 0.5, 6);
+          this.zoom = { z, dx: b.x + (a2.dx - a2.x) * z / a2.z, dy: b.y + (a2.dy - a2.y) * z / a2.z };
+          this.layout();
+        }
+        return;
+      }
+      if (!e.isPrimary) return;
+      const a = this.painting;
+      if (a && a.id !== e.pointerId) return;
+      if (this.tool === "hand") {
+        if (a) {
+          this.zoom.dx = a.dx + e.clientX - a.x;
+          this.zoom.dy = a.dy + e.clientY - a.y;
+          this.layout();
+        }
+        return;
+      }
+      const p2 = this.point(e);
+      this.keyboard = false;
+      this.preview(a || this.inside(p2) ? p2 : null);
+    }
+    up(e) {
+      if (this.endTouch(e)) return;
+      const a = this.painting;
+      if (!a || a.id !== e.pointerId) return;
+      const point = this.point(e), to = this.round(point);
+      this.stage.classList.remove("pan");
+      if (this.tool === "erase") this.preview(point);
+      this.painting = null;
+      if (this.tool === "hand") {
+        if (this.ui.tab !== "guide" && this.ui.face === "back" && Math.hypot(e.clientX - a.x, e.clientY - a.y) < 5) {
+          this.actions.pick(point, clamp(7 / this.unit, 0.22, 0.43));
+        }
+        return;
+      }
+      this.cursor = to;
+      if (this.tool === "erase") {
+        this.apply([...a.changes.values()], true);
+      } else if (a.fixed && samePoint(this.anchor, to)) this.cancel();
+      else if (a.fixed || !samePoint(this.anchor, to)) this.lineTo(to, !a.fixed);
+      else {
+        const hit = closest(this.p.edges, point);
+        if (hit && Math.hypot(point[0] - to[0], point[1] - to[1]) > 0.28) this.apply([{ ...hit, c: this.ui.colour }], false);
+        else {
+          this.preview(point);
+          this.actions.hint("\u518D\u9009\u4E00\u4E2A\u9488\u5B54\u843D\u9488\uFF0C\u70B9\u56DE\u8D77\u70B9\u6216\u6309 Esc \u53D6\u6D88");
+        }
+      }
+    }
+    lineTo(to, snap) {
+      const dest = snap ? snapped(this.anchor, to) : to;
+      const changes = straight(this.anchor, dest, this.ui.colour);
+      if (!changes) {
+        this.actions.toast("\u8BF7\u9009\u62E9\u540C\u4E00\u884C\u3001\u540C\u4E00\u5217\u6216 45\xB0 \u659C\u7EBF\u4E0A\u7684\u9488\u5B54\u3002");
+        return;
+      }
+      this.apply(changes, false);
+    }
+    apply(changes, remove) {
+      this.cancel();
+      const result = amend(this.p.edges, changes, remove);
+      if (result !== this.p.edges) this.actions.edit(result);
+      else if (remove || changes.length) this.actions.toast(remove ? "\u8FD9\u91CC\u6CA1\u6709\u53EF\u62C6\u7684\u9488\u8FF9\u3002" : "\u8FD9\u4E9B\u9488\u8FF9\u5DF2\u662F\u6240\u9009\u7EBF\u8272\u3002");
+    }
+    cancel() {
+      this.anchor = null;
+      this.painting = null;
+      this.stage.classList.remove("pan");
+      $2("#preview").innerHTML = "";
+      this.actions.hint();
+    }
+    key(e) {
+      if (e.ctrlKey || e.altKey || e.metaKey) return;
+      const shift = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (this.tool === "hand") {
+        if (shift && this.ui.tab !== "guide" && !this.ui.pick) {
+          this.zoom.dx -= shift[0] * 44;
+          this.zoom.dy -= shift[1] * 44;
+          this.layout();
+          e.preventDefault();
+        }
+        return;
+      }
+      this.keyboard = true;
+      if (e.key === "Escape") this.cancel();
+      else if (shift) {
+        this.cursor = this.round(this.cursor.map((v, i) => v + shift[i]));
+        this.center(...this.cursor);
+      } else if (e.key === "Enter" || e.key === " ") {
+        if (this.tool === "erase") {
+          const chosen = closest(this.p.edges, this.cursor);
+          if (chosen) this.apply([chosen], true);
+        } else if (!this.anchor) this.anchor = this.cursor;
+        else this.lineTo(this.cursor, false);
+      } else return;
+      e.preventDefault();
+      e.stopPropagation();
+      this.preview();
+      const [x, y] = this.cursor;
+      this.actions.hint(`\u7B2C ${x + 1} \u5217 \xB7 \u7B2C ${y + 1} \u884C\u3000${this.tool === "erase" ? "\u56DE\u8F66\u62C6\u7EBF" : this.anchor ? "\u56DE\u8F66\u843D\u9488\uFF0CEsc \u53D6\u6D88" : "\u65B9\u5411\u952E\u79FB\u52A8\uFF0C\u56DE\u8F66\u8D77\u9488"}`);
+    }
+  };
+
+  // src/inspect.js
+  function inspectLinks(p2, route2) {
+    const spans2 = [];
+    function add(id, x, y, x2, y2, c, run, step, cut) {
+      const length2 = Math.hypot(x2 - x, y2 - y) * p2.pitch;
+      spans2.push({ id, x: p2.cols - x, y, x2: p2.cols - x2, y2, c, run, step, cut, length: length2 });
+    }
+    const starts = [];
+    let n = 0;
+    for (const [run, { c, d, stitches: s }] of route2.runs.entries()) {
+      starts.push(n);
+      for (let i = 1; i < s.length; i++) {
+        const a = s[i - 1], b = s[i];
+        add(pairKey(a, b, d), a.x2, a.y2, b.x, b.y, c, run, n + i, false);
+      }
+      n += s.length;
+    }
+    for (const a of route2.cuts) add(a.id, a.x, a.y, a.x2, a.y2, a.c, a.at, starts[a.at], true);
+    spans2.sort((a, b) => b.length - a.length || a.step - b.step);
+    return spans2;
+  }
+  function hitLink(spans2, [x, y], radius, active = null) {
+    const hits = [];
+    let best = Infinity;
+    for (const span of spans2) {
+      const u = span.x2 - span.x, v = span.y2 - span.y;
+      const t = Math.max(0, Math.min(1, ((x - span.x) * u + (y - span.y) * v) / (u * u + v * v)));
+      const dist = Math.hypot(span.x + t * u - x, span.y + t * v - y);
+      if (dist <= radius) {
+        hits.push({ span, dist });
+        best = Math.min(best, dist);
+      }
+    }
+    const ties = hits.filter((h) => h.dist <= best + 0.045);
+    if (!ties.length) return null;
+    const index = ties.findIndex((h) => h.span.id === active);
+    return ties[(index + 1) % ties.length].span;
+  }
+
+  // src/paper.js
+  var INK = "#1a2a3e";
+  var RED = "#bd4b2d";
+  var MUTED = "#4f6276";
+  var RULE = "#bec9d2";
+  var number = (n) => +n.toFixed(5);
+  var length = (n) => String(+n.toFixed(1));
+  var hex = (value, fallback = INK) => /^#[0-9a-f]{6}$/i.test(value) ? value : fallback;
+  var rgb2 = (color) => hex(color).slice(1).match(/../g).map((x) => number(parseInt(x, 16) / 255)).join(" ");
+  function spans(cells, available, pitch, pad) {
+    const capacity = Math.floor(available / pitch);
+    const count = Math.max(1, Math.ceil((cells - 2 * pad) / (capacity - 2 * pad)));
+    const total = cells + 2 * pad * (count - 1);
+    const cut = (i) => Math.round(i * total / count);
+    return Array.from({ length: count }, (_, i) => [
+      cut(i) - 2 * pad * i,
+      cut(i + 1) - 2 * pad * i
+    ]);
+  }
+  function paperLayout({ cols, rows, pitch }) {
+    if (![cols, rows].every((n) => Number.isInteger(n) && n >= 4 && n <= 48) || !Number.isFinite(pitch) || !Number.isInteger(pitch * 2) || pitch < 2 || pitch > 8) {
+      throw new RangeError("\u8BF7\u68C0\u67E5\u56FE\u6837\u683C\u6570\u4E0E\u683C\u8DDD\u3002");
+    }
+    const pad = Math.ceil(4 / pitch);
+    function arrange(width, height) {
+      const single = cols * pitch <= width - 22 && rows * pitch <= height - 60;
+      const markSides = !single && rows * pitch > height - 66;
+      const markEnds = !single && cols * pitch > width - 30;
+      const xs = spans(cols, width - (markSides ? 30 : 22), pitch, pad);
+      const ys = spans(rows, height - (markEnds ? 66 : 60), pitch, pad);
+      const pages = ys.flatMap(([y0, y1], row) => xs.map(([x0, x1], col) => ({
+        row,
+        col,
+        id: String.fromCharCode(65 + row) + (col + 1),
+        x0,
+        y0,
+        x1,
+        y1,
+        left: (width - (x1 - x0) * pitch) / 2,
+        top: (height - (y1 - y0) * pitch) / 2
+      })));
+      return {
+        width,
+        height,
+        across: xs.length,
+        down: ys.length,
+        pad,
+        pages,
+        totalPages: pages.length + 1
+      };
+    }
+    const portrait = arrange(210, 297), landscape = arrange(297, 210);
+    return landscape.totalPages < portrait.totalPages || landscape.totalPages === portrait.totalPages && cols > rows ? landscape : portrait;
+  }
+  var blob = (parts) => new Blob(parts);
+  var Pdf = class {
+    objects = [null, null];
+    // 1 = Catalog, 2 = Pages
+    pageIds = [];
+    add(object) {
+      return this.objects.push(object);
+    }
+    async stream(keys, data) {
+      let bytes = blob([data]);
+      if (typeof CompressionStream !== "undefined") {
+        const zipped = bytes.stream().pipeThrough(new CompressionStream("deflate"));
+        bytes = await new Response(zipped).blob();
+        keys += " /Filter /FlateDecode";
+      }
+      return this.add(blob([`<<${keys} /Length ${bytes.size}>>
+stream
+`, bytes, "\nendstream"]));
+    }
+    async page({ width, height }, draw2) {
+      const scale = 72 / 25.4, w = number(width * scale), h = number(height * scale);
+      const paths2 = [`q ${scale} 0 0 -${scale} 0 ${h} cm 1 J 1 j`];
+      const resources = [];
+      const band = async (y, size, paint) => {
+        const density = 12;
+        const canvas = document.createElement("canvas");
+        canvas.width = (width - 20) * density;
+        canvas.height = Math.round(size * density);
+        const ctx = canvas.getContext("2d", { alpha: false });
+        ctx.scale(density, density);
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(0, 0, width, size);
+        ctx.translate(-10, -y);
+        paint(labelTools(ctx));
+        const { width: iw, height: ih } = canvas;
+        const rgba = ctx.getImageData(0, 0, iw, ih).data;
+        canvas.width = 0;
+        const data = new Uint8Array(iw * ih * 3);
+        for (let i = 0, j = 0; i < rgba.length; i += 4) {
+          data[j++] = rgba[i];
+          data[j++] = rgba[i + 1];
+          data[j++] = rgba[i + 2];
+        }
+        const id = await this.stream(` /Type /XObject /Subtype /Image /Width ${iw} /Height ${ih} /ColorSpace /DeviceRGB /BitsPerComponent 8`, data);
+        resources.push(`/L${id} ${id} 0 R`);
+        paths2.push(`q ${width - 20} 0 0 -${size} 10 ${y + size} cm /L${id} Do Q`);
+      };
+      await draw2(paths2, band);
+      const content = await this.stream("", paths2.join("\n") + "\nQ");
+      this.pageIds.push(this.add(blob([`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${w} ${h}] /Resources << /XObject << ${resources.join(" ")} >> >> /Contents ${content} 0 R >>`])));
+    }
+    finish() {
+      this.objects[0] = blob(["<< /Type /Catalog /Pages 2 0 R >>"]);
+      this.objects[1] = blob([`<< /Type /Pages /Count ${this.pageIds.length} /Kids [${this.pageIds.map((id) => id + " 0 R").join(" ")}] >>`]);
+      const parts = [blob(["%PDF-1.5\n%\xE2\xE3\xCF\xD3\n"])];
+      let offset = parts[0].size;
+      let xref = `xref
+0 ${this.objects.length + 1}
+0000000000 65535 f 
+`;
+      this.objects.forEach((body, i) => {
+        xref += `${String(offset).padStart(10, "0")} 00000 n 
+`;
+        const object = blob([`${i + 1} 0 obj
+`, body, "\nendobj\n"]);
+        parts.push(object);
+        offset += object.size;
+      });
+      parts.push(xref, `trailer
+<< /Size ${this.objects.length + 1} /Root 1 0 R >>
+startxref
+${offset}
+%%EOF
+`);
+      return new Blob(parts, { type: "application/pdf" });
+    }
+  };
+  function labelTools(ctx) {
+    function text(str, x, y, size = 3.2, color = INK, bold = false, align = "left", max = 180) {
+      ctx.font = `${bold ? 700 : 400} ${size}px "Microsoft YaHei", "PingFang SC", sans-serif`;
+      ctx.textBaseline = "middle";
+      ctx.textAlign = align;
+      ctx.fillStyle = color;
+      ctx.fillText(str, x, y, max);
+    }
+    function rect(x, y, w, h, color = RULE) {
+      ctx.fillStyle = color;
+      ctx.fillRect(x, y, w, h);
+    }
+    return { text, rect };
+  }
+  function header({ text, rect }, p2, layout, index, dotsOnly) {
+    const { width: w, across, down, totalPages, pages } = layout;
+    const tile = pages[index];
+    const right = w - 12;
+    const name = Array.from(String(p2.name || "").replace(/[\x00-\x1f\x7f]/g, " ").trim()).slice(0, 24).join("");
+    text("\u91CC\u9488", 12, 13, 4.8, INK, true);
+    text("S T I T C H B A C K", 24, 13, 2.9, INK, true);
+    text(tile ? "\u2191  \u56FE\u6837\u4E0A\u65B9" : "\u6BD4\u4F8B\u793A\u610F  \xB7  \u975E\u539F\u5BF8", w / 2, 13, 3.3, RED, true, "center");
+    let x = right;
+    if (tile && pages.length > 1) {
+      x -= across * 3.2;
+      for (const { row, col, id } of pages) {
+        rect(x + col * 3.2, 13 - down * 1.3 + row * 2.6, 2.8, 2.2, tile.id === id ? RED : RULE);
+      }
+      x -= 3;
+    }
+    const type = tile ? dotsOnly ? "\u9488\u5B54\u70B9\u9635" : "\u9488\u8FF9\u8F6C\u5370" : "\u914D\u7EBF\u6458\u8981";
+    const position = tile && pages.length > 1 ? `   ${tile.id}` : "";
+    text(`${type}${position}     ${index + 1} / ${totalPages}`, x, 13, 3.4, INK, true, "right");
+    text(name || "\u672A\u547D\u540D\u56FE\u6837", 12, 21.3, 4.4, INK, true, "left", w - 111);
+    text(
+      `${p2.cols} \xD7 ${p2.rows} \u683C    /    \u683C\u8DDD ${p2.pitch} mm    /    ${p2.cols * p2.pitch} \xD7 ${p2.rows * p2.pitch} mm`,
+      right,
+      21.3,
+      3.25,
+      MUTED,
+      false,
+      "right",
+      83
+    );
+    rect(12, 26, w - 24, 0.22);
+  }
+  function stroke2(paths2, color, weight, segments) {
+    if (!segments.length) return;
+    paths2.push(`${rgb2(color)} RG ${number(weight)} w`);
+    for (const [x, y, xx, yy] of segments) {
+      paths2.push(`${number(x)} ${number(y)} m ${number(xx)} ${number(yy)} l S`);
+    }
+  }
+  var dot2 = (x, y) => [x, y - 5e-3, x, y + 5e-3];
+  var indexDigits = [
+    ".6 0 m -.12 0 -.12 1.96 .6 1.96 c 1.32 1.96 1.32 0 .6 0 c S",
+    ".18 .42 m .65 0 l .65 1.94 l .18 1.94 m 1.12 1.94 l S",
+    ".04 .49 m .18 -.21 1.18 -.14 1.15 .52 c 1.15 .86 .58 1.32 .05 1.94 c 1.2 1.94 l S",
+    ".06 .26 m .44 -.19 1.18 -.03 1.1 .53 c 1.06 .84 .86 .95 .42 .95 c 1.44 .87 1.35 2.01 .59 1.96 c .36 1.96 .14 1.84 .02 1.63 c S",
+    ".94 1.94 m .94 0 l 0 1.31 l 1.21 1.31 l S",
+    "1.08 .02 m .21 .02 l .12 .92 l 1.47 .34 1.51 1.96 .6 1.96 c .34 1.96 .13 1.8 .05 1.65 c S"
+  ];
+  function printIndices(paths2, p2, tile, pad) {
+    const { left, top, x0, x1, y0, y1 } = tile;
+    const label = (x, y, n) => {
+      const digits = String(n);
+      const left2 = x - 0.6 - (digits.length - 1) * 0.88;
+      for (let i = 0; i < digits.length; i++) {
+        paths2.push(`q 1 0 0 1 ${number(left2 + 1.76 * i)} ${number(y - 1.96)} cm ${indexDigits[digits[i]]} Q`);
+      }
+    };
+    paths2.push(`q ${rgb2(MUTED)} RG 0.22 w`);
+    for (let i = x0; i <= x1; i++) {
+      if (i && (i + 1) % 5) continue;
+      if (x0 && Math.abs(i - x0 - pad) * p2.pitch < 4 || x1 < p2.cols && Math.abs(i - x1 + pad) * p2.pitch < 4) continue;
+      label(left + (i - x0) * p2.pitch, top - 1.6, i + 1);
+    }
+    for (let j = y0; j <= y1; j++) {
+      if (j && (j + 1) % 5) continue;
+      if (y0 && Math.abs(j - y0 - pad) * p2.pitch < 4 || y1 < p2.rows && Math.abs(j - y1 + pad) * p2.pitch < 4) continue;
+      label(left - 3, top + (j - y0) * p2.pitch + 0.92, j + 1);
+    }
+    paths2.push("Q");
+  }
+  function transfer(paths2, p2, tile, pad, dotsOnly) {
+    const { left, top, x0, y0, x1, y1 } = tile;
+    const X = (i) => left + (i - x0) * p2.pitch, Y = (j) => top + (j - y0) * p2.pitch;
+    const used = /* @__PURE__ */ new Set(), key = (x, y) => y * (p2.cols + 1) + x;
+    if (!dotsOnly) {
+      const lines = [];
+      for (const { x, y, d } of p2.edges) {
+        const [dx, dy] = vectors[d], xx = x + dx, yy = y + dy;
+        if (Math.min(x, xx) >= x0 && Math.max(x, xx) <= x1 && y >= y0 && yy <= y1) {
+          lines.push([X(x), Y(y), X(xx), Y(yy)]);
+          used.add(key(x, y)).add(key(xx, yy));
+        }
+      }
+      stroke2(paths2, INK, 0.3, lines);
+    }
+    const guides = [], holes = [];
+    for (let i = x0; i <= x1; i++) for (let j = y0; j <= y1; j++) {
+      const points = used.has(key(i, j)) ? holes : guides;
+      points.push(dot2(X(i), Y(j)));
+    }
+    stroke2(paths2, dotsOnly ? INK : "#91a0ab", dotsOnly ? 0.43 : 0.38, guides);
+    stroke2(paths2, INK, 0.59, holes);
+    const marks = [];
+    const cross = (x, y) => marks.push([x - 1.5, y, x + 1.5, y], [x, y - 1.5, x, y + 1.5]);
+    const vertical = (x) => {
+      cross(X(x), top - 3);
+      cross(X(x), Y(y1) + 3);
+    };
+    const horizontal = (y) => {
+      cross(left - 3, Y(y));
+      cross(X(x1) + 3, Y(y));
+    };
+    if (x0 > 0) vertical(x0 + pad);
+    if (x1 < p2.cols) vertical(x1 - pad);
+    if (y0 > 0) horizontal(y0 + pad);
+    if (y1 < p2.rows) horizontal(y1 - pad);
+    stroke2(paths2, RED, 0.22, marks);
+    printIndices(paths2, p2, tile, pad);
+  }
+  async function footer(paths2, band, { width: w, height: h, across, down }, dotsOnly) {
+    const x = w - 64, bottom = h - 12;
+    await band(h - 27, 18, ({ text, rect }) => {
+      rect(12, h - 26.2, w - 24, 0.22);
+      text("A4    /    100% \u5B9E\u9645\u5C3A\u5BF8\u6253\u5370\uFF0C\u5173\u95ED\u201C\u9002\u5408\u9875\u9762\u201D", 12, h - 21, 3.55, INK, true);
+      const cuts = [across > 1 && "\u5DE6\u9875\u53F3\u8FB9", down > 1 && "\u4E0A\u9875\u4E0B\u8FB9"].filter(Boolean);
+      const help2 = cuts.length ? `\u6CBF\u5341\u5B57\u4E2D\u5FC3\u88C1\u5207${cuts.join("\u3001")}\uFF0C\u8BA9\u88C1\u8FB9\u53E0\u5728\u90BB\u9875\u4E0A\uFF0C\u5BF9\u9F50\u7F51\u70B9\u3002` : dotsOnly ? "\u6309\u70B9\u8F6C\u5370\uFF0C\u6B63\u80CC\u5BF9\u7167\u548C\u914D\u7EBF\u89C1\u672B\u9875\u3002" : "\u6CBF\u6DF1\u84DD\u7EBF\u63CF\u6837\uFF0C\u6D45\u70B9\u7528\u4E8E\u5B9A\u4F4D\u3002\u914D\u7EBF\u89C1\u672B\u9875\u3002";
+      text(help2, 12, h - 13.5, 3.1, MUTED);
+      text("\u6821\u51C6\u5C3A    /    \u9996\u5C3E\u523B\u7EBF\u4E2D\u5FC3\u76F8\u8DDD 50 mm", x + 25, h - 21, 3, MUTED, false, "center", 54);
+    });
+    const ruler = [[x, bottom, x + 50, bottom]];
+    for (let i = 0; i <= 50; i++) {
+      const height = i % 10 === 0 ? 4.5 : i % 5 === 0 ? 3 : 1.6;
+      ruler.push([x + i, bottom, x + i, bottom - height]);
+    }
+    stroke2(paths2, INK, 0.2, ruler);
+  }
+  function totals(plan2) {
+    const stats = Array.from({ length: 3 }, () => ({
+      count: 0,
+      runs: 0,
+      frontMm: 0,
+      backMm: 0,
+      totalMm: 0
+    }));
+    for (const run of plan2.runs) {
+      const row = stats[run.c];
+      row.count += run.stitches.length;
+      row.runs++;
+      row.frontMm += run.frontMm;
+      row.backMm += run.backMm;
+      row.totalMm += run.totalMm;
+    }
+    stats.push({ ...plan2, runs: plan2.runs.length });
+    return stats;
+  }
+  function table({ text, rect }, p2, plan2, w, y, step) {
+    const right = w - 12;
+    const xs = [0.37, 0.48, 0.64, 0.8, 1].map((f) => 12 + (w - 24) * f);
+    rect(12, y + 0.5, w - 24, 0.22);
+    text("\u5206\u8272\u7528\u7EBF", 12, y + step, 4.25, INK, true);
+    text(
+      `\u6700\u957F\u80CC\u7EBF ${length(plan2.longest)} mm   /   \u6BCF\u6839\u4E24\u7AEF\u5404\u9884\u7559 ${p2.tail} mm`,
+      right,
+      y + step,
+      3.25,
+      MUTED,
+      false,
+      "right"
+    );
+    y += 2.15 * step;
+    text("\u7EE3\u7EBF", 12, y, 3.25, MUTED);
+    ["\u9488\u6570", "\u6839\u6570", "\u6B63\u9762 mm", "\u80CC\u7EBF mm", "\u542B\u4F59\u91CF mm"].forEach((title, i) => text(title, xs[i], y, 3.25, MUTED, false, "right"));
+    totals(plan2).forEach((row, i) => {
+      const sum = i === 3;
+      rect(12, y + step * 0.5, w - 24, sum ? 0.32 : 0.15, sum ? INK : RULE);
+      y += step;
+      if (sum) {
+        text("\u5408\u8BA1", 12, y, 3.7, INK, true);
+      } else {
+        const color = hex(p2.threads[i]);
+        rect(12, y - 2.25, 6.5, 4.5, RULE);
+        rect(12.2, y - 2.05, 6.1, 4.1, color);
+        text(`${i + 1} \u53F7\u7EBF`, 21, y, 3.4, INK, true);
+        text(color.toUpperCase(), 35, y, 3.1, MUTED);
+      }
+      [row.count, row.runs, row.frontMm, row.backMm, row.totalMm].forEach((n, j) => text(length(n), xs[j], y, sum ? 3.7 : 3.4, INK, sum, "right"));
+    });
+    text("\u7528\u7EBF\u91CF\u5148\u6C47\u603B\u518D\u56DB\u820D\u4E94\u5165\u81F3 0.1 mm\u3002\u5E03\u539A\u3001\u677E\u7D27\u548C\u989D\u5916\u85CF\u7EBF\u6D88\u8017\u53E6\u8BA1\u3002", 12, y + step * 1.14, 3.2, MUTED);
+    text("\u80CC\u9762\u6309\u5DE6\u53F3\u7FFB\u8F6C\u67E5\u770B\uFF0C\u4EC5\u663E\u793A\u540C\u4E00\u6839\u7EBF\u7684\u76F8\u90BB\u4E24\u9488\u4E4B\u95F4\u7684\u8FDE\u7EBF\u3002", 12, y + step * 1.88, 3.2, MUTED);
+  }
+  function sample(paths2, p2, plan2, x, y, scale, back) {
+    const w = number(p2.cols * scale + 6), h = number(p2.rows * scale + 6);
+    const field = `${number(x - 3)} ${number(y - 3)} ${w} ${h} re`;
+    const blank = !plan2.count || back && !plan2.backMm;
+    const cloth = blank ? "#ffffff" : hex(p2.cloth, "#ffffff");
+    paths2.push(`${rgb2(RULE)} RG 0.18 w ${rgb2(cloth)} rg ${field} B`);
+    const X = (i) => x + i * scale;
+    const Y = (j) => y + j * scale;
+    if (blank) {
+      const guides = [];
+      for (let i = 0; i <= p2.cols; i++) for (let j = 0; j <= p2.rows; j++) {
+        guides.push(dot2(X(i), Y(j)));
+      }
+      stroke2(paths2, "#93a4b0", 0.35, guides);
+      return;
+    }
+    const weight = Math.min(1.5, scale * 0.27);
+    let colour = null, segments = [];
+    for (const { c, x: x2, y: y2, x2: x22, y2: y22 } of threadLines(p2, plan2, back)) {
+      if (c !== colour) {
+        if (segments.length) stroke2(paths2, p2.threads[colour], weight, segments);
+        segments = [];
+        colour = c;
+      }
+      segments.push([X(x2), Y(y2), X(x22), Y(y22)]);
+    }
+    if (segments.length) stroke2(paths2, p2.threads[colour], weight, segments);
+  }
+  async function overview(paths2, band, p2, plan2, { width, height }) {
+    const step = height > width ? 11.5 : 8.5;
+    const tableTop = height - 15 - step * 8;
+    await band(tableTop, height - tableTop - 9, (tools) => table(tools, p2, plan2, width, tableTop, step));
+    const w = width - 24, h = tableTop - 36;
+    const fit = (width2, height2) => Math.min((width2 - 6) / p2.cols, (height2 - 16) / p2.rows);
+    const side = fit((w - 7) / 2, h), stack = fit(w, (h - 5) / 2);
+    const vertical = stack > side;
+    const scale = Math.max(side, stack);
+    const panelW = vertical ? w : (w - 7) / 2;
+    const panelH = vertical ? (h - 5) / 2 : h;
+    const labels = [
+      plan2.count ? "\u6B63\u9762" : "\u6B63\u9762  \xB7  \u7559\u767D\u8BD5\u753B",
+      plan2.count && !plan2.backMm ? "\u80CC\u9762  \xB7  \u65E0\u8DE8\u9488\u80CC\u7EBF" : "\u80CC\u9762  \xB7  \u5DE6\u53F3\u7FFB\u8F6C"
+    ];
+    for (let i = 0; i < 2; i++) {
+      const cx = 12 + panelW / 2 + (vertical ? 0 : i * (panelW + 7));
+      const y = 30 + (panelH - 16 - p2.rows * scale) / 2 + (vertical ? i * (panelH + 5) : 0);
+      if (vertical || !i) {
+        await band(y, 8, ({ text }) => {
+          const title = (side2, center) => text(
+            labels[side2],
+            center,
+            y + 3.5,
+            3.7,
+            INK,
+            true,
+            "center"
+          );
+          title(i, cx);
+          if (!vertical) title(1, cx + panelW + 7);
+        });
+      }
+      sample(paths2, p2, plan2, cx - p2.cols * scale / 2, y + 13, scale, !!i);
+    }
+  }
+  async function makePDF(project, route2, { dotsOnly = false } = {}) {
+    const [p2, plan2] = structuredClone([project, route2]);
+    if (!p2.edges.length) dotsOnly = true;
+    const layout = paperLayout(p2);
+    const pdf = new Pdf();
+    for (let index = 0; index < layout.totalPages; index++) {
+      await pdf.page(layout, async (paths2, band) => {
+        await band(9, 18, (tools) => header(tools, p2, layout, index, dotsOnly));
+        const tile = layout.pages[index];
+        if (tile) {
+          transfer(paths2, p2, tile, layout.pad, dotsOnly);
+          await footer(paths2, band, layout, dotsOnly);
+        } else {
+          await overview(paths2, band, p2, plan2, layout);
+        }
+      });
+    }
+    return pdf.finish();
+  }
+  async function makeCutPDF(p2, route2) {
+    const data = cutList(p2, route2);
+    if (!data.pieces) throw new Error("\u8BF7\u5148\u6DFB\u52A0\u9488\u8FF9\u3002");
+    const pdf = new Pdf();
+    for (let page = 0; page < data.pages; page++) {
+      const rows = data.rows.slice(page * data.perPage, (page + 1) * data.perPage);
+      const step = Math.min(13.5, 192 / rows.length);
+      await pdf.page({ width: 210, height: 297 }, async (paths2, band) => {
+        await band(9, 59, ({ text, rect }) => {
+          text("\u91CC\u9488", 12, 13, 4.8, INK, true);
+          text("S T I T C H B A C K", 24, 13, 2.9, INK, true);
+          text(`\u6574\u5E45\u88C1\u7EBF\u5355     ${page + 1} / ${data.pages}`, 198, 13, 3.4, RED, true, "right");
+          rect(12, 19, 186, 0.22);
+          text(p2.name, 12, 28, 5, INK, true, "left", 98);
+          text(`${data.rows.length} \u7EC4     ${data.pieces} \u6839     \u5171 ${data.mm} mm`, 198, 28, 4.2, INK, true, "right", 83);
+          text(`${p2.join ? "\u76F8\u90BB\u6298\u8FD4" : "\u9010\u884C\u72EC\u7ACB"}    /    \u5355\u6839\u4E0A\u9650 ${p2.maxLength} mm    /    \u6BCF\u7AEF\u9884\u7559 ${p2.tail} mm    /    \u80CC\u7EBF\u8DE8\u5EA6\u4E0A\u9650 ${p2.limit} mm`, 12, 37, 3.3, MUTED);
+          data.byThread.forEach((row, i) => {
+            const x = 12 + 63 * i;
+            rect(x, 44, 5, 5, RULE);
+            rect(x + 0.2, 44.2, 4.6, 4.6, p2.threads[i]);
+            text(`${i + 1} \u53F7    ${row.pieces} \u6839    ${row.mm} mm`, x + 7.5, 46.5, 3.6, INK, true, "left", 50);
+          });
+          rect(12, 55, 186, 0.28, INK);
+          text("\u7EBF\u53F7\u548C\u8272\u503C", 12, 61, 3.25, MUTED);
+          text("\u5355\u6839 mm", 73, 61, 3.25, MUTED, false, "right");
+          text("\u6839\u6570", 93, 61, 3.25, MUTED, false, "right");
+          text("\u5C0F\u8BA1 mm", 120, 61, 3.25, MUTED, false, "right");
+          text("\u9996\u6B21\u4F7F\u7528", 147, 61, 3.25, MUTED, false, "right");
+          text("\u9010\u6839\u6E05\u70B9", 176, 61, 3.25, MUTED, false, "center");
+          rect(12, 66, 186, 0.2);
+        });
+        for (let start = 0; start < rows.length; start += 4) {
+          const group = rows.slice(start, start + 4), y0 = 67 + start * step;
+          await band(y0, group.length * step, ({ text, rect }) => {
+            group.forEach(({ c, len, count, first }, i) => {
+              const y = y0 + step * (i + 0.44);
+              rect(12, y - 2.25, 5, 4.5, RULE);
+              rect(12.2, y - 2.05, 4.6, 4.1, p2.threads[c]);
+              text(`${c + 1} \u53F7`, 20, y, 3.6, INK, true);
+              text(p2.threads[c].toUpperCase(), 30, y, 3.1, MUTED);
+              text(String(len), 73, y, 4.1, INK, true, "right");
+              text(`\xD7  ${count}`, 93, y, 3.8, INK, true, "right");
+              text(String(len * count), 120, y, 3.5, MUTED, false, "right");
+              text(`\u7B2C ${first} \u6839`, 147, y, 3.35, MUTED, false, "right");
+              if (count > 10) {
+                text(`________  /  ${count}`, 176, y, 3.6, INK, false, "center");
+              } else for (let k = 0; k < count; k++) {
+                const x = 155 + 4.35 * k;
+                rect(x, y - 1.6, 3.2, 3.2, MUTED);
+                rect(x + 0.2, y - 1.4, 2.8, 2.8, "white");
+              }
+              rect(12, y + step * 0.49, 186, 0.16);
+            });
+          });
+        }
+        const free = 67 + step * rows.length;
+        if (free < 210) {
+          await band(free + 7, 30, ({ text }) => {
+            text("\u8BD5\u7F1D\u8BB0\u5F55", 12, free + 14, 4.2, INK, true);
+            text("\u9009\u4E00\u6839\u8BD5\u7F1D\uFF0C\u8BB0\u5F55\u677E\u7D27\u548C\u6536\u5C3E\u5BF9\u957F\u5EA6\u7684\u5F71\u54CD\uFF0C\u518D\u6210\u6279\u88C1\u7EBF\u3002", 40, free + 14, 3.25, MUTED);
+            text("\u7EBF\u53F7  ______       \u7B2C  ______  \u6839       \u8BA1\u5212  __________  mm       \u5B9E\u7528  __________  mm       \u6BCF\u6839\u8C03\u6574  __________  mm", 12, free + 28, 3.4, INK);
+          });
+          for (let y = free + 44; y <= 255; y += 12) stroke2(paths2, RULE, 0.17, [[12, y, 198, y]]);
+        }
+        await band(263, 25, ({ text, rect }) => {
+          rect(12, 263.5, 186, 0.22);
+          text("\u6BCF\u6839\u542B\u4E24\u7AEF\u9884\u7559\uFF0C\u5206\u522B\u5411\u4E0A\u53D6\u6574\u81F3\u6BEB\u7C73\u3002\u56FE\u7EB8\u6458\u8981\u6309\u672A\u53D6\u6574\u957F\u5EA6\u5408\u8BA1\uFF0C\u4E24\u8005\u53EF\u80FD\u7565\u6709\u5DEE\u522B\u3002", 12, 270, 3.25, INK);
+          text("\u8FD9\u662F\u6574\u5E45\u56FE\u6837\u7684\u7528\u91CF\uFF0C\u542B\u5DF2\u7EE3\u90E8\u5206\u3002\u5E03\u539A\u3001\u677E\u7D27\u548C\u989D\u5916\u85CF\u7EBF\u53E6\u8BA1\uFF0C\u5EFA\u8BAE\u5148\u8BD5\u7F1D\u4E00\u6839\u3002", 12, 277, 3.25, MUTED);
+          text("\u9996\u6B21\u4F7F\u7528\u7684\u6839\u53F7\u5BF9\u5E94\u300C\u8DDF\u7EE3\u300D\u987A\u5E8F\u300210 \u6839\u4EE5\u5185\u9010\u683C\u6253\u52FE\uFF0C\u8D85\u8FC7 10 \u6839\u8BF7\u586B\u5199\u5DF2\u5907\u6570\u91CF\u3002", 12, 284, 3.25, MUTED);
+        });
+      });
+    }
+    return pdf.finish();
+  }
+
+  // src/output.js
+  function download(blob2, filename) {
+    const a = document.createElement("a");
+    const url = URL.createObjectURL(blob2);
+    a.href = url;
+    a.download = filename;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 6e3);
+  }
+  var slug = (p2) => "\u91CC\u9488-" + fileStem(p2);
+  function saveProject(p2) {
+    download(new Blob([JSON.stringify(p2)], { type: "application/json" }), slug(p2) + ".stitchback.json");
+  }
+  function stitchCSV(p2, route2) {
+    const rows = [["\u6839\u53F7", "\u7EBF\u53F7", "\u7EBF\u8272", "\u672C\u6839\u88C1\u7EBF\u5EFA\u8BAEmm(\u542B\u9884\u7559)", "\u672C\u6839\u9488\u5E8F", "\u603B\u9488\u5E8F", "\u72B6\u6001", "\u51FA\u9488\u5217", "\u51FA\u9488\u884C", "\u5165\u9488\u5217", "\u5165\u9488\u884C", "\u9488\u524D\u80CC\u7EBFmm", "\u6B63\u9762\u957F\u5EA6mm", "\u6BCF\u7AEF\u9884\u7559mm"]];
+    let index = 0;
+    for (const [ri, r] of route2.runs.entries()) {
+      for (const [i, s] of r.stitches.entries()) {
+        const prev = r.stitches[i - 1];
+        index++;
+        rows.push([
+          ri + 1,
+          r.c + 1,
+          p2.threads[r.c],
+          cutMm(r),
+          i + 1,
+          index,
+          index <= p2.done ? "\u5DF2\u5B8C\u6210" : "\u5F85\u7EE3",
+          s.x + 1,
+          s.y + 1,
+          s.x2 + 1,
+          s.y2 + 1,
+          prev ? strMm(Math.hypot(s.x - prev.x2, s.y - prev.y2) * p2.pitch) : 0,
+          strMm(Math.hypot(s.x - s.x2, s.y - s.y2) * p2.pitch),
+          p2.tail
+        ]);
+      }
+    }
+    return "\uFEFF" + rows.map((row) => row.join(",")).join("\r\n") + "\r\n";
+  }
+  async function exportWork(p2, route2, format, back) {
+    let blob2, title;
+    if (format === "transfer" || format === "dots") {
+      const dotsOnly = format === "dots";
+      blob2 = await makePDF(p2, route2, { dotsOnly });
+      title = (dotsOnly ? "\u9488\u5B54\u70B9\u9635" : "\u9488\u8FF9\u8F6C\u5370") + "-A4.pdf";
+    } else if (format === "cuts") {
+      blob2 = await makeCutPDF(p2, route2);
+      title = "\u88C1\u7EBF\u5355-A4.pdf";
+    } else if (format === "csv") {
+      blob2 = new Blob([stitchCSV(p2, route2)], { type: "text/csv;charset=utf-8" });
+      title = "\u9010\u9488\u6E05\u5355.csv";
+    } else {
+      const lines = threadLines(p2, route2, back);
+      const side = back ? "\u80CC\u9762" : "\u6B63\u9762";
+      if (format === "png") {
+        const c = document.createElement("canvas");
+        if (!renderFabric(c, p2, lines, { size: 2600 })) throw Error("\u5F53\u524D\u6D4F\u89C8\u5668\u65E0\u6CD5\u7ED8\u5236\u5E03\u7EB9\uFF0C\u8BF7\u4F7F\u7528 SVG\u3002");
+        blob2 = await new Promise((resolve) => c.toBlob(resolve, "image/png"));
+        if (!blob2) throw Error("\u751F\u6210\u6548\u679C\u56FE\u5931\u8D25\uFF0C\u8BF7\u5C1D\u8BD5 SVG\u3002");
+        title = side + "-\u6548\u679C\u56FE.png";
+      } else {
+        const g = geometry(p2);
+        const svg = flatPreview(p2, lines).replace("<svg ", `<svg width="${g.width * p2.pitch}mm" height="${g.height * p2.pitch}mm" `);
+        blob2 = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+        title = side + "-\u77E2\u91CF.svg";
+      }
+    }
+    download(blob2, slug(p2) + "-" + title);
+    return title;
+  }
+
+  // src/modals.js
+  var colours = [
+    "#fff2d6",
+    "#f7f8f6",
+    "#e6d3b6",
+    "#c7966f",
+    "#894d39",
+    "#332c31",
+    "#ff8255",
+    "#e6ab52",
+    "#f4d870",
+    "#d55636",
+    "#9e3133",
+    "#651e35",
+    "#f4bebd",
+    "#e48583",
+    "#9c6890",
+    "#543959",
+    "#28213c",
+    "#141c26",
+    "#b5d6c2",
+    "#85d5d7",
+    "#4b988c",
+    "#246155",
+    "#184b45",
+    "#122d32",
+    "#b7cfea",
+    "#8db4d5",
+    "#406eaa",
+    "#254967",
+    "#193457",
+    "#11233d"
+  ];
+  var close = () => $("#modal").close();
+  function dialog(title, body, wide = false) {
+    const m = $("#modal");
+    $("#modal-title").textContent = title;
+    $("#content").innerHTML = body;
+    m.classList.toggle("large", wide);
+    if (!m.open) m.showModal();
+    m.scrollTop = 0;
+  }
+  function confirmChange(title, body, label, action, offerSave = false) {
+    dialog(title, "<p>" + body + '</p><div class="actions">' + (offerSave ? '<button class="link" data-do="save">\u53E6\u5B58\u539F\u5DE5\u7A0B</button>' : "") + '<button data-do="close">\u53D6\u6D88</button><button class="primary" id="confirm"></button></div>');
+    $("#confirm").textContent = label;
+    $("#confirm").onclick = () => {
+      close();
+      action();
+    };
+  }
+  function rename(p2, action) {
+    dialog("\u4F5C\u54C1\u540D\u79F0", `<input class="text-input" id="newName" aria-label="\u4F5C\u54C1\u540D\u79F0" maxlength="48" autocomplete="off">
+    <div class="actions"><span class="muted">\u6700\u591A 24 \u4E2A\u5B57</span><button data-do="close">\u53D6\u6D88</button><button id="renameOK" class="primary">\u786E\u5B9A</button></div>`);
+    const field = $("#newName"), save = $("#renameOK");
+    field.value = p2.name;
+    field.focus();
+    field.select();
+    field.oninput = () => {
+      save.disabled = !safeName(field.value) || Array.from(field.value).length > 24;
+    };
+    save.onclick = () => {
+      close();
+      action(safeName(field.value));
+    };
+    field.onkeydown = (e) => {
+      if (e.key === "Enter" && !e.isComposing) {
+        e.preventDefault();
+        save.click();
+      }
+    };
+  }
+  function library(p2) {
+    dialog("\u9009\u62E9\u56FE\u6837", '<p>\u5957\u7528\u56FE\u6837\u548C\u914D\u8272\uFF0C\u4FDD\u7559\u5F53\u524D\u683C\u6570\u3001\u683C\u8DDD\u4E0E\u88C1\u7EBF\u8BBE\u7F6E\u3002\u53EF\u64A4\u9500\u3002</p><div class="library" id="all-samples"></div>', true);
+    fillLibrary($("#all-samples"), patterns, p2);
+  }
+  function palette() {
+    dialog("\u9009\u62E9\u914D\u8272", "<p>\u4ECE\u5DE6\u5230\u53F3\u4F9D\u6B21\u4E3A\u5E95\u5E03\u548C 1 \u81F3 3 \u53F7\u7EBF\u3002\u53EA\u6539\u53D8\u989C\u8272\uFF0C\u8DDF\u7EE3\u8FDB\u5EA6\u4FDD\u7559\u3002</p>" + palettes.map(([name, ...list], i) => `<button class="palette" data-palette="${i}"><b>${name}</b>${list.map((c) => `<i style="--c:${c}"></i>`).join("")}</button>`).join(""));
+  }
+  function pickColour(p2, slot, action) {
+    const current = (slot === -1 ? p2.cloth : p2.threads[slot]).toLowerCase();
+    dialog("\u4FEE\u6539" + labelColour(slot) + "\u989C\u8272", `<div class="colours">${colours.map((c) => `<button style="--c:${c};color:${inkOn(c)}" title="${c}" aria-label="\u4F7F\u7528\u989C\u8272 ${c}" data-pick="${c}">${c === current ? icon("check") : ""}</button>`).join("")}</div>
+    <div class="row"><input type="color" id="picker" aria-label="\u81EA\u5B9A\u4E49\u989C\u8272" value="${current}"><input id="hex" class="text-input" aria-label="\u5341\u516D\u8FDB\u5236\u8272\u503C" value="${current}" maxlength="7" spellcheck="false">
+    <button id="applyColour" class="primary">\u5E94\u7528</button></div>`);
+    const picker = $("#picker"), field = $("#hex"), save = $("#applyColour");
+    picker.oninput = () => {
+      field.value = picker.value;
+      save.disabled = false;
+    };
+    field.oninput = () => {
+      save.disabled = !colourPattern.test(field.value);
+      if (!save.disabled) picker.value = field.value;
+    };
+    save.onclick = () => {
+      close();
+      action(picker.value);
+    };
+    field.onkeydown = (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        save.click();
+      }
+    };
+    $(".colours").onclick = (e) => {
+      const c = e.target.closest("[data-pick]")?.dataset.pick;
+      if (c) {
+        close();
+        action(c);
+      }
+    };
+  }
+  function exportDialog(p2, route2, back, hasCanvas) {
+    const { pages, totalPages } = paperLayout(p2), face = back ? "\u80CC\u9762" : "\u6B63\u9762";
+    const cuts = cutList(p2, route2);
+    const choices = [
+      ["transfer", "paper", "\u539F\u5BF8\u9488\u8FF9\u56FE \xB7 PDF", `A4 \u5171 ${totalPages} \u9875\uFF0C\u6B63\u9762\u8F6C\u5370 ${pages.length} \u9875\uFF0C\u914D\u7EBF\u6458\u8981 1 \u9875`],
+      ["dots", "grid", "\u539F\u5BF8\u9488\u5B54\u7EB8 \xB7 PDF", "\u53EA\u5370\u7F51\u683C\u70B9\uFF0C\u9644\u76F8\u540C\u7684\u914D\u7EBF\u6458\u8981"],
+      ["cuts", "snip", "\u88C1\u7EBF\u5355 \xB7 PDF", `\u6309\u7EBF\u53F7\u548C\u957F\u5EA6\u5408\u6210 ${cuts.rows.length} \u7EC4\uFF0C\u6574\u5E45 ${cuts.pieces} \u6839 \xB7 ${cuts.pages} \u9875`],
+      ["png", "picture", face + "\u6548\u679C\u56FE \xB7 PNG", "\u957F\u8FB9 2600 \u50CF\u7D20\uFF0C\u4FDD\u7559\u5E03\u7EB9\u548C\u7EBF\u8272"],
+      ["svg", "swatch", face + "\u77E2\u91CF\u56FE \xB7 SVG", "\u7EAF\u8272\u5E03\u9762\u4E0E\u7EBF\u6BB5\uFF0C\u53EF\u5728\u77E2\u91CF\u8F6F\u4EF6\u4E2D\u7EE7\u7EED\u7F16\u8F91"],
+      ["csv", "table", "\u9010\u9488\u6E05\u5355 \xB7 CSV", "\u6BCF\u9488\u4E00\u884C\uFF0C\u542B\u6839\u53F7\u3001\u88C1\u7EBF\u91CF\u3001\u8FDB\u5EA6\u548C\u6B63\u9762\u5B54\u4F4D"]
+    ];
+    const available = choices.filter(([id]) => (hasCanvas || ["svg", "csv"].includes(id)) && (route2.count || !["cuts", "transfer", "csv"].includes(id)));
+    dialog("\u5BFC\u51FA\u56FE\u7EB8", available.map(([id, sym, title, desc]) => `<button class="output" data-export="${id}">${icon(sym, 23)}<span><b>${title}</b><small>${desc}</small></span>${icon("export", 17)}</button>`).join("") + `<div class="notice" id="export-note" role="status">${hasCanvas ? "\u6253\u5370\u65F6\u9009\u62E9\u300C\u5B9E\u9645\u5927\u5C0F\u300D\u6216 100%\uFF0C\u5148\u6838\u5BF9 50 mm \u6807\u5C3A\u3002" : "\u6B64\u73AF\u5883\u4EC5\u652F\u6301\u77E2\u91CF\u56FE\u548C\u6E05\u5355\u3002\u8BF7\u7528\u542F\u7528\u753B\u5E03\u7684\u6D4F\u89C8\u5668\u5BFC\u51FA PDF \u548C PNG\u3002"}${back ? " \u80CC\u9762\u6548\u679C\u5DF2\u5DE6\u53F3\u7FFB\u8F6C\u3002" : ""}</div>`);
+  }
+  function explain() {
+    dialog("\u600E\u4E48\u7B97\u7EBF\u957F", `<p>\u4E00\u9488\u4ECE\u51FA\u9488\u5B54\u5230\u5165\u9488\u5B54\u3002\u6B63\u9762\u6CBF\u683C\u8FB9\u8D70\u4E00\u683C\uFF0C\u6216\u659C\u7A7F\u4E00\u683C\u30025 mm \u7684\u65B9\u683C\uFF0C\u659C\u9488\u7EA6 7.07 mm\u3002</p>
+    <h3>\u4E24\u9488\u4E4B\u95F4\u7684\u6D6E\u7EBF</h3><p>\u540C\u4E00\u6839\u7EBF\u4ECE\u4E0A\u4E00\u9488\u7684\u5165\u9488\u5B54\uFF0C\u5728\u80CC\u9762\u8D70\u5230\u4E0B\u4E00\u9488\u7684\u51FA\u9488\u5B54\u3002\u53EA\u8981\u4E24\u5B54\u76F8\u540C\u3001\u95F4\u8DDD\u8D85\u8FC7\u4E0A\u9650\u6216\u6574\u6839\u8D85\u957F\uFF0C\u9010\u884C\u65B9\u6848\u5C31\u4F1A\u53E6\u8D77\u7EBF\u3002\u5355\u9488\u72EC\u7ACB\u8D77\u6536\u65F6\uFF0C\u80CC\u9762\u4E0D\u753B\u7EBF\u5C3E\u3002</p>
+    <h3>\u9010\u884C\u72EC\u7ACB\u548C\u76F8\u90BB\u6298\u8FD4</h3><p>\u5148\u6A2A\uFF0C\u518D\u7AD6\uFF0C\u518D\u8D70\u4E24\u79CD\u659C\u7EBF\u3002\u540C\u65B9\u5411\u3001\u540C\u8272\u5728\u4E00\u76F4\u7EBF\u4E0A\u6309\u987A\u5E8F\u5904\u7406\u3002\u6298\u8FD4\u4F1A\u5C1D\u8BD5\u53CD\u5411\u8D70\u76F8\u90BB\u884C\uFF0C\u51CF\u5C11\u8D77\u7EBF\u6B21\u6570\u3002\u8DE8\u5EA6\u6309\u4E24\u5B54\u76F4\u7EBF\u8DDD\u79BB\uFF0C\u65B9\u5411\u53D8\u5316\u4F1A\u5F71\u54CD\u80CC\u9762\u3002\u65B9\u6848\u4E0D\u4FDD\u8BC1\u5168\u5C40\u6700\u77ED\u3002</p>
+    <h3>\u624B\u52A8\u5206\u7EBF</h3><p>\u70B9\u51FB\u80CC\u7EBF\u6216\u7528\u300C\u5206\u7EBF\u300D\u4ECE\u6700\u957F\u7684\u5F00\u59CB\u67E5\u770B\uFF0C\u7528\u7BAD\u5934\u6362\u4E00\u6BB5\uFF0C\u70B9\u300C\u5728\u6B64\u5206\u7EBF\u300D\u8BA9\u4E0A\u4E00\u9488\u6536\u7EBF\u3001\u4E0B\u4E00\u9488\u53E6\u8D77\u3002\u6807\u8BB0\u4FDD\u5B58\u5728\u8FD9\u4E24\u9488\u4E4B\u95F4\u3002\u82E5\u8DE8\u5EA6\u4E0A\u9650\u6216\u65B9\u6848\u5DF2\u4F7F\u5B83\u4EEC\u5206\u5F00\uFF0C\u6807\u8BB0\u4F1A\u6682\u65F6\u505C\u7528\u3002\u5220\u53BB\u4EFB\u4E00\u9488\u6216\u5C06\u4E24\u9488\u6539\u4E3A\u4E0D\u540C\u7EBF\u53F7\uFF0C\u4F1A\u79FB\u9664\u8BE5\u6807\u8BB0\u3002</p>
+    <h3>\u4F30\u7B97\u548C\u5B9E\u9645\u88C1\u7EBF</h3><p>\u6BCF\u6839\u7528\u91CF = \u6B63\u9762\u957F\u5EA6 + \u80CC\u9762\u957F\u5EA6 + \u4E24\u7AEF\u9884\u7559\u3002\u603B\u91CF\u6309\u672A\u53D6\u6574\u6570\u636E\u76F8\u52A0\uFF0C\u5355\u6839\u88C1\u7EBF\u5411\u4E0A\u53D6\u6574\u5230\u6BEB\u7C73\u3002\u5B9E\u9645\u677E\u91CF\u3001\u5E03\u539A\u3001\u85CF\u7EBF\u548C\u56FA\u5B9A\u65B9\u6CD5\u8BF7\u53E6\u4F5C\u8003\u8651\u3002\u9884\u7559\u8BBE\u4E3A 0 \u53EF\u53EA\u770B\u51E0\u4F55\u957F\u5EA6\u3002</p>
+    <p>\u591A\u4E2A\u989C\u8272\u53EF\u4EE5\u7ECF\u8FC7\u76F8\u540C\u4F4D\u7F6E\uFF0C\u80CC\u9762\u53EF\u80FD\u53E0\u7EBF\u3002\u5220\u9664\u4E00\u9488\u4F1A\u6539\u53D8\u8DE8\u8DDD\uFF0C\u82E5\u60F3\u963B\u65AD\u80CC\u7EBF\uFF0C\u8BF7\u540C\u65F6\u68C0\u67E5\u8DE8\u5EA6\u4E0A\u9650\u3002</p>`);
+  }
+  function help() {
+    dialog("\u91CC\u9488\u4F7F\u7528\u6307\u5357 \xB7 1.1", `<p>\u4E00\u76EE\u523A\u662F\u6CBF\u7740\u683C\u70B9\u6765\u56DE\u7A7F\u9488\u7684\u523A\u5B50\u7EE3\u3002\u4F60\u5728\u6B63\u9762\u7EE3\u4E00\u9488\uFF0C\u518D\u628A\u7EBF\u4ECE\u80CC\u9762\u5E26\u5230\u4E0B\u4E00\u9488\u3002\u91CC\u9488\u5E2E\u4F60\u5148\u770B\u6E05\u4E24\u9762\uFF0C\u518D\u51B3\u5B9A\u4ECE\u54EA\u91CC\u6362\u7EBF\u3002</p>
+    <div class="lesson"><button class="link" data-do="practice">\u8BD5\u505A\u5341\u4E8C\u9488 ${icon("arrow", 16)}</button>
+    <p>\u4ECE\u4E09\u884C\u9488\u5F00\u59CB\uFF0C\u8BD5\u7740\u7F29\u77ED\u80CC\u7EBF\uFF0C\u518D\u770B\u6298\u8FD4\u80FD\u5C11\u8D77\u51E0\u6839\u3002\u7EC3\u4E60\u4E0D\u5199\u5165\u539F\u7A3F\uFF0C\u70B9\u300C\u9000\u51FA\u7EC3\u4E60\u300D\u8FD4\u56DE\u539F\u4F5C\u54C1\u3002\u82E5\u8981\u4FDD\u7559\u7EC3\u4E60\uFF0C\u53EF\u5148\u4FDD\u5B58\u5DE5\u7A0B\u6587\u4EF6\u3002</p></div>
+    <h3>1\u3000\u753B\u4E00\u884C\u9488</h3><p>\u9009\u4E0B\u65B9\u7684\u7EBF\u8272\u8FDB\u5165\u300C\u4E0B\u9488\u300D\uFF0C\u70B9\u8D77\u70B9\u518D\u70B9\u7EC8\u70B9\uFF0C\u6216\u4ECE\u4E00\u4E2A\u5B54\u62D6\u5230\u53E6\u4E00\u4E2A\u5B54\u3002\u652F\u6301\u6A2A\u3001\u7AD6\u548C 45\xB0 \u659C\u7EBF\uFF0C\u8D70\u4E00\u683C\u3001\u7A7A\u4E00\u683C\u3002\u53EA\u8865\u4E00\u9488\u5C31\u9009\u76F8\u90BB\u4E24\u5B54\u3002\u70B9\u5DF2\u6709\u9488\u8FF9\u7684\u4E2D\u95F4\u6362\u8272\uFF0C\u9009\u300C\u62C6\u7EBF\u300D\u70B9\u6309\u6216\u5212\u8FC7\u9488\u8FF9\u3002</p>
+    <p>\u89E6\u5C4F\u53EF\u4EE5\u53CC\u6307\u7F29\u653E\u6216\u79FB\u52A8\u753B\u5E03\uFF0C\u518D\u70B9\u8D77\u70B9\u53EF\u53D6\u6D88\u5F85\u753B\u7684\u4E00\u9488\u3002\u539F\u56FE\u6837\u6539\u683C\u6570\u4F1A\u91CD\u65B0\u94FA\u6EE1\uFF0C\u81EA\u5B9A\u4E49\u540E\u53EA\u4FDD\u7559\u65B0\u8303\u56F4\u5185\u7684\u9488\u8FF9\u3002\u5C3A\u5BF8\u6309\u6700\u5916\u4E24\u5B54\u8BA1\u7B97\uFF0C\u4E0D\u542B\u5E03\u9762\u8FB9\u7F18\u548C\u7F1D\u4EFD\u3002\u753B\u5E03\u548C\u7EB8\u6837\u7684\u884C\u5217\u6570\u90FD\u4ECE 1 \u5F00\u59CB\uFF0C\u4EA4\u53C9\u7EBF\u7684\u4E2D\u5FC3\u6CA1\u6709\u9488\u5B54\u65F6\u65E0\u9700\u7A7F\u9488\u3002</p>
+    <h3>2\u3000\u628A\u5E03\u7FFB\u8FC7\u6765</h3><p>\u770B\u300C\u80CC\u9762\u300D\u65F6\u5E03\u4F1A\u5DE6\u53F3\u7FFB\u8F6C\u3002\u5355\u6839\u7684\u7EBF\u5934\u4E0D\u663E\u793A\u3002\u8FDB\u300C\u8D70\u7EBF\u300D\u6BD4\u8F83\u72EC\u7ACB\u4E0E\u6298\u8FD4\uFF0C\u6536\u7D27\u8DE8\u5EA6\u4E0A\u9650\uFF0C\u6216\u70B9\u67D0\u6BB5\u80CC\u7EBF\u8BA9\u5B83\u5355\u72EC\u5206\u7EBF\u3002\u4EA4\u53C9\u5904\u53EF\u518D\u70B9\u4E00\u6B21\u5207\u6362\u76EE\u6807\u3002\u300C\u6B63\u80CC\u5BF9\u4F4D\u300D\u7528\u865A\u7EBF\u663E\u793A\u53E6\u4E00\u9762\u3002</p>
+    <h3>3\u3000\u4ECE\u7B2C\u4E00\u9488\u5F00\u59CB</h3><p>\u300C\u8DDF\u7EE3\u300D\u6309\u6B63\u9762\u5DE6\u4E0A\u89D2\u7B2C 1 \u5217\u3001\u7B2C 1 \u884C\u6570\u5B54\u3002\u6B63\u9762\u6A59\u70B9\u51FA\u9488\uFF0C\u6DF1\u8272\u70B9\u5165\u9488\u3002\u6309\u300C\u5B8C\u6210\u8FD9\u4E00\u9488\u300D\u8BB0\u5F55\u8FDB\u5EA6\u3002\u9009\u6839\u53F7\u6216\u62D6\u52A8\u9488\u4F4D\u53EA\u4F1A\u9884\u89C8\uFF0C\u70B9\u300C\u56DE\u5230\u8FDB\u5EA6\u300D\u7EE7\u7EED\u3002\u60F3\u4ECE\u6307\u5B9A\u4F4D\u7F6E\u7EED\u7EE3\u65F6\uFF0C\u9009\u62E9\u300C\u4ECE\u8FD9\u9488\u7EED\u7EE3\u300D\u5E76\u786E\u8BA4\u3002</p>
+    <h3>4\u3000\u628A\u5DE5\u7A0B\u5E26\u8D70</h3><p>\u6D4F\u89C8\u5668\u4EC5\u5728\u672C\u673A\u8BB0\u4E00\u4EFD\u6700\u8FD1\u5DE5\u7A0B\u3002\u79FB\u52A8\u7A0B\u5E8F\u3001\u5207\u6362\u6D4F\u89C8\u5668\u6216\u6E05\u7406\u7AD9\u70B9\u6570\u636E\u53EF\u80FD\u65E0\u6CD5\u6062\u590D\u3002\u70B9\u300C\u4FDD\u5B58\u300D\u4E0B\u8F7D\u53EF\u91CD\u65B0\u6253\u5F00\u7684\u5DE5\u7A0B\u6587\u4EF6\u3002\u300C\u5BFC\u51FA\u56FE\u7EB8\u300D\u53EF\u53E6\u5B58\u539F\u5C3A\u5BF8 PDF\u3001\u5206\u7EC4\u88C1\u7EBF\u5355\u548C\u9010\u9488\u6E05\u5355\u3002</p>
+    <h3>\u5FEB\u6377\u64CD\u4F5C</h3><p><kbd>P</kbd> \u4E0B\u9488\u3000<kbd>E</kbd> \u62C6\u7EBF\u3000<kbd>H</kbd> \u79FB\u52A8\u3000<kbd>G</kbd> \u7F51\u683C\u3000<kbd>F</kbd> \u7FFB\u9762\u3000<kbd>1</kbd>\u2013<kbd>3</kbd> \u9009\u7EBF\u3000<kbd>Esc</kbd> \u53D6\u6D88\u8D77\u70B9\u3002</p>
+    <p>\u5728\u753B\u5E03\u4E0A\u6EDA\u8F6E\u6216 <kbd>+</kbd> <kbd>\u2212</kbd> \u7F29\u653E\uFF0C<kbd>0</kbd> \u9002\u5E94\u3002\u753B\u5E03\u83B7\u7126\u65F6\u7528\u65B9\u5411\u952E\u9009\u5B54\u3001\u56DE\u8F66\u4E0B\u9488\u3002\u8DDF\u7EE3\u65F6\u65B9\u5411\u952E\u5DE6\u53F3\u9000\u8FDB\u3002<kbd>Ctrl Z</kbd> \u64A4\u9500\uFF0C<kbd>Ctrl Y</kbd> \u91CD\u505A\uFF0C<kbd>Ctrl S</kbd> \u4FDD\u5B58\u5DE5\u7A0B\u3002</p>
+    <button class="link" data-do="explain">\u8D70\u7EBF\u548C\u7528\u91CF\u8BA1\u7B97\u8BF4\u660E ${icon("right", 15)}</button>`, true);
+  }
+
+  // src/app.js
+  var message = $("#toast");
+  var toastTimeout;
+  function dismissToast() {
+    clearTimeout(toastTimeout);
+    message.hidden = true;
+  }
+  document.addEventListener("pointerdown", dismissToast, true);
+  document.addEventListener("keydown", dismissToast, true);
+  function toast(text) {
+    clearTimeout(toastTimeout);
+    message.textContent = text;
+    message.hidden = false;
+    toastTimeout = setTimeout(dismissToast, 2700);
+  }
+  hydrateIcons(document);
+  var p = createProject();
+  var stored = null;
+  var unavailable = false;
+  var invalidDraft = false;
+  var conflict = false;
+  try {
+    stored = localStorage.getItem(storageKey);
+    if (stored) {
+      try {
+        p = readProject(stored);
+      } catch {
+        invalidDraft = true;
+      }
+    }
+  } catch {
+    unavailable = true;
+  }
+  var ui = { tab: p.done ? "guide" : "design", face: "front", tool: "hand", grid: false, highlight: false, ghost: false, colour: 0, peek: null };
+  var undo = [];
+  var redo = [];
+  var practice = null;
+  var plans;
+  var cache;
+  var time;
+  var route;
+  var links;
+  function savedStatus() {
+    const el = $("#saved");
+    if (practice) {
+      el.classList.remove("error");
+      el.innerHTML = icon("info", 15) + "\u7EC3\u4E60\u4E0D\u6539\u539F\u7A3F";
+      el.title = "\u9000\u51FA\u6216\u5237\u65B0\u53EF\u56DE\u5230\u539F\u7A3F\u3002\u8981\u4FDD\u7559\u7EC3\u4E60\uFF0C\u8BF7\u4F7F\u7528\u4FDD\u5B58\u3002";
+      $("#draft-alert").hidden = true;
+      return;
+    }
+    const warn = unavailable || invalidDraft || conflict;
+    el.classList.toggle("error", warn);
+    el.innerHTML = warn ? icon("warn", 15) + "\u8BF7\u624B\u52A8\u4FDD\u5B58" : icon("done", 15) + "\u672C\u673A\u8349\u7A3F";
+    el.title = warn ? "\u5F53\u524D\u4F5C\u54C1\u672A\u5199\u5165\u672C\u673A\u8349\u7A3F\uFF0C\u8BF7\u53E6\u5B58\u5DE5\u7A0B" : "\u5F53\u524D\u6D4F\u89C8\u5668\u4FDD\u7559\u6700\u8FD1\u4E00\u4EFD\u5DE5\u7A0B\u3002\u70B9\u4FDD\u5B58\u53EF\u4E0B\u8F7D\u6587\u4EF6\u3002";
+    $("#draft-alert").hidden = !conflict && !unavailable && !invalidDraft;
+    $("#draft-issue").textContent = conflict ? "\u53E6\u4E00\u4E2A\u7A97\u53E3\u5DF2\u66F4\u6539\u8349\u7A3F\u3002\u6B64\u7A97\u53E3\u6682\u505C\u81EA\u52A8\u4FDD\u5B58\u3002" : invalidDraft ? "\u4E0A\u6B21\u8349\u7A3F\u65E0\u6CD5\u8BFB\u53D6\uFF0C\u5DF2\u4FDD\u7559\u539F\u6570\u636E\u3002\u5F53\u524D\u4F5C\u54C1\u8BF7\u624B\u52A8\u4FDD\u5B58\u3002" : "\u6B64\u5904\u65E0\u6CD5\u81EA\u52A8\u4FDD\u5B58\u3002\u5173\u95ED\u7A97\u53E3\u524D\u8BF7\u4FDD\u5B58\u5DE5\u7A0B\u6587\u4EF6\u3002";
+    $("[data-do=reopen]").hidden = !conflict;
+    $("[data-do=recover]").hidden = !invalidDraft || conflict;
+  }
+  function checkConflict() {
+    try {
+      if (localStorage.getItem(storageKey) !== stored) conflict = true;
+    } catch {
+      unavailable = true;
+    }
+    savedStatus();
+  }
+  window.addEventListener("storage", (e) => {
+    if (e.key === null || e.key === storageKey) checkConflict();
+  });
+  function persist() {
+    if (practice) return;
+    try {
+      checkConflict();
+      if (conflict || invalidDraft) return;
+      const text = JSON.stringify(p);
+      localStorage.setItem(storageKey, text);
+      stored = text;
+      unavailable = invalidDraft = false;
+    } catch {
+      unavailable = true;
+    }
+    savedStatus();
+  }
+  function hint(text) {
+    const el = $("#hint");
+    if (text) {
+      el.textContent = text;
+      return;
+    }
+    if (ui.tab === "guide") {
+      if (ui.peek != null) {
+        el.textContent = `\u9884\u89C8\u7B2C ${ui.peek + 1} \u9488 \xB7 \u5DF2\u5B8C\u6210 ${p.done} \u9488\uFF0C\u8FDB\u5EA6\u4E0D\u53D8`;
+        return;
+      }
+      const s = time.steps[p.done];
+      el.textContent = !s ? p.done ? "\u5DF2\u7ECF\u7EE3\u5B8C\uFF0C\u7FFB\u9762\u68C0\u67E5\u6210\u54C1\u3002" : "\u5148\u6DFB\u52A0\u9488\u8FF9\u3002" : ui.face === "back" ? s.prev ? "\u80CC\u9762\u4ECE\u6DF1\u8272\u70B9\u8D70\u5230\u6A59\u70B9 \xB7 \u5217\u53F7\u4ECE\u53F3\u5411\u5DE6\u6570" : "\u53E6\u8D77\u4E00\u6839\uFF0C\u4ECE\u80CC\u9762\u7684\u6A59\u70B9\u51FA\u9488" : "\u6A59\u70B9\u51FA\u9488\uFF0C\u6DF1\u8272\u70B9\u5165\u9488\u3002\u5B8C\u6210\u540E\u70B9\u300C\u5B8C\u6210\u8FD9\u4E00\u9488\u300D\u3002";
+    } else if (ui.pick) {
+      const s = ui.pick;
+      const diff = (p.tail * 2 - s.length) * (s.cut ? -1 : 1);
+      const cost = Math.abs(diff) < 1e-3 ? "\u603B\u957F\u4E0D\u53D8" : (diff > 0 ? "\u591A\u7528 " : "\u5C11\u7528 ") + strMm(Math.abs(diff)) + " mm";
+      el.textContent = `\u7B2C ${s.step + 1} \u9488\u524D \xB7 ${s.cut ? "\u6062\u590D\u540E\u5C11\u4E00\u6839" : "\u5206\u7EBF\u540E\u591A\u4E00\u6839"}\uFF0C${cost}`;
+    } else if (ui.ghost) {
+      el.textContent = ui.face === "back" ? "\u865A\u7EBF\u662F\u6B63\u9762\u9488\u8FF9\u5728\u80CC\u9762\u7684\u5BF9\u5E94\u4F4D\u7F6E" : "\u865A\u7EBF\u662F\u80CC\u9762\u6D6E\u7EBF\u5728\u6B63\u9762\u7684\u5BF9\u5E94\u4F4D\u7F6E";
+    } else if (ui.face === "back") {
+      el.textContent = route?.longest ? ui.highlight ? "\u91D1\u8272\u6807\u51FA\u6700\u957F\u7684\u80CC\u7EBF \xB7 \u70B9\u7EBF\u6BB5\u53EF\u5C40\u90E8\u5206\u7EBF" : "\u5DF2\u5DE6\u53F3\u7FFB\u8F6C \xB7 \u70B9\u4E00\u6BB5\u80CC\u7EBF\u67E5\u770B\u957F\u5EA6\u6216\u5728\u6B64\u5206\u7EBF" : "\u5F53\u524D\u6CA1\u6709\u80CC\u9762\u8FDE\u7EBF\u3002\u7EBF\u5934\u548C\u85CF\u7EBF\u4E0D\u5728\u9884\u89C8\u4E2D\u3002";
+    } else if (ui.tab === "route") el.textContent = "\u4E24\u79CD\u65B9\u6848\u7684\u6B63\u9762\u4E00\u81F4\uFF0C\u7FFB\u5230\u80CC\u9762\u67E5\u770B\u8D70\u7EBF\u5DEE\u522B\u3002";
+    else el.textContent = ui.tool === "hand" ? innerWidth <= 820 ? "\u70B9\u8272\u70B9\u4E0B\u9488\uFF0C\u53CC\u6307\u7F29\u653E\u6216\u79FB\u52A8\u5E03\u9762" : "\u70B9\u5DE5\u5177\u680F\u7684\u8272\u70B9\u5F00\u59CB\u4E0B\u9488\uFF0C\u6EDA\u8F6E\u653E\u5927\u67E5\u770B\u7EC6\u8282" : ui.tool === "erase" ? "\u70B9\u6309\u6216\u5212\u8FC7\u9488\u8FF9\u62C6\u7EBF\uFF0C\u6309 Ctrl + Z \u64A4\u9500" : "\u70B9\u4E24\u5B54\u7EE3\u9488\uFF0C\u62D6\u52A8\u53EF\u9694\u683C\u8FDE\u7EE3\uFF0C\u70B9\u9488\u8FF9\u4E2D\u95F4\u6362\u8272";
+  }
+  var board = new Board({
+    toast,
+    hint,
+    pick: (point, radius) => {
+      const match2 = hitLink(links, point, radius, ui.pick?.id);
+      if (match2 || ui.pick) selectLink(match2);
+    },
+    edit: (edges) => change({ ...p, edges, motif: null }, { reset: true })
+  });
+  matchMedia("(max-width:820px)").addEventListener("change", () => hint());
+  initPanels(p);
+  function draw({ fit = false } = {}) {
+    const deps = [p.edges, p.cols, p.rows, p.pitch, p.limit, p.maxLength, p.tail, p.cuts];
+    if (!cache || deps.some((value, i) => cache[i] !== value)) {
+      plans = [plan({ ...p, join: false }), plan({ ...p, join: true })];
+      cache = deps;
+    }
+    if (route !== plans[+p.join]) {
+      route = plans[+p.join];
+      time = timeline(route);
+      links = inspectLinks(p, route);
+    }
+    if (ui.pick) ui.pick = ui.face === "back" && ui.tab !== "guide" ? links.find((s) => s.id === ui.pick.id) : null;
+    if (ui.face === "front" && ui.tab === "design") ui.ghost = ui.highlight = false;
+    if (!route.longest) ui.highlight = false;
+    showPanels(p, ui, plans, time);
+    renderLesson();
+    $("[data-do=undo]").disabled = !canTravel(undo);
+    $("[data-do=redo]").disabled = !canTravel(redo);
+    board.show(p, route, time, ui, { fit });
+    hint();
+  }
+  function change(next, { reset = false, fit = false, after = null, progress = false, warning = null } = {}) {
+    if (next.edges !== p.edges && next.cuts.length) next.cuts = keepCuts(next.cuts, next.edges);
+    if (reset && p.done && p.edges === next.edges && next.pitch === p.pitch) {
+      const updated = plan(next);
+      if (updated.runs.length === route.runs.length && updated.runs.every((r, i) => JSON.stringify(r.stitches) === JSON.stringify(route.runs[i].stitches))) reset = false;
+    }
+    const apply = () => {
+      undo.push({ state: p, progress });
+      if (undo.length > 100) undo.shift();
+      redo.length = 0;
+      ui.peek = null;
+      p = reset ? { ...next, done: 0 } : next;
+      if (after) after();
+      persist();
+      draw({ fit });
+    };
+    if (reset && p.done || warning) {
+      draw();
+      const resetNote = reset && p.done ? `\u5DF2\u8BB0\u5F55\u7684 ${p.done} \u9488\u5C06\u5F52\u96F6\uFF0C\u56E0\u4E3A\u539F\u987A\u5E8F\u53EF\u80FD\u4E0D\u518D\u9002\u7528\u3002` : "";
+      confirmChange(
+        warning?.title || "\u66F4\u6539\u540E\u9700\u8981\u91CD\u65B0\u8DDF\u7EE3",
+        (warning?.text || "") + resetNote + "\u66F4\u6539\u540E\u53EF\u5728\u672C\u7A97\u53E3\u64A4\u9500\u3002",
+        warning?.label || "\u66F4\u6539\u5E76\u91CD\u7F6E",
+        apply,
+        true
+      );
+    } else apply();
+  }
+  function canTravel(stack) {
+    return stack.length > 0 && (ui.tab !== "guide" || stack.at(-1).progress);
+  }
+  function travel(from, to) {
+    if (!canTravel(from)) return;
+    const { state: last, progress } = from.pop();
+    const fit = p.cols !== last.cols || p.rows !== last.rows;
+    to.push({ state: p, progress });
+    p = last;
+    ui.peek = null;
+    board.cancel();
+    persist();
+    draw({ fit });
+  }
+  function setTab(tab) {
+    if (tab === ui.tab) return;
+    ui.tab = tab;
+    ui.face = tab === "route" ? "back" : "front";
+    ui.highlight = false;
+    ui.ghost = false;
+    ui.peek = null;
+    ui.pick = null;
+    $("#side-scroll").scrollTop = 0;
+    draw({ fit: true });
+  }
+  function setFace(face) {
+    ui.face = face;
+    if (face === "front") {
+      ui.highlight = false;
+      ui.ghost = false;
+    }
+    draw();
+  }
+  function tool(key, colour = ui.colour) {
+    ui.face = "front";
+    ui.tool = key;
+    ui.colour = colour;
+    ui.highlight = false;
+    ui.ghost = false;
+    draw();
+  }
+  function setting(id, value) {
+    if (!validNumber(id, value)) {
+      draw();
+      toast("\u8BF7\u8F93\u5165 " + ranges[id][0] + " \u5230 " + ranges[id][1] + " \u4E4B\u95F4\u7684" + (ranges[id][2] === 1 ? "\u6574\u6570\u3002" : "\u6570\u503C\uFF0C\u6700\u5C0F\u95F4\u9694\u4E3A 0.5 mm\u3002"));
+      return;
+    }
+    if (p[id] === value) {
+      draw();
+      return;
+    }
+    const fit = id === "cols" || id === "rows";
+    const next = fit ? resize(p, { [id]: value }) : { ...p, [id]: value };
+    const lost = fit && !p.motif ? p.edges.length - next.edges.length : 0;
+    change(next, { reset: true, fit, warning: lost ? { title: "\u7F29\u5C0F\u8303\u56F4\u4F1A\u88C1\u53BB\u9488\u8FF9", text: `\u6709 ${lost} \u9488\u8D85\u51FA\u65B0\u8303\u56F4\u3002\u7F29\u5C0F\u540E\u518D\u653E\u5927\u4E0D\u4F1A\u8865\u56DE\u8FD9\u4E9B\u9488\u3002`, label: "\u88C1\u53BB\u5E76\u8C03\u6574" } : null });
+  }
+  function choose(id) {
+    close();
+    const tile = pattern(id);
+    if (!tile) return;
+    const name = patterns.some(([, n]) => n + "\u5C0F\u5DFE" === p.name) || p.name === "\u672A\u547D\u540D\u7EE3\u6837" ? tile[1] + "\u5C0F\u5DFE" : p.name;
+    const next = { ...p, ...paletteAt(tile[2]), name, motif: id, edges: drawPattern(id, p.cols, p.rows), cuts: [] };
+    const source = pattern(p.motif);
+    const original = paletteAt(source?.[2] ?? 0);
+    const custom = p.cuts.length || !source && p.edges.length || p.cloth !== original.cloth || p.threads.join() !== original.threads.join();
+    if (!custom && id === p.motif) return;
+    const warning = custom ? { title: "\u66FF\u6362\u5F53\u524D\u56FE\u6837\u548C\u914D\u8272\uFF1F", text: "\u5F53\u524D\u9488\u8FF9\u3001\u914D\u8272\u548C\u5206\u7EBF\u6807\u8BB0\u4F1A\u88AB\u66FF\u6362\u3002\u672C\u673A\u53EA\u4FDD\u7559\u6700\u8FD1\u4E00\u4EFD\u8349\u7A3F\u3002", label: "\u66FF\u6362\u56FE\u6837" } : null;
+    change(next, { reset: true, fit: true, warning, after: () => {
+      Object.assign(ui, { face: "front", tool: "hand", colour: 0, grid: false, highlight: false, ghost: false });
+    } });
+  }
+  function advance(value) {
+    const done = clamp(Math.round(value), 0, route.count);
+    if (!Number.isFinite(done)) return;
+    if (p.done === done) {
+      peek(null);
+      return;
+    }
+    change({ ...p, done }, { progress: true });
+  }
+  function peek(index) {
+    ui.peek = index == null ? null : clamp(index, 0, route.count - 1);
+    draw();
+  }
+  function selectLink(link) {
+    Object.assign(ui, { face: "back", ghost: false, highlight: false, pick: link });
+    draw();
+  }
+  function stepLink(delta) {
+    if (!links.length) return;
+    const i = links.indexOf(ui.pick);
+    selectLink(links[(i + delta + links.length) % links.length]);
+  }
+  function split() {
+    const s = ui.pick;
+    if (!s) return;
+    if (!s.cut && p.cuts.length >= maxCuts) {
+      toast("\u5206\u7EBF\u6807\u8BB0\u5DF2\u8FBE\u4E0A\u9650\u3002\u8BF7\u5148\u6062\u590D\u90E8\u5206\u8FDE\u63A5\u6216\u6E05\u9664\u6807\u8BB0\u3002");
+      return;
+    }
+    const cuts = s.cut ? p.cuts.filter((id) => id !== s.id) : [...p.cuts, s.id];
+    change({ ...p, cuts }, { reset: true, after: () => toast(s.cut ? "\u5DF2\u6062\u590D\u4E24\u9488\u4E4B\u95F4\u7684\u8FDE\u63A5\u3002" : "\u5DF2\u5728\u6B64\u5904\u53E6\u8D77\u4E00\u6839\uFF0C\u6B63\u9762\u56FE\u6837\u4E0D\u53D8\u3002") });
+  }
+  function goRun(index) {
+    if (index < 0 || !Number.isInteger(index) || index >= time.starts.length) {
+      draw();
+      toast("\u8BF7\u9009\u62E9\u6709\u6548\u7684\u6839\u53F7\u3002");
+      return;
+    }
+    peek(time.starts[index]);
+  }
+  function forward() {
+    if (ui.tab === "design") setTab("route");
+    else if (ui.tab === "route") setTab("guide");
+    else if (ui.peek != null) {
+      const index = ui.peek;
+      if (index === p.done) peek(null);
+      else confirmChange("\u8C03\u6574\u8DDF\u7EE3\u8FDB\u5EA6", `\u5DF2\u5B8C\u6210\u9488\u6570\u5C06\u4ECE ${p.done} \u6539\u4E3A ${index}\u3002\u4E0B\u4E00\u9488\u662F\u7B2C ${index + 1} \u9488\u3002`, "\u786E\u8BA4\u7EED\u7EE3", () => advance(index));
+    } else if (p.done === route.count) actions.export();
+    else advance(time.starts[time.steps[p.done].index + 1] ?? route.count);
+  }
+  $("#openFile").addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    try {
+      if (file.size > 1e6) throw Error("\u6587\u4EF6\u8D85\u8FC7 1 MB\uFF0C\u8BF7\u68C0\u67E5\u662F\u5426\u4E3A\u91CC\u9488\u5DE5\u7A0B\u3002");
+      const incoming = readProject(await file.text());
+      confirmChange("\u6253\u5F00\u5DE5\u7A0B", `\u5C06\u5207\u6362\u5230\u9009\u4E2D\u7684\u5DE5\u7A0B\uFF08${incoming.edges.length} \u9488\uFF0C\u5DF2\u7EE3 ${incoming.done} \u9488\uFF09\u3002\u5F53\u524D\u4F5C\u54C1\u4F1A\u88AB\u66FF\u6362\uFF0C\u53EF\u5728\u56FE\u6837\u9875\u64A4\u9500\u3002`, "\u6253\u5F00\u5DE5\u7A0B", () => {
+        change(incoming, { fit: true, after: () => {
+          Object.assign(ui, { tab: incoming.done ? "guide" : "design", tool: "hand", colour: 0, face: "front", highlight: false, grid: false, ghost: false, pick: null });
+          $("#side-scroll").scrollTop = 0;
+        } });
+        toast("\u5DF2\u6253\u5F00 " + p.name);
+      }, true);
+    } catch (err) {
+      toast(err.message + " \u5F53\u524D\u4F5C\u54C1\u672A\u6539\u53D8\u3002");
+    }
+  });
+  async function produce(format) {
+    const items = all("[data-export]");
+    for (const el of items) el.disabled = true;
+    const note = $("#export-note");
+    note.textContent = "\u6B63\u5728\u672C\u673A\u751F\u6210\u6587\u4EF6\u2026";
+    try {
+      const output = await exportWork(p, route, format, ui.face === "back");
+      if (note.isConnected) close();
+      toast("\u5DF2\u8BF7\u6C42\u4E0B\u8F7D " + output);
+    } catch {
+      note.textContent = "\u6B64\u73AF\u5883\u65E0\u6CD5\u751F\u6210\u8BE5\u6587\u4EF6\uFF0C\u5DE5\u7A0B\u4ECD\u5728\u3002\u8BF7\u5C1D\u8BD5\u5176\u4ED6\u683C\u5F0F\u3002";
+    } finally {
+      for (const el of items) el.disabled = false;
+    }
+  }
+  function enterLesson() {
+    close();
+    if (practice) {
+      setTab("route");
+      return;
+    }
+    practice = { p, undo, redo, ui: { ...ui }, zoom: { ...board.zoom }, scroll: $("#side-scroll").scrollTop };
+    p = practiceProject();
+    practice.sample = p.edges;
+    undo = [];
+    redo = [];
+    Object.assign(ui, { face: "back", tab: "route", tool: "hand", grid: false, colour: 0, pick: null, ghost: false, highlight: true, peek: null });
+    $("#side-scroll").scrollTop = 0;
+    savedStatus();
+    draw({ fit: true });
+  }
+  function leaveLesson() {
+    if (!practice) return;
+    const previous = practice;
+    practice = null;
+    p = previous.p;
+    undo = previous.undo;
+    redo = previous.redo;
+    Object.assign(ui, { pick: null }, previous.ui);
+    board.zoom = previous.zoom;
+    checkConflict();
+    draw();
+    $("#side-scroll").scrollTop = previous.scroll;
+    toast("\u5DF2\u56DE\u5230\u539F\u4F5C\u54C1\uFF0C\u7EC3\u4E60\u672A\u6539\u52A8\u8349\u7A3F\u3002");
+  }
+  function renderLesson() {
+    const active = !!practice;
+    document.body.classList.toggle("learning", active);
+    $("#quick-practice").hidden = active;
+    $("[data-do=leaveLesson]").hidden = !active;
+    const lesson = $("#walkthrough");
+    lesson.hidden = !active;
+    if (!active) return;
+    const original = p.edges === practice.sample;
+    const messages = [
+      ["\u5148\u7F29\u77ED\u6D6E\u7EBF", "\u91D1\u8272\u7684\u4E09\u6BB5\u80CC\u7EBF\u5404\u957F 15 mm\u3002\u628A\u4E0A\u9650\u8BBE\u4E3A 10 mm\uFF0C\u770B\u770B\u4E2D\u95F4\u4F1A\u600E\u6837\u3002", "\u6539\u4E3A 10 mm"],
+      ["\u518D\u51CF\u5C11\u8D77\u7EBF\u6B21\u6570", "\u957F\u6D6E\u7EBF\u5DF2\u7ECF\u65AD\u5F00\u3002\u73B0\u5728\u8BD5\u8BD5\u8BA9\u540C\u8272\u7684\u76F8\u90BB\u884C\u5171\u7528\u4E00\u6839\u7EBF\u3002", "\u8BD5\u7528\u6298\u8FD4"],
+      ["\u6B63\u9762 12 \u9488\u4E0D\u53D8", "\u6700\u957F\u6D6E\u7EBF\u7F29\u5230 5 mm\uFF0C\u6298\u8FD4\u540E\u53EA\u9700\u4E24\u6839\u7EBF\u3002\u53EF\u4EE5\u5F00\u59CB\u9010\u9488\u8DDF\u7EE3\u4E86\u3002", "\u8BD5\u7740\u8DDF\u7EE3"],
+      ["\u81EA\u7531\u7EC3\u4E60\u4E2D", "\u7EC3\u4E60\u53EA\u4FDD\u5B58\u5728\u5F53\u524D\u7A97\u53E3\u3002\u9000\u51FA\u540E\u56DE\u5230\u539F\u4F5C\u54C1\u3002", "\u91CD\u8BD5\u5341\u4E8C\u9488"]
+    ];
+    const standard = original && !p.cuts.length && p.pitch === 5 && p.maxLength === 800 && p.tail === 40;
+    const step = standard && p.limit === 18 && !p.join ? 0 : standard && p.limit === 10 ? 1 + Number(p.join) : 3;
+    const [title, text, label] = messages[step];
+    $("#walkthrough h2").textContent = title;
+    $("#walkthrough p").textContent = step === 0 && (!ui.highlight || ui.face === "front" || ui.pick) ? "\u80CC\u9762\u4E2D\u95F4\u7684\u4E09\u6BB5\u6D6E\u7EBF\u5404\u957F 15 mm\u3002\u8BD5\u7740\u7F29\u5C0F\u8DE8\u5EA6\u4E0A\u9650\u3002" : text;
+    const button = $("[data-do=lessonStep]");
+    button.dataset.index = step;
+    button.textContent = label;
+  }
+  function lessonStep() {
+    const step = Number($("[data-do=lessonStep]").dataset.index);
+    if (step === 2) {
+      setTab("guide");
+      return;
+    }
+    const next = step === 0 ? { ...p, limit: 10 } : step === 1 ? { ...p, join: true } : practiceProject();
+    change(next, { reset: true, fit: step === 3, after: () => {
+      if (step === 3) practice.sample = next.edges;
+      Object.assign(ui, { face: "back", highlight: true, pick: null, ghost: false });
+    } });
+  }
+  var actions = {
+    undo: () => travel(undo, redo),
+    redo: () => travel(redo, undo),
+    in: () => board.changeZoom(1.25),
+    out: () => board.changeZoom(0.8),
+    fit: () => board.changeZoom(0),
+    grid: () => {
+      if (ui.tool !== "pen") {
+        ui.grid = !ui.grid;
+        draw();
+      }
+    },
+    rename: () => rename(p, (name) => {
+      if (name !== p.name) change({ ...p, name });
+    }),
+    practice: enterLesson,
+    startLesson: enterLesson,
+    leaveLesson,
+    lessonStep,
+    blank: () => confirmChange("\u65B0\u5EFA\u7A7A\u767D\u7EE3\u6837", `\u6CBF\u7528\u5F53\u524D ${p.cols} \xD7 ${p.rows} \u683C\u3001\u914D\u8272\u548C\u8D70\u7EBF\u8BBE\u7F6E\uFF0C\u6E05\u9664\u9488\u8FF9\u4E0E\u8FDB\u5EA6\u3002\u539F\u4F5C\u54C1\u53EF\u7528\u64A4\u9500\u6062\u590D\u3002`, "\u65B0\u5EFA", () => {
+      change({ ...p, edges: [], motif: null, name: "\u672A\u547D\u540D\u7EE3\u6837", done: 0, cuts: [] }, { fit: true, after: () => {
+        ui.face = "front";
+        ui.tool = "pen";
+        ui.ghost = ui.highlight = false;
+      } });
+      board.stage.focus({ preventScroll: true });
+    }, true),
+    library: () => library(p),
+    palette,
+    help,
+    close,
+    explain,
+    save: () => {
+      saveProject(p);
+      const btn = $("#modal[open] .actions [data-do=save]");
+      if (btn) btn.textContent = "\u5DF2\u8BF7\u6C42\u4E0B\u8F7D";
+      else toast("\u5DF2\u8BF7\u6C42\u4E0B\u8F7D\u53EF\u7F16\u8F91\u7684\u5DE5\u7A0B\u6587\u4EF6\u3002");
+    },
+    open: () => {
+      if (!practice) {
+        $("#openFile").click();
+        return;
+      }
+      confirmChange("\u9000\u51FA\u7EC3\u4E60\u5E76\u6253\u5F00\u5DE5\u7A0B\uFF1F", "\u7EC3\u4E60\u672A\u5199\u5165\u672C\u673A\u8349\u7A3F\u3002\u5982\u9700\u4FDD\u7559\u7EC3\u4E60\uFF0C\u53EF\u5148\u53E6\u5B58\u3002", "\u9000\u51FA\u5E76\u6253\u5F00", () => {
+        leaveLesson();
+        $("#openFile").click();
+      }, true);
+    },
+    recover: () => confirmChange("\u6539\u7528\u5F53\u524D\u4F5C\u54C1\u4F5C\u4E3A\u8349\u7A3F\uFF1F", "\u4E0A\u6B21\u8349\u7A3F\u65E0\u6CD5\u8BFB\u53D6\u3002\u786E\u8BA4\u540E\u4F1A\u7528\u5F53\u524D\u4F5C\u54C1\u8986\u76D6\u539F\u59CB\u7F13\u5B58\u3002", "\u4F7F\u7528\u5F53\u524D\u4F5C\u54C1", () => {
+      invalidDraft = false;
+      persist();
+    }),
+    reopen: () => confirmChange("\u8F7D\u5165\u6700\u65B0\u8349\u7A3F", "\u672C\u7A97\u53E3\u4E2D\u5C1A\u672A\u53E6\u5B58\u7684\u4FEE\u6539\u5C06\u4E22\u5931\u3002\u53EF\u4EE5\u5148\u628A\u672C\u7A97\u53E3\u5DE5\u7A0B\u4E0B\u8F7D\u5230\u672C\u673A\u3002", "\u8F7D\u5165\u8349\u7A3F", () => location.reload(), true),
+    export: () => exportDialog(p, route, ui.face === "back", !$("#fabric").hidden),
+    ghost: () => {
+      ui.ghost = !ui.ghost;
+      ui.highlight = false;
+      draw();
+    },
+    inspect: () => selectLink(links.find((s) => !s.cut) || links[0]),
+    split,
+    unpick: () => selectLink(null),
+    linkPrev: () => stepLink(-1),
+    linkNext: () => stepLink(1),
+    clearCuts: () => change({ ...p, cuts: [] }, { reset: true, after: () => {
+      ui.pick = null;
+    } }),
+    highlight: () => {
+      ui.face = "back";
+      ui.highlight = !ui.highlight;
+      ui.ghost = false;
+      draw();
+    },
+    forward,
+    prev: () => ui.peek == null ? advance(p.done - 1) : peek(ui.peek - 1),
+    next: () => ui.peek == null ? advance(p.done + 1) : peek(null),
+    ahead: () => peek(ui.peek + 1),
+    locate: () => board.locate(true),
+    restart: () => confirmChange("\u4ECE\u7B2C\u4E00\u9488\u91CD\u65B0\u8DDF\u7EE3", "\u4EC5\u6E05\u9664\u5B8C\u6210\u8FDB\u5EA6\uFF0C\u4FDD\u7559\u56FE\u6837\u548C\u8D70\u7EBF\u8BBE\u7F6E\u3002", "\u91CD\u7F6E\u8FDB\u5EA6", () => advance(0))
+  };
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (!btn || btn.disabled) return;
+    const d = btn.dataset;
+    if (d.do) actions[d.do]?.();
+    else if (d.face) setFace(d.face);
+    else if (d.tab) setTab(d.tab);
+    else if (d.tool) tool(d.tool);
+    else if (d.colour != null) tool("pen", +d.colour);
+    else if (d.motif) choose(d.motif);
+    else if (d.step) setting(d.step, clamp(p[d.step] + Number(d.stepby), ...ranges[d.step]));
+    else if (d.join != null && p.join !== !!+d.join) {
+      change({ ...p, join: !!+d.join }, { reset: true, after: () => {
+        ui.face = "back";
+      } });
+    } else if (d.run) goRun(time.steps[ui.peek ?? p.done].index + Number(d.run));
+    else if (d.swatch != null) {
+      const slot = +d.swatch;
+      pickColour(p, slot, (c) => {
+        if (slot === -1) change({ ...p, cloth: c });
+        else change({ ...p, threads: p.threads.map((v, i) => i === slot ? c : v) });
+      });
+    } else if (d.palette != null) {
+      close();
+      change({ ...p, ...paletteAt(Number(d.palette)) });
+    } else if (d.export) produce(d.export);
+  });
+  document.addEventListener("change", ({ target: el }) => {
+    if (el.matches("[data-setting],#pitch,#limit,[data-exact]")) setting(el.dataset.exact || el.id, el.valueAsNumber);
+    else if (el.id === "goRun") goRun(Number(el.value) - 1);
+  });
+  document.addEventListener("input", ({ target: el }) => {
+    if (el.matches("#pitch,#limit")) setRange(el.id, el.valueAsNumber);
+    else if (el.id === "seek") peek(el.valueAsNumber - 1);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.isComposing || e.altKey || $("#modal").open) return;
+    const key = e.key.toLowerCase();
+    const meta = e.ctrlKey || e.metaKey;
+    if (e.target.matches("input,select,textarea")) {
+      if (meta && (key === "s" || key === "o")) {
+        e.preventDefault();
+        e.target.blur();
+        if (!$("#modal").open) (key === "s" ? actions.save : actions.open)();
+      }
+      if (e.key === "Enter" && e.target.type === "number") {
+        e.preventDefault();
+        e.target.blur();
+      }
+      return;
+    }
+    let action;
+    if (meta) {
+      if (key === "z") action = e.shiftKey ? actions.redo : actions.undo;
+      else action = { y: actions.redo, s: actions.save, o: actions.open }[key];
+    } else {
+      if (key === "f") action = () => setFace(ui.face === "front" ? "back" : "front");
+      else if (key === "?") action = actions.help;
+      else if (key === "+" || key === "=") action = actions.in;
+      else if (key === "-") action = actions.out;
+      else if (key === "0") action = actions.fit;
+      else if (key === "escape") action = () => ui.pick ? selectLink(null) : ui.peek == null ? board.cancel() : peek(null);
+      else if (ui.pick) action = { arrowleft: actions.linkPrev, arrowright: actions.linkNext }[key];
+      else if (ui.tab === "guide") action = { arrowleft: actions.prev, arrowright: ui.peek == null ? actions.next : actions.ahead }[key];
+      else if (ui.tab === "design") {
+        if (["1", "2", "3"].includes(key)) action = () => tool("pen", Number(key) - 1);
+        else if (key === "g") action = actions.grid;
+        else if (["h", "p", "e"].includes(key)) action = () => tool({ h: "hand", p: "pen", e: "erase" }[key]);
+      }
+    }
+    if (action) {
+      e.preventDefault();
+      action();
+    }
+  });
+  $("#modal").addEventListener("click", (e) => {
+    if (e.target !== $("#modal")) return;
+    const b = e.target.getBoundingClientRect();
+    if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) close();
+  });
+  draw({ fit: true });
+  if (invalidDraft) {
+    savedStatus();
+  } else if (unavailable) {
+    savedStatus();
+    toast("\u6D4F\u89C8\u5668\u7F13\u5B58\u4E0D\u53EF\u7528\u3002\u8BF7\u70B9\u4FDD\u5B58\u4E0B\u8F7D\u5DE5\u7A0B\u6587\u4EF6\u3002");
+  } else if (!stored) persist();
+  else savedStatus();
+})();
+</script>
+</body>
+</html>
