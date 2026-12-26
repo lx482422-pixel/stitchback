@@ -1,10 +1,11 @@
 # Run with PowerShell 7 after building and checking the fresh example exports.
-param([string]$BundleName = 'Stitchback-1.1.0.zip')
+param([string]$BundleName = 'Stitchback-1.1.1.zip')
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $files = @(
     '打开里针.html'
     '使用说明.txt'
+    'LICENSE'
     '示例/晴窗杯垫.stitchback.json'
     '示例/晴窗杯垫-原寸纸样.pdf'
     '示例/晴窗杯垫-裁线单.pdf'

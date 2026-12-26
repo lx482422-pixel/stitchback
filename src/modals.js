@@ -84,7 +84,7 @@ export function explain(){
     <p>多个颜色可以经过相同位置，背面可能叠线。删除一针会改变跨距，若想阻断背线，请同时检查跨度上限。</p>`)
 }
 export function help(){
-  dialog('里针使用指南 · 1.1',`<p>一目刺是沿着格点来回穿针的刺子绣。你在正面绣一针，再把线从背面带到下一针。里针帮你先看清两面，再决定从哪里换线。</p>
+  dialog('里针使用指南 · 1.1.1',`<p>一目刺是沿着格点来回穿针的刺子绣。你在正面绣一针，再把线从背面带到下一针。里针帮你先看清两面，再决定从哪里换线。</p>
     <div class="lesson"><button class="link" data-do="practice">试做十二针 ${icon('arrow',16)}</button>
     <p>从三行针开始，试着缩短背线，再看折返能少起几根。练习不写入原稿，点「退出练习」返回原作品。若要保留练习，可先保存工程文件。</p></div>
     <h3>1　画一行针</h3><p>选下方的线色进入「下针」，点起点再点终点，或从一个孔拖到另一个孔。支持横、竖和 45° 斜线，走一格、空一格。只补一针就选相邻两孔。点已有针迹的中间换色，选「拆线」点按或划过针迹。</p>
@@ -95,4 +95,5 @@ export function help(){
     <h3>快捷操作</h3><p><kbd>P</kbd> 下针　<kbd>E</kbd> 拆线　<kbd>H</kbd> 移动　<kbd>G</kbd> 网格　<kbd>F</kbd> 翻面　<kbd>1</kbd>–<kbd>3</kbd> 选线　<kbd>Esc</kbd> 取消起点。</p>
     <p>在画布上滚轮或 <kbd>+</kbd> <kbd>−</kbd> 缩放，<kbd>0</kbd> 适应。画布获焦时用方向键选孔、回车下针。跟绣时方向键左右退进。<kbd>Ctrl Z</kbd> 撤销，<kbd>Ctrl Y</kbd> 重做，<kbd>Ctrl S</kbd> 保存工程。</p>
     <button class="link" data-do="explain">走线和用量计算说明 ${icon('right',15)}</button>`,true)
+  $('#content').append($('#license-template').content.cloneNode(true))
 }

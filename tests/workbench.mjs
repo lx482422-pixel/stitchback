@@ -81,6 +81,19 @@ async function scenario(name,fn){
 }
 
 try{
+  await scenario('The offline app and the portable copy include the same MIT notice as the source',async()=>{
+    await env({width:360,height:640})
+    const license=await readFile(new URL('../LICENSE',import.meta.url),'utf8')
+    assert.match(license,/^MIT License\s+Copyright \(c\) 2026 Stitchback contributors/)
+    if(process.env.APP)assert.equal(await readFile(new URL('LICENSE',target),'utf8'),license)
+    await click('help')
+    await loc('#license summary').click()
+    const text=loc('#license pre')
+    assert.ok(await text.isVisible())
+    assert.equal(await text.textContent(),license.replaceAll('\r\n','\n'))
+    assert.ok(await text.evaluate(el=>el.scrollWidth<=el.clientWidth))
+    await click('close')
+  })
   await scenario('A local file boots offline, flips at a constant size and compares two plans',async()=>{
     await env()
     const p=await state()

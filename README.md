@@ -2,7 +2,7 @@
 
 **画一目刺图样，翻过来看背线。** 先在屏幕上试试哪里该收线、哪两行能连着绣，再带着纸样和裁线单开工。
 
-[**下载 1.1 便携包**](https://github.com/lx482422-pixel/stitchback/releases/download/v1.1.0/Stitchback-1.1.0.zip)　·　[版本说明](https://github.com/lx482422-pixel/stitchback/releases/latest)　·　[English quick start](README.en.md)
+[**下载 1.1.1 便携包**](https://github.com/lx482422-pixel/stitchback/releases/download/v1.1.1/Stitchback-1.1.1.zip)　·　[版本说明](https://github.com/lx482422-pixel/stitchback/releases/latest)　·　[MIT 开源许可](LICENSE)　·　[English quick start](README.en.md)
 
 解压后双击 **打开里针.html**，用 Edge 或 Chrome 打开。单文件离线运行，不用安装、注册或上传作品。包里附了一套可编辑、可打印的杯垫图样。
 
@@ -47,6 +47,12 @@
 支持横纵各 4–48 格，格距 2–8 mm，最多 3 个线号。几何估算不含布厚、张力和额外藏线用量，折返方案不保证全局最优。已在 Windows 的 Edge 和 Chrome 做离线自动化测试。触屏来自浏览器模拟，纸样经过数字尺寸校验，未进行实体手机、实体打印或试缝验证。
 
 [走线算法](docs/走线算法.md) · [纸样与拼页](docs/纸样规格.md)
+
+## 开源许可
+
+里针的代码、配套文档和原创示例采用 [MIT 许可证](LICENSE)。欢迎自由使用、修改、再分发和商用。复制本软件或其中的重要部分时，请保留版权与许可声明。无需公开你的修改。
+
+这份许可不对你自己创作的图样附加发布要求。第三方开发和测试工具沿用各自的许可证。便携包附有 `LICENSE`，单独复制 HTML 时也可在「使用指南 → 开源许可」查看全文。
 
 ## 开发与复验
 

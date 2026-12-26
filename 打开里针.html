@@ -196,6 +196,9 @@ dialog.large{width:630px}
 #content{padding:6px 26px 25px}
 #content p{font-size:14px;line-height:1.8;color:var(--soft);margin-bottom:13px}
 #content h3{font-size:15px;margin:16px 0 5px}
+#license{margin-top:14px;border-top:1px solid var(--line)}
+#license summary{cursor:pointer;padding:14px 0 10px;font-weight:600}
+#license pre{font:13px/1.65 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--mist);padding:14px;border-radius:8px;margin:0}
 .lesson{padding:12px 16px;border-radius:10px;background:#f5f6f7}
 .lesson .link{color:var(--hot);font-size:15px;font-weight:650;padding-inline:0;margin-bottom:3px}
 #content .lesson p{margin:0;color:var(--ink)}
@@ -616,6 +619,34 @@ kbd{display:inline-block;font:600 12px/1.4 "Segoe UI",sans-serif;padding:2px 5px
     </footer>
   </aside>
 </main>
+<template id="license-template">
+  <details id="license">
+    <summary>开源许可 · MIT License</summary>
+    <p>可自由使用、修改、分发和商用。复制本软件或其中的重要部分时，请保留以下版权与许可声明。</p>
+    <pre lang="en">MIT License
+
+Copyright (c) 2026 Stitchback contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre>
+  </details>
+</template>
 <dialog aria-labelledby="modal-title" id="modal">
   <div class="modal-head split"><h2 id="modal-title"></h2><button aria-label="关闭" class="ib" data-do="close"><i data-icon="close" data-size="20"></i></button></div>
   <div id="content"></div>
@@ -2815,7 +2846,7 @@ ${offset}
     <p>\u591A\u4E2A\u989C\u8272\u53EF\u4EE5\u7ECF\u8FC7\u76F8\u540C\u4F4D\u7F6E\uFF0C\u80CC\u9762\u53EF\u80FD\u53E0\u7EBF\u3002\u5220\u9664\u4E00\u9488\u4F1A\u6539\u53D8\u8DE8\u8DDD\uFF0C\u82E5\u60F3\u963B\u65AD\u80CC\u7EBF\uFF0C\u8BF7\u540C\u65F6\u68C0\u67E5\u8DE8\u5EA6\u4E0A\u9650\u3002</p>`);
   }
   function help() {
-    dialog("\u91CC\u9488\u4F7F\u7528\u6307\u5357 \xB7 1.1", `<p>\u4E00\u76EE\u523A\u662F\u6CBF\u7740\u683C\u70B9\u6765\u56DE\u7A7F\u9488\u7684\u523A\u5B50\u7EE3\u3002\u4F60\u5728\u6B63\u9762\u7EE3\u4E00\u9488\uFF0C\u518D\u628A\u7EBF\u4ECE\u80CC\u9762\u5E26\u5230\u4E0B\u4E00\u9488\u3002\u91CC\u9488\u5E2E\u4F60\u5148\u770B\u6E05\u4E24\u9762\uFF0C\u518D\u51B3\u5B9A\u4ECE\u54EA\u91CC\u6362\u7EBF\u3002</p>
+    dialog("\u91CC\u9488\u4F7F\u7528\u6307\u5357 \xB7 1.1.1", `<p>\u4E00\u76EE\u523A\u662F\u6CBF\u7740\u683C\u70B9\u6765\u56DE\u7A7F\u9488\u7684\u523A\u5B50\u7EE3\u3002\u4F60\u5728\u6B63\u9762\u7EE3\u4E00\u9488\uFF0C\u518D\u628A\u7EBF\u4ECE\u80CC\u9762\u5E26\u5230\u4E0B\u4E00\u9488\u3002\u91CC\u9488\u5E2E\u4F60\u5148\u770B\u6E05\u4E24\u9762\uFF0C\u518D\u51B3\u5B9A\u4ECE\u54EA\u91CC\u6362\u7EBF\u3002</p>
     <div class="lesson"><button class="link" data-do="practice">\u8BD5\u505A\u5341\u4E8C\u9488 ${icon("arrow", 16)}</button>
     <p>\u4ECE\u4E09\u884C\u9488\u5F00\u59CB\uFF0C\u8BD5\u7740\u7F29\u77ED\u80CC\u7EBF\uFF0C\u518D\u770B\u6298\u8FD4\u80FD\u5C11\u8D77\u51E0\u6839\u3002\u7EC3\u4E60\u4E0D\u5199\u5165\u539F\u7A3F\uFF0C\u70B9\u300C\u9000\u51FA\u7EC3\u4E60\u300D\u8FD4\u56DE\u539F\u4F5C\u54C1\u3002\u82E5\u8981\u4FDD\u7559\u7EC3\u4E60\uFF0C\u53EF\u5148\u4FDD\u5B58\u5DE5\u7A0B\u6587\u4EF6\u3002</p></div>
     <h3>1\u3000\u753B\u4E00\u884C\u9488</h3><p>\u9009\u4E0B\u65B9\u7684\u7EBF\u8272\u8FDB\u5165\u300C\u4E0B\u9488\u300D\uFF0C\u70B9\u8D77\u70B9\u518D\u70B9\u7EC8\u70B9\uFF0C\u6216\u4ECE\u4E00\u4E2A\u5B54\u62D6\u5230\u53E6\u4E00\u4E2A\u5B54\u3002\u652F\u6301\u6A2A\u3001\u7AD6\u548C 45\xB0 \u659C\u7EBF\uFF0C\u8D70\u4E00\u683C\u3001\u7A7A\u4E00\u683C\u3002\u53EA\u8865\u4E00\u9488\u5C31\u9009\u76F8\u90BB\u4E24\u5B54\u3002\u70B9\u5DF2\u6709\u9488\u8FF9\u7684\u4E2D\u95F4\u6362\u8272\uFF0C\u9009\u300C\u62C6\u7EBF\u300D\u70B9\u6309\u6216\u5212\u8FC7\u9488\u8FF9\u3002</p>
@@ -2826,6 +2857,7 @@ ${offset}
     <h3>\u5FEB\u6377\u64CD\u4F5C</h3><p><kbd>P</kbd> \u4E0B\u9488\u3000<kbd>E</kbd> \u62C6\u7EBF\u3000<kbd>H</kbd> \u79FB\u52A8\u3000<kbd>G</kbd> \u7F51\u683C\u3000<kbd>F</kbd> \u7FFB\u9762\u3000<kbd>1</kbd>\u2013<kbd>3</kbd> \u9009\u7EBF\u3000<kbd>Esc</kbd> \u53D6\u6D88\u8D77\u70B9\u3002</p>
     <p>\u5728\u753B\u5E03\u4E0A\u6EDA\u8F6E\u6216 <kbd>+</kbd> <kbd>\u2212</kbd> \u7F29\u653E\uFF0C<kbd>0</kbd> \u9002\u5E94\u3002\u753B\u5E03\u83B7\u7126\u65F6\u7528\u65B9\u5411\u952E\u9009\u5B54\u3001\u56DE\u8F66\u4E0B\u9488\u3002\u8DDF\u7EE3\u65F6\u65B9\u5411\u952E\u5DE6\u53F3\u9000\u8FDB\u3002<kbd>Ctrl Z</kbd> \u64A4\u9500\uFF0C<kbd>Ctrl Y</kbd> \u91CD\u505A\uFF0C<kbd>Ctrl S</kbd> \u4FDD\u5B58\u5DE5\u7A0B\u3002</p>
     <button class="link" data-do="explain">\u8D70\u7EBF\u548C\u7528\u91CF\u8BA1\u7B97\u8BF4\u660E ${icon("right", 15)}</button>`, true);
+    $("#content").append($("#license-template").content.cloneNode(true));
   }
 
   // src/app.js

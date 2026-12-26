@@ -2,7 +2,7 @@
 
 Stitchback is a small offline editor for grid-based hitomezashi sashiko. Lay out the face stitches, turn the cloth over and see where the thread travels between holes. Compare how often you would have to start a new thread and how much thread you would use.
 
-[**Download the portable ZIP**](https://github.com/lx482422-pixel/stitchback/releases/download/v1.1.0/Stitchback-1.1.0.zip) · [中文说明](README.md)
+[**Download the portable ZIP**](https://github.com/lx482422-pixel/stitchback/releases/download/v1.1.1/Stitchback-1.1.1.zip) · [MIT License](LICENSE) · [中文说明](README.md)
 
 Extract the ZIP, then open **打开里针.html** in Edge or Chrome. The interface is in Simplified Chinese. The app runs from one local file and works offline. No sign-in or file upload is required.
 
@@ -35,3 +35,9 @@ Select **十二针练习** at the top. On smaller screens, select the question m
 The ZIP includes an [editable coaster](示例/晴窗杯垫.stitchback.json), [transfer pattern](示例/晴窗杯垫-原寸纸样.pdf) and [cutting list](示例/晴窗杯垫-裁线单.pdf). The pattern spans 85 × 85 mm, excluding seam allowance. Print the first page on A4 at **100% actual size**. Check that the calibration line measures 50 mm. The second page is a colour reference.
 
 Thread estimates use straight-line distances plus the allowance at both ends of each run. Fabric thickness, tension and finishing technique may change actual consumption. Try one length before cutting a batch. This release was tested in desktop browsers with simulated touch and digital print checks. It has not been tested on a physical phone, printer or sewn sample.
+
+## License
+
+Stitchback's code, documentation and original examples are available under the [MIT License](LICENSE). You may use, modify and redistribute them, including commercially. Keep the copyright and permission notices in copies or substantial portions of the software. You can keep your changes private.
+
+The license places no publishing requirement on your own patterns. Third-party development and testing tools retain their own licenses. The ZIP includes `LICENSE`, and the standalone HTML carries the full notice under **? → 开源许可**.

@@ -1,6 +1,7 @@
 {
   "name": "stitchback-studio",
-  "version": "1.1.0",
+  "version": "1.1.1",
+  "license": "MIT",
   "type": "module",
   "private": true,
   "description": "里针 · 离线刺子绣图样和走线工作台",
